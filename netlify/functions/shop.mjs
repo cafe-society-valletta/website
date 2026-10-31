@@ -55,7 +55,7 @@ const PRODUCTS = (withStock) => `query Products($cursor: String) {
   products(first: 100, after: $cursor, sortKey: TITLE) {
     pageInfo { hasNextPage endCursor }
     nodes {
-      handle title description availableForSale
+      handle title description descriptionHtml availableForSale
       ${withStock ? "totalInventory" : ""}
       collections(first: 5) { nodes { handle title } }
       priceRange { minVariantPrice { amount } }
@@ -65,6 +65,30 @@ const PRODUCTS = (withStock) => `query Products($cursor: String) {
     }
   }
 }`;
+
+// Shopify's description, kept as written (paragraphs, lists, bold/italic) but stripped of every other tag and
+// attribute. A short line on its own (e.g. "Features", "Size") becomes a small heading.
+const KEEP = ["p", "br", "ul", "ol", "li", "strong", "b", "em", "i", "h3", "h4", "h5", "h6"];
+function cleanHtml(html) {
+  let s = String(html).replace(/<(script|style|iframe)[\s\S]*?<\/\1>/gi, "");
+  s = s.replace(/<(\/?)h[12](\s[^>]*)?>/gi, "<$1h4>");
+  s = s.replace(/<\/?([a-z0-9]+)[^>]*>/gi, (m, t) => {
+    t = t.toLowerCase();
+    if (!KEEP.includes(t)) return "";
+    if (t === "br") return "<br>";
+    return m[1] === "/" ? `</${t}>` : `<${t}>`;
+  });
+  s = s.replace(/&nbsp;/g, " ").replace(/<p>\s*(<br>\s*)*<\/p>/g, "");
+  const plain = x => x.replace(/<[^>]+>/g, "").trim();
+  s = s.replace(/<p>([\s\S]*?)<\/p>/g, (m, inner) => {
+    const t = plain(inner);
+    if (t && t.length <= 28 && !/[.!?,:;]$/.test(t) && !/<br>/.test(inner)) return `<p class="pd-label">${t}</p>`;
+    const br = inner.match(/^\s*([^<]{1,28}?)\s*<br>([\s\S]*)$/);
+    if (br && !/[.!?,]$/.test(br[1].trim())) return `<p><span class="pd-label">${br[1].trim()}</span>${br[2]}</p>`;
+    return m;
+  });
+  return s.trim();
+}
 
 function shape(p) {
   const sizeOpt = (p.options || []).find(o => /size/i.test(o.name));
@@ -81,7 +105,7 @@ function shape(p) {
   const images = p.images.nodes.map(i => i.url);
   variants.forEach(v => { if (v.image && !images.includes(v.image)) images.push(v.image); });
   return {
-    handle: p.handle, title: p.title, desc: p.description || "",
+    handle: p.handle, title: p.title, desc: p.description || "", descHtml: cleanHtml(p.descriptionHtml || ""),
     cat: catOf(p.collections.nodes),
     price: Number(p.priceRange.minVariantPrice.amount),
     images, photos: Math.max(1, images.length), options,

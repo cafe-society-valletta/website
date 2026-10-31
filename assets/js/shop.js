@@ -262,7 +262,9 @@
       Bag.open();
     });
     info.append(add, note);
-    info.appendChild(el("p", "pd-desc", p.desc || ""));
+    const desc = el("div", "pd-desc");
+    if (p.descHtml) desc.innerHTML = p.descHtml; else desc.textContent = p.desc || "";   // descHtml is cleaned in shop.mjs
+    if (desc.textContent.trim()) info.appendChild(desc);
     pd.append(media, info, x);
     x.addEventListener("click", closeProduct);
     lastFocus = document.activeElement;
