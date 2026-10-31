@@ -195,23 +195,70 @@
     info.appendChild(el("p", "pd-kicker", cat ? cat.title : ""));
     info.appendChild(el("h2", "pd-title", p.title));
     info.appendChild(el("p", "pd-price", euro(p.price)));
-    let size = null;
-    if (p.sizes && p.sizes.length){
-      const opts = el("div", "pd-opts"); opts.setAttribute("role", "radiogroup"); opts.setAttribute("aria-label", "Size");
-      p.sizes.forEach(s => { const b = el("button", null, s); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
-        if (soldOut(p) || (p.soldOutSizes || []).includes(s)){ b.disabled = true; b.classList.add("out"); b.title = s + " — sold out"; }
-        b.addEventListener("click", () => { size = s; [...opts.children].forEach(o => o.setAttribute("aria-checked", o === b)); add.disabled = false; add.textContent = "ADD TO BAG"; });
-        opts.appendChild(b); });
-      info.appendChild(opts);
+    // options: one row of buttons per Shopify option (Design, Colour, Size …). Placeholders only have sizes.
+    const OPTS = (p.options && p.options.length) ? p.options : (p.sizes && p.sizes.length ? [{ name:"Size", values:p.sizes }] : []);
+    const VARS = (p.variants && p.variants.some(v => v.opts)) ? p.variants : null;
+    const pick = {};
+    // the option whose values have their own photo (e.g. Design) — choosing it flips the photos, flipping photos chooses it
+    const photoOpt = VARS ? (OPTS.find(o => VARS.some(v => v.image && v.opts[o.name])) || null) : null;
+    const imgs = p.images || [];
+    const ok = (name, val) => {                     // is there an available variant with this value + the other picks?
+      if (soldOut(p)) return false;
+      if (!VARS) return !(name === "Size" && (p.soldOutSizes || []).includes(val));
+      return VARS.some(v => v.available && v.opts[name] === val && OPTS.every(o => o.name === name || !pick[o.name] || v.opts[o.name] === pick[o.name]));
+    };
+    const chosen = () => VARS ? VARS.find(v => OPTS.every(o => v.opts[o.name] === pick[o.name])) || null : null;
+    const groups = [];
+    const priceEl = info.querySelector(".pd-price");
+    function refresh(){
+      groups.forEach(g => [...g.box.children].forEach(b => {
+        const out = !ok(g.name, b.dataset.v); b.disabled = out; b.classList.toggle("out", out);
+        b.title = out ? b.dataset.v + " — sold out" : "";
+        b.setAttribute("aria-checked", pick[g.name] === b.dataset.v);
+      }));
+      const missing = OPTS.find(o => !pick[o.name]);
+      const v = chosen();
+      if (v) priceEl.textContent = euro(v.price);
+      note.textContent = "";
+      if (soldOut(p)){ add.disabled = true; add.textContent = "SOLD OUT"; return; }
+      if (missing){ add.disabled = true; add.textContent = "CHOOSE " + missing.name.toUpperCase(); return; }
+      if (VARS && (!v || !v.available)){ add.disabled = true; add.textContent = "SOLD OUT"; return; }
+      add.disabled = false; add.textContent = "ADD TO BAG";
+      const st = v ? v.stock : p.stock;
+      if (st > 0 && st <= 3) note.textContent = `Only ${st} left.`;
     }
-    const add = el("button", "pd-add", p.sizes && p.sizes.length ? "CHOOSE A SIZE" : "ADD TO BAG"); add.type = "button";
-    if (p.sizes && p.sizes.length) add.disabled = true;
+    function choose(name, val, fromScroll){
+      pick[name] = val; refresh();
+      if (!fromScroll && photoOpt && name === photoOpt.name){
+        const v = VARS.find(x => x.opts[name] === val && x.image), i = v ? imgs.indexOf(v.image) : -1;
+        if (i >= 0) track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+      }
+    }
+    OPTS.forEach(o => {
+      if (o.values.length === 1) pick[o.name] = o.values[0];            // nothing to choose
+      const wrap = el("div", "pd-opt");
+      if (OPTS.length > 1 || o.name !== "Size") wrap.appendChild(el("p", "pd-opt-name", o.name.toUpperCase()));
+      const box = el("div", "pd-opts"); box.setAttribute("role", "radiogroup"); box.setAttribute("aria-label", o.name);
+      o.values.forEach(val => { const b = el("button", null, val); b.type = "button"; b.dataset.v = val; b.setAttribute("role", "radio");
+        b.addEventListener("click", () => choose(o.name, val)); box.appendChild(b); });
+      wrap.appendChild(box); info.appendChild(wrap); groups.push({ name:o.name, box });
+    });
+    if (photoOpt){                                   // swiping to a design's photo picks that design
+      let t = 0;
+      track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => {
+        const url = imgs[Math.round(track.scrollLeft / track.clientWidth)];
+        const v = url && VARS.find(x => x.image === url);
+        if (v && pick[photoOpt.name] !== v.opts[photoOpt.name]) choose(photoOpt.name, v.opts[photoOpt.name], true);
+      }, 140); }, { passive:true });
+    }
+    const add = el("button", "pd-add", "ADD TO BAG"); add.type = "button";
     const note = el("p", "pd-note");
-    if (soldOut(p)){ add.disabled = true; add.textContent = "SOLD OUT"; }
-    else if (p.stock > 0 && p.stock <= 3) note.textContent = `Only ${p.stock} left.`;
+    refresh();
     add.addEventListener("click", () => {
       if (!BAG_ON){ note.textContent = "The online shop opens soon — this button will go to the bag."; return; }
-      Bag.add(p, size); add.textContent = "ADDED ✓"; setTimeout(() => { add.textContent = "ADD TO BAG"; }, 1400);
+      const v = chosen();
+      const label = OPTS.filter(o => o.values.length > 1).map(o => (o.name === "Size" ? "SIZE " : "") + pick[o.name]).join(" · ");
+      Bag.add(p, v, label, pick.Size || null); add.textContent = "ADDED ✓"; setTimeout(refresh, 1400);
       Bag.open();
     });
     info.append(add, note);
@@ -250,6 +297,9 @@
     try { lines = JSON.parse(localStorage.getItem(KEY) || "[]").filter(l => PRODUCTS.some(p => p.handle === l.handle)); } catch (e) {}
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch (e) {} render(); };
     const prod = h => PRODUCTS.find(p => p.handle === h);
+    const vof = (p, l) => (p.variants || []).find(v => v.id === l.variant) || null;
+    const lprice = (p, l) => { const v = vof(p, l); return v ? v.price : p.price; };
+    const vstock = (p, l) => { const v = vof(p, l); return v && v.stock !== undefined ? v.stock : p.stock; };
     const btn = el("button", "bag-btn"); btn.type = "button"; btn.setAttribute("aria-label", "Open your bag");
     const shade = el("div", "bag-shade"), box = el("aside", "bag"); box.setAttribute("aria-label", "Your bag"); box.setAttribute("aria-hidden", "true");
     box.innerHTML = `<div class="bag-head"><h2>YOUR BAG</h2><button type="button" class="bag-x" aria-label="Close the bag"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1L13 13M13 1L1 13" fill="none" stroke="#fff" stroke-width="1.6"/></svg></button></div>
@@ -259,7 +309,7 @@
     if (BAG_ON) document.body.append(btn, shade, box);
     const $l = box.querySelector(".bag-lines"), $sub = box.querySelector(".bag-sub b"), $go = box.querySelector(".bag-go"), $note = box.querySelector(".bag-note");
     function render(){
-      const n = lines.reduce((a, l) => a + l.qty, 0), total = lines.reduce((a, l) => a + l.qty * (prod(l.handle) || {}).price, 0);
+      const n = lines.reduce((a, l) => a + l.qty, 0), total = lines.reduce((a, l) => a + l.qty * lprice(prod(l.handle) || {}, l), 0);
       btn.innerHTML = `BAG <span>${n}</span>`; btn.classList.toggle("has", n > 0);
       $l.innerHTML = "";
       if (!lines.length) $l.appendChild(el("li", "bag-empty", "Your bag is empty."));
@@ -268,16 +318,16 @@
         const th = photo(p, 0); th.querySelectorAll(".soon-band").forEach(b => b.remove()); th.classList.add("bag-th");
         const mid = el("div", "bag-mid");
         mid.appendChild(el("p", "bag-name", p.title));
-        if (l.size) mid.appendChild(el("p", "bag-size", "SIZE " + l.size));
+        if (l.label || l.size) mid.appendChild(el("p", "bag-size", l.label || "SIZE " + l.size));
         const q = el("div", "bag-qty");
         const minus = el("button", null, "−"), plus = el("button", null, "+"), num = el("span", null, String(l.qty));
         minus.type = plus.type = "button"; minus.setAttribute("aria-label", "One fewer"); plus.setAttribute("aria-label", "One more");
-        plus.disabled = p.stock > 0 && l.qty >= p.stock;
+        const cap = vstock(p, l); plus.disabled = cap > 0 && l.qty >= cap;
         minus.addEventListener("click", () => { l.qty--; if (!l.qty) lines.splice(i, 1); save(); });
         plus.addEventListener("click", () => { l.qty++; save(); });
         q.append(minus, num, plus); mid.appendChild(q);
         const right = el("div", "bag-right");
-        right.appendChild(el("p", "bag-price", euro(p.price * l.qty)));
+        right.appendChild(el("p", "bag-price", euro(lprice(p, l) * l.qty)));
         const rm = el("button", "bag-rm", "REMOVE"); rm.type = "button"; rm.addEventListener("click", () => { lines.splice(i, 1); save(); });
         right.appendChild(rm);
         li.append(th, mid, right); $l.appendChild(li);
@@ -303,9 +353,11 @@
     });
     render();
     return {
-      add(p, size){ const l = lines.find(x => x.handle === p.handle && x.size === (size || null));
-        const v = (p.variants || []).find(x => x.size === (size || null)) || (p.variants || []).find(x => x.available) || null;
-        if (l){ if (!(p.stock > 0 && l.qty >= p.stock)) l.qty++; } else lines.push({ handle:p.handle, size:size || null, qty:1, variant: v ? v.id : null });
+      add(p, v, label, size){
+        if (!v && !(p.variants || []).some(x => x.opts)) v = (p.variants || []).find(x => x.size === (size || null)) || (p.variants || []).find(x => x.available) || null;
+        const key = v ? v.id : null, l = lines.find(x => x.handle === p.handle && (key ? x.variant === key : x.size === (size || null)));
+        if (l){ const cap = vstock(p, l); if (!(cap > 0 && l.qty >= cap)) l.qty++; }
+        else lines.push({ handle:p.handle, size:size || null, label:label || "", qty:1, variant:key });
         save(); },
       open, close
     };

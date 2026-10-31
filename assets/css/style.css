@@ -810,6 +810,8 @@ body.bag-on{ overflow:hidden; }
 .pd-opts{ display:flex; flex-wrap:wrap; gap:8px; padding-top:6px; }
 .pd-opts button{ min-width:44px; height:36px; padding:0 12px; border:1px solid rgba(255,255,255,.7); background:transparent; color:#fff; font:700 12px/1 var(--font-display); letter-spacing:.1em; cursor:pointer; }
 .pd-opts button[aria-checked="true"]{ background:#fff; color:#12305C; border-color:#fff; }
+.pd-opt + .pd-opt{ margin-top:12px; }
+.pd-opt-name{ margin:0; font:700 10px/1.2 var(--font-display); letter-spacing:.14em; opacity:.85; }
 .pd-add{ margin-top:8px; height:48px; border:0; background:#fff; color:#12305C; font:700 13px/1 var(--font-display); letter-spacing:.2em; cursor:pointer; }
 .pd-add:disabled{ background:rgba(255,255,255,.35); color:#fff; cursor:default; }
 .pd-note{ margin:0; min-height:14px; font-size:11px; line-height:14px; opacity:.8; }

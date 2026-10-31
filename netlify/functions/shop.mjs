@@ -59,9 +59,9 @@ const PRODUCTS = (withStock) => `query Products($cursor: String) {
       ${withStock ? "totalInventory" : ""}
       collections(first: 5) { nodes { handle title } }
       priceRange { minVariantPrice { amount } }
-      images(first: 8) { nodes { url(transform: { maxWidth: 1600 }) altText } }
+      images(first: 12) { nodes { url(transform: { maxWidth: 1600 }) altText } }
       options { name values }
-      variants(first: 50) { nodes { id availableForSale ${withStock ? "quantityAvailable" : ""} selectedOptions { name value } price { amount } } }
+      variants(first: 50) { nodes { id availableForSale ${withStock ? "quantityAvailable" : ""} selectedOptions { name value } price { amount } image { url(transform: { maxWidth: 1600 }) } } }
     }
   }
 }`;
@@ -70,18 +70,23 @@ function shape(p) {
   const sizeOpt = (p.options || []).find(o => /size/i.test(o.name));
   const variants = p.variants.nodes.map(v => {
     const so = v.selectedOptions.find(o => /size/i.test(o.name));
-    return { id: v.id, size: so ? so.value : null, available: v.availableForSale,
+    const opts = {}; v.selectedOptions.forEach(o => { if (o.value !== "Default Title") opts[o.name] = o.value; });
+    return { id: v.id, size: so ? so.value : null, opts, available: v.availableForSale, image: v.image ? v.image.url : null,
              stock: typeof v.quantityAvailable === "number" ? v.quantityAvailable : undefined, price: Number(v.price.amount) };
   });
   const sizes = sizeOpt ? sizeOpt.values : [];
   const total = typeof p.totalInventory === "number" ? p.totalInventory : undefined;
+  // every real option (Design, Colour, Size …) — the product view shows one row of buttons per option
+  const options = (p.options || []).filter(o => !(o.values.length === 1 && o.values[0] === "Default Title")).map(o => ({ name: o.name, values: o.values }));
+  const images = p.images.nodes.map(i => i.url);
+  variants.forEach(v => { if (v.image && !images.includes(v.image)) images.push(v.image); });
   return {
     handle: p.handle, title: p.title, desc: p.description || "",
     cat: catOf(p.collections.nodes),
     price: Number(p.priceRange.minVariantPrice.amount),
-    images: p.images.nodes.map(i => i.url), photos: Math.max(1, p.images.nodes.length),
+    images, photos: Math.max(1, images.length), options,
     sizes, soldOutSizes: sizes.filter(s => !variants.some(v => v.size === s && v.available)),
-    available: p.availableForSale, stock: !sizes.length && total > 0 ? total : undefined,
+    available: p.availableForSale, stock: !options.length && total > 0 ? total : undefined,
     variants
   };
 }
