@@ -74,6 +74,11 @@ function cleanHtml(html) {
   s = s.replace(/<(\/?)h[12](\s[^>]*)?>/gi, "<$1h4>");
   s = s.replace(/<\/?([a-z0-9]+)[^>]*>/gi, (m, t) => {
     t = t.toLowerCase();
+    if (t === "a") {                                        // links: http(s) only, opened in a new tab
+      if (m[1] === "/") return "</a>";
+      const h = (m.match(/href\s*=\s*"([^"]*)"/i) || m.match(/href\s*=\s*'([^']*)'/i) || [])[1] || "";
+      return /^https?:\/\//i.test(h) ? `<a href="${h.replace(/"/g, "&quot;")}" target="_blank" rel="noopener">` : "<a>";
+    }
     if (!KEEP.includes(t)) return "";
     if (t === "br") return "<br>";
     return m[1] === "/" ? `</${t}>` : `<${t}>`;
@@ -82,7 +87,7 @@ function cleanHtml(html) {
   const plain = x => x.replace(/<[^>]+>/g, "").trim();
   s = s.replace(/<p>([\s\S]*?)<\/p>/g, (m, inner) => {
     const t = plain(inner);
-    if (t && t.length <= 28 && !/[.!?,:;]$/.test(t) && !/<br>/.test(inner)) return `<p class="pd-label">${t}</p>`;
+    if (t && t.length <= 28 && !/[.!?,:;]$/.test(t) && !/<br>|<a /.test(inner)) return `<p class="pd-label">${t}</p>`;
     const br = inner.match(/^\s*([^<]{1,28}?)\s*<br>([\s\S]*)$/);
     if (br && !/[.!?,]$/.test(br[1].trim())) return `<p><span class="pd-label">${br[1].trim()}</span>${br[2]}</p>`;
     return m;
