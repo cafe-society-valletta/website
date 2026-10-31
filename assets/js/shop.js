@@ -25,9 +25,10 @@
       const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
       const r = await fetch("/.netlify/functions/shop", { signal: ctl.signal }); clearTimeout(t);
       const d = r.ok ? await r.json() : null;
-      const got = d && Array.isArray(d.products) ? d.products.filter(p => p.cat && CATS.some(c => c.id === p.cat)) : [];
+      const got = d && Array.isArray(d.products) ? d.products.filter(p => p.cat && p.price > 0 && CATS.some(c => c.id === p.cat)) : [];
       if (got.length){ PRODUCTS = got; LIVE = true; }
     } catch (e) {}
+    if (!LIVE && !PREVIEW) PRODUCTS = [];         // shop open but Shopify unreachable: never sell the placeholders
   }
   const soldOut = p => p.available === false;
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
