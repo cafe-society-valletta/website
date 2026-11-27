@@ -7,3 +7,5 @@
 # Photo Lab moved from /gallery.html to /photolab (Chef, Oct 2026). Old links (and #<roll> deep links) keep working.
 /gallery.html  /photolab  301
 /gallery       /photolab  301
+# STAFF ROOM show (hidden, Chef 27 Nov 2026): serve with or without the trailing slash
+/csstaffroom   /csstaffroom/index.html  200
