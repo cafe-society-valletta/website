@@ -9,3 +9,4 @@
 /gallery       /photolab  301
 # STAFF ROOM show (hidden, Chef 27 Nov 2026): serve with or without the trailing slash
 /csstaffroom   /csstaffroom/index.html  200
+/staffroom     /staffroom/index.html    200
