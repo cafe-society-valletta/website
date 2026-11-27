@@ -987,8 +987,9 @@ class Device {
     this.fing.style.transform = `translate3d(${px - fw * hx}px,${py - fh * hy}px,0)`;
     if (this._pinchOn) { const pw = this.pin.offsetWidth, ph = this.pin.offsetHeight; this.pin.style.transform = `translate3d(${px - pw * (42 / 112)}px,${py - ph * (14 / 106)}px,0)`; }
   }
-  fingerOn(){ if (!this.f.on) { this.f.on = true; this.fing.classList.add('on'); } }
-  fingerOff(){ if (this.f.on) this._lift = { x: this.f.x, y: this.f.y, t: CLK.t }; this.f.on = false; this.fing.classList.remove('on', 'dn'); }
+  fingerOn(){ this.pinchOff(); if (!this.f.on) { this.f.on = true; this.fing.classList.add('on'); } }
+  fingerOff(){ if (this.f.on) this._lift = { x: this.f.x, y: this.f.y, t: CLK.t }; this.f.on = false; this.fing.classList.remove('on', 'dn'); this.pinchOff(); }
+  pinchOff(){ if (this.pin) this.pin.classList.remove('on'); this._pinchOn = false; }
   async moveTo(fx, fy, run = RUN, o = {}){
     const f = this.f;
     if (!f.on) {   
@@ -1177,6 +1178,7 @@ OPS.cap = async (c, text) => { setSub(c.slide, text); };
 OPS.pinch = async (c, x, y, o = {}) => {
   const d = c.dev, p = d.fingerXY(x, y); d.fingerOff();
   d.f.x = p.fx; d.f.y = p.fy; d._pinchOn = true; d.drawFinger(); d.pin.classList.add('on');
+  try {
   const ix = $('.ix', d.pin), th = $('.th', d.pin);
   const open = o.dir === 'out' ? [-27, -16] : [24, -58], shut = o.dir === 'out' ? [24, -58] : [-27, -16];
   ix.style.transition = th.style.transition = 'none'; ix.style.transform = `rotate(${open[0]}deg)`; th.style.transform = `rotate(${open[1]}deg)`;
@@ -1184,7 +1186,8 @@ OPS.pinch = async (c, x, y, o = {}) => {
   ix.style.transform = `rotate(${shut[0]}deg)`; th.style.transform = `rotate(${shut[1]}deg)`;
   await c.wait(300);
   const go = o.to ? d.go(o.to, o.via || (o.dir === 'out' ? 'zoom' : 'zoomout'), c.run, { ox: x, oy: p.fy }) : Promise.resolve();
-  await c.wait(260); d.pin.classList.remove('on'); d._pinchOn = false; await go;
+  await c.wait(260); d.pinchOff(); await go;
+  } finally { d.pinchOff(); }
 };
 OPS.live = async (c, name, ...args) => { const f = LIVE[name]; if (!f) { console.warn('no LIVE', name); return; } await (f.run || f)(c, ...args); };
 OPS.par = async (c, ...beats) => { await Promise.all(beats.map(b => runBeat(c, b))); };   
@@ -2002,6 +2005,7 @@ OPS.dsel = async (c, sel, o = {}) => {
 OPS.dpinch = async (c, x, y, o = {}) => {
   const d = c.dev, p = d.fingerXY(x, y); d.fingerOff();
   d.f.x = p.fx; d.f.y = p.fy; d._pinchOn = true; d.drawFinger(); d.pin.classList.add('on');
+  try {
   const ix = $('.ix', d.pin), th = $('.th', d.pin);
   ix.style.transition = th.style.transition = 'none'; ix.style.transform = 'rotate(24deg)'; th.style.transform = 'rotate(-58deg)';
   await c.wait(260); ix.style.transition = th.style.transition = '';
@@ -2009,7 +2013,8 @@ OPS.dpinch = async (c, x, y, o = {}) => {
   await c.wait(280);
   const go = d.go(o.to, o.via || 'zoomout', c.run, { ox: x, oy: p.fy });
   dayCov(d.cur, o.cov);
-  await c.wait(240); d.pin.classList.remove('on'); d._pinchOn = false; await go;
+  await c.wait(240); d.pinchOff(); await go;
+  } finally { d.pinchOff(); }
 };
 
 OPS.dchat = async (c, x, y, w, h, text, o = {}) => {
