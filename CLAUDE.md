@@ -34,6 +34,9 @@ meetme.html       Meet Me at Society — UNLISTED (noindex, not in nav), served 
                   The tube plays assets/video/mm-intro[-desk] (once) then mm-idle[-desk] (loop), .mp4 H.264 or .webm VP9, pre-rendered
                   with the glass curve/mask/shading as drop-ins for the screen rectangle.
 
+csstaffroom/      STAFF ROOM show (Café Society edition) — UNLISTED (noindex, not in nav), served at /csstaffroom. Built elsewhere
+                  (cs_best_case/v3 build.py + strip_pub.py) and copied in as one index.html + img/; <base href="/csstaffroom/">
+                  added so img/ paths work with or without the trailing slash. Don't hand-edit; rebuild and replace.
 tip.html          Tip Jar — UNLISTED (noindex, not in nav), served at /tip, for QR codes. Chef's Paper design: frosted pill (€ amount + round TIP), payment marks + Stripe line, "100% goes to the staff"; no box.
                   assets/js/tip.js posts the amount to netlify/functions/tip.mjs, which makes a Stripe Checkout Session for exactly
                   that amount (Netlify env STRIPE_SECRET_KEY = Stripe restricted key, Checkout Sessions: Write — set by Chef, never in
