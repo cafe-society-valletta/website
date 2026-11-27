@@ -4941,7 +4941,7 @@ const stTap = (k, x, y, o) => { const [W, H] = sizeOf(k); return ['tap', x / W, 
 
 const stRem = (title, lines) => REST({ step: 'Remember', kick: 'Remember', title, lines });
 
-const ST_LATE = 'Each late start of 5 minutes or more costs 25% of that week’s tips share. That money goes back to that week’s team.';
+const ST_LATE = 'Late starts are logged and handled by your bar’s own rules, within Maltese law.';
 
 
 if (LIVE.barSeat && !LIVE.barSeat._st) { const _bs = LIVE.barSeat;
@@ -5253,8 +5253,8 @@ FEATURE({ group: 'staff', id: 'st-clockin', name: 'Clocking in', section: 'Your 
   stR('apps', 22, { step: 'Away from the bar', kick: stK('Clocking in'), title: 'Not at the bar yet?', start: 'RO3', enter: 'fade', sub: 'Out on an errand for work? You can still clock in, with a reason.' }, {
     8: ['Pick a reason and add a line.'], 10: ['Tap Clock in with flag.'], end: [stW(300), 'Clocked in, and flagged for the bar manager with your note.', stW(700)] }, [8, 12]),
   REST({ step: 'Late starts', kick: 'Clocking in', title: 'Late starts', lead: 'Everyone is timed by the same server clock, so the rule is the same for everyone.',
-    lines: ['Each late start of 5 minutes or more costs 25% of that week’s tips share', 'That money goes back to that week’s team', 'Had a reason? Challenge it within 7 days. The bar manager or Boss decides before tips are paid'] }),
-  stRem('Clock in on time', ['Clock in on your own phone, at the bar', 'Each late start of 5 minutes or more costs 25% of that week’s tips share', 'In the app: tap MY ROSTER, then your shift.'])
+    lines: ['Late starts are logged and handled by your bar’s own rules, within Maltese law', 'Had a reason? Challenge it within 7 days. The bar manager or Boss decides before tips are paid'] }),
+  stRem('Clock in on time', ['Clock in on your own phone, at the bar', 'Late starts are logged and handled by your bar’s own rules, within Maltese law', 'In the app: tap MY ROSTER, then your shift.'])
 ]});
 
 FEATURE({ group: 'staff', id: 'st-timeoff', name: 'Time off and availability', section: 'Your shifts', tags: 'holiday, vacation, leave, day off, supplemental days, days off, time off, cant work, availability, unavailable, exams', steps: [
@@ -5269,7 +5269,7 @@ FEATURE({ group: 'staff', id: 'st-timeoff', name: 'Time off and availability', s
     1: ['Tap Change.'], 2: ['Tap the mornings you can’t do.'], 7: ['Send it.'], 10: ['Pending until the bar manager agrees.'], end: [stW(500)] }),
   stL({ step: 'Laptop', kick: stK('Time off'), title: 'Your supplemental days on a laptop', start: 'DK_staff_timeoff', sub: 'Supplemental income: the days you have banked this cycle.', beats: [
     stW(600), stHL('DK_staff_timeoff', 262, 120, 220, 96, 1600), ['sub', 'Every day earned or claimed, with the date.'], stHL('DK_staff_timeoff', 262, 360, 794, 512, 2000), stW(300),
-    ['sub', 'Time off is unpaid. Claim supplemental days to be paid for it.'], stHL('DK_staff_timeoff', 262, 268, 760, 34, 1800),
+    ['sub', 'Annual leave is paid, as Maltese law sets. Supplemental days, if your bar offers them, come on top.'], stHL('DK_staff_timeoff', 262, 268, 760, 34, 1800),
     stW(900) ] }),
   stRem('Say it early', ['Holidays, can’t-work days and usual hours are three different things', 'Each one waits for the bar manager', 'In the app: tap your name, then Time off.'])
 ]});
@@ -5295,7 +5295,7 @@ FEATURE({ group: 'staff', id: 'st-sick', name: 'Calling in sick', section: 'Your
 ]});
 
 FEATURE({ group: 'staff', id: 'st-meetings', name: 'Staff meetings', section: 'Your shifts', tags: 'meeting, staff meeting, agenda, minutes, check in, late, meeting pay, goals', steps: [
-  INTRO({ kick: 'Staff · Your shifts', title: 'Staff meetings', lead: 'Have your say before the meeting, check in when you arrive, and read the minutes afterwards. Arriving on time is paid.',
+  INTRO({ kick: 'Staff · Your shifts', title: 'Staff meetings', lead: 'Have your say before the meeting, check in when you arrive, and read the minutes afterwards. Meetings count as paid working time.',
     lines: ['Add an item to the agenda', 'Check in at the meeting', 'Read the minutes'] }),
   stM(3, { step: 'Agenda', kick: stK('Staff meetings'), title: 'Put it on the agenda' }, {
     1: ['Tap Propose staff meeting agenda item.'], 2: ['Type your idea.'], 3: ['Send it. Management picks the agenda before the meeting.'], end: [stW(700)] }),
@@ -5343,16 +5343,16 @@ FEATURE({ group: 'staff', id: 'st-tips', name: 'Tips', section: 'Your money', ta
     1: ['Open Tips.'], 2: ['Your share this week, then each day.'], 3: [stW(900)], 4: ['Past tips: every week this year.'], 6: [ST_LATE, stW(1200)] }),
   stL({ step: 'Laptop', kick: stK('Tips'), title: 'The pool, on a laptop', start: 'DK_staff_ws', sub: 'On a laptop, open Tips payout.', beats: [
     stW(400), ['tap', .065, .578, { to: 'DK_staff_tips', via: 'fade' }],
-    ['stamp', 262 / 1440, 262 / 900, 800 / 1440, 30 / 900, '<div style="width:100%;height:100%;background:#000;display:flex;align-items:center"><span style="font-size:13em;color:#cfcfcf;white-space:nowrap">Split by hours worked. Leftover cents roll into next payout. A late start of 5+ minutes costs 25% of that week’s share, back to the team.</span></div>', { anim: 'fade', ms: 1 }],
+    ['stamp', 262 / 1440, 262 / 900, 800 / 1440, 30 / 900, '<div style="width:100%;height:100%;background:#000;display:flex;align-items:center"><span style="font-size:13em;color:#cfcfcf;white-space:nowrap">Split by hours worked. Leftover cents roll into next payout. Late starts are logged and handled by your bar’s own rules, within Maltese law.</span></div>', { anim: 'fade', ms: 1 }],
     ['count', .178, .14, .3, .08, 0, 1134, { pre: '€', fmt: v => Math.round(v).toLocaleString('en-GB'), size: 106, weight: 600, ms: 900 }],
     ['sub', 'This week’s pool for the whole team.'], stW(900),
     ['sub', 'Split by hours worked. The late-start rule is the only thing taken from a share.'], stHL('DK_staff_tips', 262, 264, 800, 26, 2200),
     ['sub', 'A pool is not paid out while anyone in it has an open clock-in. Clock out every shift.'], stW(1200) ] }),
-  stRem('Your share, by hours', ['Split by hours worked, to the cent', 'Each late start of 5 minutes or more costs 25% of that week’s share', 'In the app: tap your name, then Tips.'])
+  stRem('Your share, by hours', ['Split by hours worked, to the cent', 'Late starts are logged and handled by your bar’s own rules, within Maltese law', 'In the app: tap your name, then Tips.'])
 ]});
 
 FEATURE({ group: 'staff', id: 'st-supplemental', name: 'Supplemental income', section: 'Your money', tags: 'supplemental days, bonus days, cash in, extra pay, banked days', steps: [
-  INTRO({ kick: 'Staff · Your money', title: 'Supplemental income', lead: 'You earn 2.75 supplemental days a month at 40 hours a week. Time off is unpaid, so claim days to cover it, or keep banking them. Unclaimed days are paid out every six months.',
+  INTRO({ kick: 'Staff · Your money', title: 'Supplemental income', lead: 'If your bar offers supplemental days, you build them up as you work, on top of your paid annual leave. Claim them, or keep banking them.',
     lines: ['See how many days you have', 'Pick how many to claim', 'They come with your pay'] }),
   stM(11, { step: 'Claim', kick: stK('Supplemental income'), title: 'Claim your days' }, {
     1: ['Open Supplemental income.'], 2: ['Days banked, and what they are worth.'], 3: [stW(800)], 4: ['Tap Claim.'], 5: ['Tap + for each day you want.'],
@@ -5387,7 +5387,7 @@ FEATURE({ group: 'staff', id: 'st-rules', name: 'House rules in one place', sect
   INTRO({ kick: 'Staff · Your money', title: 'House rules in one place', lead: 'The few rules that touch your money, stated plainly, and how to challenge any decision you think is wrong.',
     lines: ['Late starts', 'Calling in sick', 'Your staff tab', 'Tips payouts', 'How to challenge'] }),
   stRule({ step: 'Late', kick: 'House rules · Late starts', title: 'Late starts', lead: 'Your clock-in time comes from the server clock, so everyone is timed the same way.',
-    lines: ['Each late start of 5 minutes or more costs 25% of that week’s tips share', 'That money goes back to that week’s team', 'Staff meetings: on time is two paid hours, 10 to 30 minutes late is one, later is none. No penalty'] }),
+    lines: ['Late starts are logged and handled by your bar’s own rules, within Maltese law', 'Staff meetings count as paid working time'] }),
   stRule({ step: 'Sick', kick: 'House rules · Calling in sick', title: 'Calling in sick', lead: 'Report sick in the app before your shift. Not reporting at all counts as a no-show.',
     lines: ['Send a photo of your doctor’s note within 48 hours of the shift start, or the shift counts as a no-show', 'Sick pay is paid now, and taken back if no note photo arrives', 'Bring the paper original by the close of the next pay period, the following 25th. A late paper note is corrected in the next payroll'] }),
   stRule({ step: 'Staff tab', kick: 'House rules · Staff tab', title: 'Your staff tab', lead: 'You sign one tab deduction consent, once. Until you do, your tab can’t go over your allowance.',
@@ -5589,7 +5589,7 @@ const LAP = o => Object.assign({ device: 'laptop', enter: 'fade', lead: 1000, ho
 const PH = o => Object.assign({ enter: 'fade', lead: 900, hold: 1800 }, o);
 
 const RM = (title, lines) => REST({ step: 'Remember', kick: 'Remember', title, lines });
-const MG_LATE = 'Each late start of 5 minutes or more costs 25% of that week\u2019s tips share. That money goes back to that week\u2019s team.';
+const MG_LATE = 'Late starts are logged and handled by your bar’s own rules, within Maltese law.';
 
 
 document.head.insertAdjacentHTML('beforeend', `<style>
@@ -5958,7 +5958,7 @@ FEATURE({ group: 'manager', id: 'mg-leave', name: 'Time off and clashes', sectio
     tap0: 'Say no. Olena is told straight away.',
     tap1: 'January has no clash.',
     tap3: 'Approve. Ilgen is told, and the builder blocks those days.' }),
-  REST({ step: 'After', kick: 'Manager · Team time off', title: 'After you approve', lines: ['Approved time off shows in the roster builder as blocked', 'Time off is unpaid: staff claim supplemental days to cover it', 'Time off approved after the roster is out: those shifts go to the open board'] }),
+  REST({ step: 'After', kick: 'Manager · Team time off', title: 'After you approve', lines: ['Approved time off shows in the roster builder as blocked', 'Annual leave is paid, as Maltese law sets. Supplemental days, if your bar offers them, come on top', 'Time off approved after the roster is out: those shifts go to the open board'] }),
   RM('Clashes first', ['Read the clash list before you approve', 'The person is told either way', 'In the app: tap APPS, then Team time off.'])
 ]});
 
@@ -9456,7 +9456,7 @@ window.playShort = function(){
     ssBeat({ step: SS, kick: MIS, lines: [{ t: 'Advocate for a living wage', sz: 'xl' }],
       sub: 'Every hour counted, every tip split in the open, every payslip on time,\nAdvocacy, education, and resources, and an entire ecosystem designed with the staff in mind first.', hold: 3200 }),
     ssCap(R('st-clockin', 1), { kick: 'Staff · Clocking in', title: 'Clock in', sub: 'Open your shift from My roster. If you are within 50m of the bar or connected to its wifi, the app confirms your clock-in, and you are officially on shift.', caps: [] }),
-    ssCap(R('st-tips', 1), { kick: 'Staff Tips', title: 'Your share, as it grows', caps: ['Your share this week, then each day.', 'Past tips: every week this year.', 'A late start of 5 minutes or more costs 25% of that week’s tips share. That money goes back to that week’s team.'] }),
+    ssCap(R('st-tips', 1), { kick: 'Staff Tips', title: 'Your share, as it grows', caps: ['Your share this week, then each day.', 'Past tips: every week this year.', 'Late starts are logged and handled by your bar’s own rules, within Maltese law.'] }),
     ssCap(R('st-pay', 1), { kick: '', title: '', caps: ['Payroll info you can see in real time', 'Correct your hours, challenge a mistake, and get a fully transparent view of the payroll process from start to finish'] }),
     ssCap(R('st-supplemental', 1), { kick: '', title: '', caps: ['See your supplemental income accrued, and claim days to be paid in your next paycheck by the 25th'] }),
     ssCap(R('st-pay', 3), { kick: '', title: '', caps: ['And all your legal payslips, FS3s, and contracts available for sharing and download in one place'] }),
