@@ -1246,7 +1246,7 @@ LIVE.hue = async (c, cx, cy, r, o = {}) => {
 
 
 const RCOL = { Ruby: '#f2f2f2', Sam: '#0057ff', Nico: '#8a2be1', Tess: '#fed403', Dex: '#3e3dc7', Otto: '#e6007e', Rory: '#ff8a00',
-  Geoff: '#00b2b2', Alae: '#3fc1ff', Ilgen: '#ca8a02', Jake: '#ff5fa2', Kiran: '#b5e61d', Giulia: '#d36bff', Jamie: '#e0702a', Olena: '#7f8cff' };
+  Geoff: '#00b2b2', Jamie: '#3fc1ff', Luca: '#ca8a02', Jake: '#ff5fa2', Kiran: '#b5e61d', Giulia: '#d36bff', Jamie: '#e0702a', Olena: '#7f8cff' };
 const rcolBg = p => `background:${RCOL[p] || '#fff'};color:#000`;
 
 
@@ -1509,7 +1509,7 @@ function home(){
 }
 function boot(){
   document.body.insertAdjacentHTML('afterbegin', `
-  <aside class="side"><button type="button" class="brand" aria-label="Back to the start"><span class="bw"><img class="blsc" src="img/lsc_h.png" alt="Lost Souls Club"><span class="bn">STAFF ROOM</span></span></button><button type="button" class="shut" aria-label="Close contents"></button><label class="sbs"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input class="sbq" type="search" placeholder="Find a workflow" aria-label="Find a workflow"></label><p class="sbnone" hidden></p><nav class="sbnav" aria-label="Features"></nav></aside>
+  <aside class="side"><button type="button" class="brand" aria-label="Back to the start"><span class="bw"><img class="blsc" src="img/lsc_h.png" alt="Lost Souls Club"><span class="bn">STAFF ROOM™</span></span></button><button type="button" class="shut" aria-label="Close contents"></button><label class="sbs"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input class="sbq" type="search" placeholder="Find a workflow" aria-label="Find a workflow"></label><p class="sbnone" hidden></p><nav class="sbnav" aria-label="Features"></nav></aside>
   <div class="scrim"></div>
   <header class="top"><button type="button" class="menu" aria-label="Menu"><svg viewBox="0 0 18 14"><path d="M1 2h16M1 7h16M1 12h16"/></svg></button><p class="fname"></p><p class="sname"></p><nav class="steps" aria-label="Steps"></nav></header>
   <main class="stage"><button type="button" class="sarr pv" aria-label="Previous step"><svg viewBox="0 0 12 20"><path d="M10 2 L2 10 L10 18"/></svg></button><button type="button" class="sarr nx" aria-label="Next step"><svg viewBox="0 0 12 20"><path d="M2 2 L10 10 L2 18"/></svg></button><button type="button" class="skipin" hidden>Skip to the workflow →</button><button type="button" class="skipnx">Skip to next section →</button><div class="vprog" role="slider" aria-label="Timeline" tabindex="0"><i></i><b class="vdot"></b></div><button type="button" class="vclose" aria-label="Close the intro">Close ✕</button></main>
@@ -1608,7 +1608,7 @@ function tellMore(src){
     <p class="tmmk">STAFF ROOM</p><h2 id="tmmh">Tell me more</h2>${PILOT_OFFER}
     <form novalidate><label class="tmml">Your email<input type="email" name="e" required autocomplete="email" placeholder="you@yourbar.com"></label>
     <label class="tmml">Your bar <small>(optional)</small><input type="text" name="b" maxlength="120" autocomplete="organization"></label>
-    <label class="tmmc"><input type="checkbox" name="c" required><span>You can contact me about STAFF ROOM. I can ask you to stop at any time.</span></label>
+    <label class="tmmc"><input type="checkbox" name="c" required><span>You can contact me about STAFF ROOM™. I can ask you to stop at any time.</span></label>
     <p class="tmmerr" hidden></p><button type="submit" class="tmms">Send</button></form><p class="tmmok" hidden>Thank you. We will be in touch.</p></div>`;
   document.body.appendChild(m); requestAnimationFrame(() => m.classList.add('in'));
   const f = $('form', m), err = $('.tmmerr', m), close = () => { m.remove(); document.removeEventListener('keydown', esc); if (!was) setPaused(false); };
@@ -2104,7 +2104,7 @@ const DAY_MSGS = [
   { n: 'Maria', cp: 'PHOTO', t: '08:55', s: 'New glassware from Monday', p: 'Photo of the new glassware par sheet', u: 1, ph: 1 },
   { n: 'Bar team', cp: 'GROUP · 6', t: '08:30', s: 'December rota is up', p: 'Boss: December rota is up, check your shifts' },
   { n: 'Boss', cp: 'LISTEN UP', t: '07:40', s: 'Re: Soundcheck moved to 19:30', p: "Maria: Do we have heaters for the terrace?" },
-  { n: 'Dusk Busk', cp: 'EVENT CHAT', t: 'Yesterday', s: 'Wed 25 Nov · the steps', p: 'Ilgen: Advance message for Geoff, Ana, Moritz' },
+  { n: 'Dusk Busk', cp: 'EVENT CHAT', t: 'Yesterday', s: 'Wed 25 Nov · the steps', p: 'Luca: Advance message for Geoff, Ana, Moritz' },
   { n: 'Lena Shaw', t: 'Yesterday', s: 'Swap Saturday?', p: "Any chance you'd take my Sat 28 close? I'll do your...", u: 1 },
   { n: 'Boss', cp: 'TO-DO', t: 'Yesterday', s: 'New to-do: Rework the weekly order sheet', p: 'Due Mon 30 Nov · €75 on completion · Yes, Chef?' },
   { n: 'Staff Room', t: 'Thu 19', s: 'Supplemental income claim received', p: '3 days (€228.00) will be paid with your November pay' },
@@ -2763,20 +2763,20 @@ const toHome = ox => ['go', HOME, 'zoomout', { ox, oy: .93 }];
 
 
 const PC = { Ruby:['#f2f2f2','#000'], Otto:['#e3017e','#fff'], Nico:['#892fcd','#fff'], Tess:['#ffd403','#000'], Dex:['#3e3dc7','#fff'], Rory:['#ff8a00','#000'],
-  Sam:['#0057ff','#fff'], Geoff:['#00b3b2','#000'], Alae:['#3fc1ff','#000'], Ilgen:['#c98b06','#000'] };
+  Sam:['#0057ff','#fff'], Geoff:['#00b3b2','#000'], Jamie:['#3fc1ff','#000'], Luca:['#c98b06','#000'] };
 const DAYS = [['MON',23],['TUE',24],['WED',25],['THU',26],['FRI',27],['SAT',28],['SUN',29]];
 const WK = [
   ['CAFÉ SOCIETY', [
-    ['Prep',     ['Ruby','Ruby','Ruby','Ruby','Otto','Alae','Ruby']],
+    ['Prep',     ['Ruby','Ruby','Ruby','Ruby','Otto','Jamie','Ruby']],
     ['AM Bar',   ['Sam','Geoff','Nico','Nico','Ruby','Nico','LSC']],
     ['AM Floor', ['Dex','Tess','Dex','Tess','Dex','Otto','LSC']],
     ['PM Bar 1', ['Geoff','Rory','Sam','Rory','Tess','Geoff','LSC']],
-    ['Bar 2',    ['Rory','Alae','Geoff','Sam','Rory','Tess','LSC']],
-    ['Floor 1',  ['Tess','Sam','Otto','Alae','Sam','Sam','LSC']],
-    ['Floor 2',  ['OPEN','Dex','Rory','Ilgen','OPEN','Dex','LSC']] ]],
+    ['Bar 2',    ['Rory','Jamie','Geoff','Sam','Rory','Tess','LSC']],
+    ['Floor 1',  ['Tess','Sam','Otto','Jamie','Sam','Sam','LSC']],
+    ['Floor 2',  ['OPEN','Dex','Rory','Luca','OPEN','Dex','LSC']] ]],
   ['OYSTER GROTTO', [
-    ['Shucker',  ['Otto','Otto','Ilgen','Geoff','Nico','Rory','Otto']],
-    ['Floor (OG)',['Nico','Nico','Tess','Dex','Ilgen','Ruby','Tess']] ]]
+    ['Shucker',  ['Otto','Otto','Luca','Geoff','Nico','Rory','Otto']],
+    ['Floor (OG)',['Nico','Nico','Tess','Dex','Luca','Ruby','Tess']] ]]
 ];
 const cellCls = n => n === 'OPEN' ? 'op' : n === 'LSC' ? 'lsc' : '';
 const cellSty = n => PC[n] ? `background:${PC[n][0]};color:${PC[n][1]}` : '';
@@ -2846,14 +2846,14 @@ const GRID = [
   ['Hire & leave','HIRE & LEAVE','MANAGERS + BOSS','doorin'],['Generate invoice','GENERATE INVOICE','MANAGERS + BOSS','invoice'],['Night report','NIGHT REPORT','BOSS','nightvoice'],
   ['Dashboard','DASHBOARD','BOSS + ACCOUNTANT','gauge'],['Ledger','LEDGER','BOSS + ACCOUNTANT','ledger'],['Accountant','ACCOUNTANT','ACCOUNTANT + BOSS','coins'],
   ['Access & approvals','ACCESS & APPROVALS','BOSS','key'],['Staff list','STAFF LIST','BOSS','people'],['Contracts','CONTRACTS','BOSS','pen'],
-  ['Work permits','WORK PERMITS','BOSS · ALAE · ILGEN','passport'],['LEGAL','LEGAL','BOSS · ALAE · ILGEN · ACCOUNTANT','scale'],['Apron Cred','APRON CRED','2027','apron'],
+  ['Work permits','WORK PERMITS','BOSS · JAMIE · LUCA','passport'],['LEGAL','LEGAL','BOSS · MANAGERS · ACCOUNTANT','scale'],['Staff Training','STAFF TRAINING','2027','apron'],
   ['CCTV','CCTV','2027','cctv'],['Light controls','LIGHT CONTROLS','2027','bulb'],['Send an SOS','SEND AN SOS','2027','siren'],['Locals map','LOCALS MAP','2027','globe'],
   ['Community board','COMMUNITY BOARD','2027','pushpin'],['Valletta what\'s on','WHAT\'S ON','2027','cheers'],['Group buying','GROUP BUYING','2027','banknote']
 ];
 
 const SEES = {
   staff: w => ['', 'SHOP STAFF', '2027'].includes(w),
-  managers: w => ['', 'SHOP STAFF', '2027', 'MANAGERS + BOSS', 'MANAGERS ONLY', 'PAYOUT MANAGERS'].includes(w) || /ALAE/.test(w),
+  managers: w => ['', 'SHOP STAFF', '2027', 'MANAGERS + BOSS', 'MANAGERS ONLY', 'PAYOUT MANAGERS'].includes(w) || /JAMIE/.test(w),
   jake: () => true, all: () => true
 };
 const AG = { top: 236, row: 170, left: 18, col: 168 };
@@ -3647,8 +3647,8 @@ const appbSlides = [
   ['tap', .4, .116, { to:'F_lc_02_january', via:'fade' }],
   ['tap', .905, .762, { to:'F_lc_03_approved', via:'fade' }],
   ['tap', .905, .762],
-  ['par', ...[.052, .184, .316, .448, .58].map((x, i) => ['stamp', x, .414, .104, .02, '<div class="appb-chip" style="justify-content:flex-start;padding-left:.5em;font-size:11em;letter-spacing:.02em">Ilgen</div>', { anim:'pop', ms:260 + i * 60 }]),
-    ['stamp', .04, .735, .92, .07, '<div style="height:100%;background:#000;display:flex;align-items:center"><span class="appb-gtag" style="font-size:13em">APPROVED · ILGEN TOLD</span></div>', { anim:'up', ms:300 }]]
+  ['par', ...[.052, .184, .316, .448, .58].map((x, i) => ['stamp', x, .414, .104, .02, '<div class="appb-chip" style="justify-content:flex-start;padding-left:.5em;font-size:11em;letter-spacing:.02em">Luca</div>', { anim:'pop', ms:260 + i * 60 }]),
+    ['stamp', .04, .735, .92, .07, '<div style="height:100%;background:#000;display:flex;align-items:center"><span class="appb-gtag" style="font-size:13em">APPROVED · LUCA TOLD</span></div>', { anim:'up', ms:300 }]]
 ], hold:1000 },
 
 
@@ -4094,7 +4094,7 @@ S.slides.push(
   ['check', .093, .446, { shape: 'box', fill: '#fff', size: 30 }],
   ['stamp', .55, .057, .41, .022, '<div class="appc-txt" style="justify-content:flex-end;font-size:12.5em;letter-spacing:.2em;font-weight:600;color:#bdbdbd">5 SELECTED</div>', { anim: 'fade', ms: 180 }],
   ['tap', .5, .728], ['live', 'appcBack', 'JA4', .553],
-  ['stamp', .45, .52, .5, .02, '<div class="appc-txt" style="justify-content:flex-end;font-size:15.5em;color:#bdbdbd">Boss, Ilgen, Alae, Sam, <span style="color:#fff">&nbsp;Geoff</span></div>', { anim: 'fade', ms: 300 }],
+  ['stamp', .45, .52, .5, .02, '<div class="appc-txt" style="justify-content:flex-end;font-size:15.5em;color:#bdbdbd">Boss, Luca, Jamie, Sam, <span style="color:#fff">&nbsp;Geoff</span></div>', { anim: 'fade', ms: 300 }],
  ], hold: 900 },
 
 { kick: JT, title: 'Staff list', roles: JK, start: '#appc_sw3', enter: 'zoom', beats: [
@@ -4165,8 +4165,8 @@ const ICO = {
   gauge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17a9 9 0 0 1 18 0"/><path d="M12 17l4-6"/></svg>'
 };
 const LS = (y, lab, ic, on) => [0, y, .17, .036, `<div class="lap-side" style="${on ? 'background:#fff;color:#000' : ''}">${ic}<span>${lab}</span></div>`];
-const RC = { MO: .2645, TU: .3365, WE: .4085, TH: .4805, FR: .5525, SA: .6245, SU: .6965 }, RR = { Jake: .4725, Alae: .5235, Geoff: .5745, Kiran: .6255, Giulia: .6765, Jamie: .7275, Olena: .7785 };
-const WEEK = { Alae: ['MO', 'TU', 'FR', 'SA'], Olena: ['MO', 'SA'], Jamie: ['TU', 'WE', 'TH', 'FR'], Kiran: ['WE', 'TH', 'FR', 'SA'], Jake: ['TH', 'FR'], Giulia: ['FR', 'SA', 'SU'], Geoff: ['SA', 'SU'] };
+const RC = { MO: .2645, TU: .3365, WE: .4085, TH: .4805, FR: .5525, SA: .6245, SU: .6965 }, RR = { Jake: .4725, Jamie: .5235, Geoff: .5745, Kiran: .6255, Giulia: .6765, Jamie: .7275, Olena: .7785 };
+const WEEK = { Jamie: ['MO', 'TU', 'FR', 'SA'], Olena: ['MO', 'SA'], Jamie: ['TU', 'WE', 'TH', 'FR'], Kiran: ['WE', 'TH', 'FR', 'SA'], Jake: ['TH', 'FR'], Giulia: ['FR', 'SA', 'SU'], Geoff: ['SA', 'SU'] };
 const FILLS = [];
 Object.keys(RC).forEach(d => Object.keys(RR).forEach(p => { if ((WEEK[p] || []).includes(d)) FILLS.push([d, p]); }));
 LIVE.lapFill = async c => {
@@ -4451,7 +4451,7 @@ HTMLS['#net_locals'] = { size: [540, 1169], html: () => {
   const G = NETG, B = [0, 0, 37, 33.5];
   const cl = G.C.map((c, i) => c.dots.map(p => `<circle class="lmd" cx="${p[0]}" cy="${p[1]}" r=".34" fill="#fff"/>`).join('')).join('') + G.VD.map(p => `<circle class="lmd" cx="${p[0]}" cy="${p[1]}" r=".34" fill="#fff"/>`).join('');
   return `<div class="netx"><div class="tp"><u>← Apps</u><span>2027 · all bars</span></div>
-   <h1>Locals map</h1><p class="sb">Locals prices at every STAFF ROOM bar in Malta and Gozo. Tap an area.</p>
+   <h1>Locals map</h1><p class="sb">Locals prices at every STAFF ROOM™ bar in Malta and Gozo. Tap an area.</p>
    <div class="netmap"><svg viewBox="${B.join(' ')}" class="lmsvg" preserveAspectRatio="xMidYMid meet"><g class="lmcam">
      <path d="${netPath(G.MALTA, 1)}${netPath(G.GOZO, 1)}${netPath(G.COMINO, 1)}" fill="#121212" stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
      ${cl}<circle cx="${G.CS[0]}" cy="${G.CS[1]}" r=".5" class="lmr" fill="none" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
@@ -4472,7 +4472,7 @@ LIVE.netLocalsZoom = async (c) => {
   const lb = $('.lmh', L.el), ln = $('.lmn', L.el), list = $('.lml', L.el);
   await c.tween(220, e => { list.style.opacity = 1 - e; }, E.io);
   lb.textContent = 'Valletta'; ln.textContent = 'Locals lists';
-  list.innerHTML = [['The Copper Fox', 'Our list. Set by Boss, the same on every phone', 'OURS'], ['A STAFF ROOM bar · 120 m', 'Hospitality staff and locals', '›'], ['A STAFF ROOM bar · 260 m', 'Hospitality staff', '›'], ['A STAFF ROOM bar · 380 m', 'Locals, Sunday to Thursday', '›']].map(([a, b, x]) => `<div class="rw"><div><b>${a}</b><small>${b}</small></div><em>${x}</em></div>`).join('');
+  list.innerHTML = [['The Copper Fox', 'Our list. Set by Boss, the same on every phone', 'OURS'], ['A STAFF ROOM™ bar · 120 m', 'Hospitality staff and locals', '›'], ['A STAFF ROOM™ bar · 260 m', 'Hospitality staff', '›'], ['A STAFF ROOM™ bar · 380 m', 'Locals, Sunday to Thursday', '›']].map(([a, b, x]) => `<div class="rw"><div><b>${a}</b><small>${b}</small></div><em>${x}</em></div>`).join('');
   await c.tween(380, e => { list.style.opacity = e; list.style.transform = `translateY(${(1 - e) * 16}em)`; }, E.out);
 };
 
@@ -4480,11 +4480,11 @@ LIVE.netLocalsZoom = async (c) => {
 const NETICO = { glass: 'M10 6 L38 6 L24 24 Z M24 24 L24 40 M16 42 L32 42', moon: 'M36 33 A16 16 0 1 1 21 6 A12.5 12.5 0 0 0 36 33 Z', bottle: 'M20 4 L28 4 L28 13 C28 17 35 19 35 27 L35 44 L13 44 L13 27 C13 19 20 17 20 13 Z M13 30 L35 30', warn: 'M24 5 L44 42 L4 42 Z M24 18 L24 30 M24 35 L24 37', coins: 'M6 14 C6 8 30 8 30 14 C30 20 6 20 6 14 Z M6 14 L6 30 C6 36 30 36 30 30 L30 14 M18 40 C18 46 42 46 42 40 L42 26', key: 'M30 18 A10 10 0 1 0 20 28 L8 40 L14 44 L16 40 L20 42 L22 36 L28 30' };
 const netBadge = (ic, n, lk) => `<div class="${lk ? 'lk' : ''}"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${NETICO[ic]}"/></svg><span>${n}</span></div>`;
 HTMLS['#net_apron'] = { size: [540, 1169], html: `<div class="netx"><div class="tp"><u>← Apps</u><span>Geoff Dahmer</span></div>
-  <h1>Apron Cred</h1><p class="sb">Your training, and the road to your apron.</p>
+  <h1>Staff Training</h1><p class="sb">Your training, and the road to your apron.</p>
   <div class="lb"><span>Training · Bar 1</span><span>2 of 3</span></div>
   <div class="netprog"><i class="apb"></i></div>
   <div class="netbadges">${netBadge('glass', 'Spec test')}${netBadge('moon', 'The close')}${netBadge('bottle', 'Stock count')}${netBadge('warn', 'Allergens')}${netBadge('coins', 'Cash up', 1)}${netBadge('key', 'Lock up', 1)}</div>
-  <div class="netck dn"><i></i><div><b>Pass the spec test</b><small>House recipes, with Ilgen</small></div></div>
+  <div class="netck dn"><i></i><div><b>Pass the spec test</b><small>House recipes, with Luca</small></div></div>
   <div class="netck dn"><i></i><div><b>Run three closes</b><small>Signed off by a manager</small></div></div>
   <div class="netck apc"><i></i><div><b>Cash up with a manager</b><small>Tonight's close</small></div></div>
   <div class="apr"><div class="lb"><span>Earning your apron</span><span>Details to come</span></div>
@@ -4533,7 +4533,7 @@ const G1 = [
   
   R(K1, T1, { title: 'Bring your team in', start: 'net_bz5', beats: [
     ['wait', 200],
-    n('net_bz5').type(23, 280, 494, 132, 'Ilgen, General manager\nKiran, Bar manager\nGeoff Dahmer, Bartender', { size: 17, wrap: true, cps: 30, hold: 200 }),
+    n('net_bz5').type(23, 280, 494, 132, 'Luca, General manager\nKiran, Bar manager\nGeoff Dahmer, Bartender', { size: 17, wrap: true, cps: 30, hold: 200 }),
     n('net_bz5').tap(270, 976, {}),
     n('net_bz5').pill(860, pill('5 invites sent'), { hold: 1000 })
   ], hold: 500 }),
@@ -4646,7 +4646,7 @@ const G2 = [
     n('F_bl_06_new_warning').type(24, 518, 492, 46, 'Out of limes. Anyone spare a bag?', { size: 22, cps: 26, hold: 120 }),
     tapStamp('F_bl_06_new_warning', 383, 1048, 291, 1021, 185, 55, 'All of Valletta', 'on', 11.5),
     n('F_bl_06_new_warning').chip(117, 1021, 85, 55, '500 m', 'off', 11.5),
-    ['wait', 200], n('F_bl_06_new_warning').pill(880, pill('Sent to every STAFF ROOM phone in Valletta'), { hold: 1200 })
+    ['wait', 200], n('F_bl_06_new_warning').pill(880, pill('Sent to every STAFF ROOM™ phone in Valletta'), { hold: 1200 })
   ], hold: 400 }),
   R(K2, T2, { title: 'Power cut on the street', start: '#net_bl01', beats: [
     n('#net_bl01').tap(360, 420, { to: 'F_bl_04_private_reply', via: 'push' }),
@@ -4764,7 +4764,7 @@ const G3 = [
     n('F_ro_02_predicted').tap(135, 1306, {}), n('F_ro_02_predicted').pill(1220, pill('Saved as Christmas'), { hold: 900 })
   ], hold: 400 }),
   
-  R(K3, T3, { title: 'Apron Cred', start: '#net_apron', beats: [
+  R(K3, T3, { title: 'Staff Training', start: '#net_apron', beats: [
     ['wait', 600], n('#net_apron').tap(38, 652, {}), ['live', 'netApron'], ['wait', 300],
     n('#net_apron').hl(14, 820, 512, 330, { hold: 1400 })
   ], hold: 500 }),
@@ -4874,7 +4874,7 @@ SECTIONS.end = { label:'Join', slides:[
      const others = ROLES.filter(r => r.id !== ROLE.id).map(r => `<button type="button" data-seat="${r.id}">${r.pick}</button>`).join('');
      return `<div class="pad"><div class="en">
        <h2 class="big rv">${_ENDLINE[ROLE.id] || ''}</h2>
-       <div class="tr rv"><p><b>Speak another language?</b> Help check STAFF ROOM in it, so every new starter reads it in their own. Paid, from January.</p><a class="smu" href="https://claude.ai/artifact/VybxRmGY1Yd1osu9bqK4Um" target="_blank" rel="noopener">SIGN ME UP</a></div>
+       <div class="tr rv"><p><b>Speak another language?</b> Help check STAFF ROOM™ in it, so every new starter reads it in their own. Paid, from January.</p><a class="smu" href="https://claude.ai/artifact/VybxRmGY1Yd1osu9bqK4Um" target="_blank" rel="noopener">SIGN ME UP</a></div>
        <a class="ref rv" href="#" aria-disabled="true" data-noref>REFERRAL PROGRAMME<span aria-hidden="true">→</span></a>
        <p class="pil rv">STAFF ROOM goes live as a pilot programme on 1 Jan 2027. Stay tuned for more details.</p>
        <div class="seats rv"><span class="lbl">See it from another seat</span>${others}<button type="button" class="bk" data-start>Back to start</button></div>
@@ -5669,7 +5669,7 @@ HTMLS['#mg_sk_ok'] = { size: [540, 1174], html: () => MGS(`${mgHd('APPROVALS', '
 
 {
   const days = [['MO', '27', '€2.4k', 2], ['TU', '28', '€2.1k', 2], ['WE', '29', '€2.5k', 2], ['TH', '30', '€3.3k', 3], ['FR', '31', '€7.8k', 6], ['SA', '1', '€5.5k', 5], ['SU', '2', '€2.8k', 2]];
-  const ppl = [['Alae', [1, 1, 0, 1, 1, 0, 0]], ['Geoff', ['u', 'u', 'u', 'u', 'u', 1, 1]], ['Kiran', [1, 0, 1, 1, 1, 1, 0]], ['Giulia', [0, 'u', 0, 0, 1, 1, 0]],
+  const ppl = [['Jamie', [1, 1, 0, 1, 1, 0, 0]], ['Geoff', ['u', 'u', 'u', 'u', 'u', 1, 1]], ['Kiran', [1, 0, 1, 1, 1, 1, 0]], ['Giulia', [0, 'u', 0, 0, 1, 1, 0]],
     ['Jamie', [0, 1, 1, 0, 1, 1, 0]], ['Olena', [0, 0, 'u', 'u', 'u', 1, 1]], ['Nico', [0, 0, 0, 1, 1, 0, 0]]];
   const wage = [152, 152, 152, 228, 380, 380, 152], bud = [170, 170, 170, 250, 420, 365, 170];
   const X = i => 329 + i * 104, Y = r => 238 + r * 48;
@@ -5708,7 +5708,7 @@ HTMLS['#mg_sk_ok'] = { size: [540, 1174], html: () => MGS(`${mgHd('APPROVALS', '
     ['Aperitivo bitter 70cl', '2.1 bottles', '2.0 bottles', '−0.1', ''], ['Blanco tequila 70cl', '1.3 bottles', '1.3 bottles', '0', ''],
     ['Prosecco 75cl', '18 bottles', '16 bottles', '−2', '<span class="mgxtg mgxgy">LOGGED · BROKEN ×2</span>'], ['White rum 70cl', '2.6 bottles', '2.5 bottles', '−0.1', ''], ['Coffee liqueur 70cl', '0.8 bottles', '0.8 bottles', '0', '']];
   const C = [265, 505, 640, 775, 945];
-  const L = [['Fri 18', 'Prosecco 75cl × 2', 'Broken in the delivery', 'Rory'], ['Sat 19', 'Negroni × 1', 'Comp: a guest’s drink was wrong', 'Alae'], ['Sun 20', 'Lime juice 1 l', 'Out of date', 'Nico']];
+  const L = [['Fri 18', 'Prosecco 75cl × 2', 'Broken in the delivery', 'Rory'], ['Sat 19', 'Negroni × 1', 'Comp: a guest’s drink was wrong', 'Jamie'], ['Sun 20', 'Lime juice 1 l', 'Out of date', 'Nico']];
   HTMLS['#mg_lap_var'] = { size: [1440, 900], html: () => `<div class="mg-lg"><img alt="" src="img/DK_mgr_inv.jpg" style="left:0;top:0;width:1440em;height:900em">
     <div style="left:249em;top:0;width:1134em;height:900em;background:#000"></div>
     <svg viewBox="0 0 24 24" style="left:265em;top:22em;width:24em;height:24em" fill="none" stroke="#fff" stroke-width="2"><path d="M20 12 H5 M11 5 L4 12 L11 19"/></svg>
@@ -5737,13 +5737,13 @@ HTMLS['#mg_sk_ok'] = { size: [540, 1174], html: () => MGS(`${mgHd('APPROVALS', '
     <div class="mgxlb" style="top:590em"><span>WHY, IN A LINE</span></div>
     <div class="mgxin" style="left:32em;top:622em;width:476em"><span>What happened?</span></div>
     <div class="mgxlb" style="top:712em"><span>LOGGED TONIGHT · 1</span></div>
-    ${mgRow(744, 66, 'Negroni × 1', 'Comp · a guest’s drink was wrong · Alae', '')}
+    ${mgRow(744, 66, 'Negroni × 1', 'Comp · a guest’s drink was wrong · Jamie', '')}
     <div class="mgxbt mgxw" style="left:32em;top:1060em;width:476em"><b>LOG IT</b></div>`) };
 }
 
 
 {
-  const on = [['Alae', 'Manager · 17:00 – 02:00'], ['Kiran', 'Bar 1 · 18:00 – 02:00'], ['Giulia', 'Bar 1 · 18:00 – 02:00'], ['Jamie', 'Bar 2 · 19:00 – 02:00'], ['Hugo Shaw', 'Bar 2 · 19:00 – 02:00'], ['Nico', 'Floor · 20:00 – 02:00']];
+  const on = [['Jamie', 'Manager · 17:00 – 02:00'], ['Kiran', 'Bar 1 · 18:00 – 02:00'], ['Giulia', 'Bar 1 · 18:00 – 02:00'], ['Jamie', 'Bar 2 · 19:00 – 02:00'], ['Hugo Shaw', 'Bar 2 · 19:00 – 02:00'], ['Nico', 'Floor · 20:00 – 02:00']];
   HTMLS['#mg_ph_tonight'] = { size: [540, 1174], html: () => MGS(`${mgHd('WORKSPACE', 'FRI 18 DEC · 22:40')}
     <div class="mgxt" style="left:30em;top:116em"><span>TONIGHT</span></div>
     <div class="mgxlb" style="top:186em"><span>SALES SO FAR</span></div>
@@ -5962,7 +5962,7 @@ FEATURE({ group: 'manager', id: 'mg-leave', name: 'Time off and clashes', sectio
     hl0: 'December: two bartenders off on the same days.',
     tap0: 'Say no. Olena is told straight away.',
     tap1: 'January has no clash.',
-    tap3: 'Approve. Ilgen is told, and the builder blocks those days.' }),
+    tap3: 'Approve. Luca is told, and the builder blocks those days.' }),
   REST({ step: 'After', kick: 'Manager · Team time off', title: 'After you approve', lines: ['Approved time off shows in the roster builder as blocked', 'Annual leave is paid, as Maltese law sets. Supplemental days, if your bar offers them, come on top', 'Time off approved after the roster is out: those shifts go to the open board'] }),
   RM('Clashes first', ['Read the clash list before you approve', 'The person is told either way', 'In the app: tap APPS, then Team time off.'])
 ]});
@@ -6808,13 +6808,13 @@ const chip = (x, y, w, t, cls = '') => `<div class="ow-ch ${cls}" style="left:${
 
 
 HTMLS['#ow_ap1'] = { size: [540, 1551], base: 'AP1_Jake_approvals_table_all', html: () => `<div class="ow-w"><img alt="" src="${imgSrc('AP1_Jake_approvals_table_all')}">
-  ${A(30, 476, 400, 26, '<span style="font-size:15.5em;color:#bdbdbd">Ilgen · Alae · 24 h</span>', 'ow-fade ow-hid ow-new', 'background:#000')}
+  ${A(30, 476, 400, 26, '<span style="font-size:15.5em;color:#bdbdbd">Luca · Jamie · 24 h</span>', 'ow-fade ow-hid ow-new', 'background:#000')}
   ${A(20, 430, 500, 330, `
     ${A(20, 18, 440, null, '<span class="ow-lab">MISSED PUNCH · WHO APPROVES</span>')}
     ${A(20, 50, 440, null, '<span class="ow-labm">APPROVER</span>')}
-    <div class="ow-ap">${chip(20, 72, 140, 'BAR MANAGER', 'sel a0')}${chip(168, 72, 96, 'ILGEN', 'a1')}${chip(272, 72, 96, 'ALAE')}${chip(376, 72, 96, 'BOSS')}</div>
+    <div class="ow-ap">${chip(20, 72, 140, 'BAR MANAGER', 'sel a0')}${chip(168, 72, 96, 'LUCA', 'a1')}${chip(272, 72, 96, 'JAMIE')}${chip(376, 72, 96, 'BOSS')}</div>
     ${A(20, 130, 440, null, '<span class="ow-labm">BACKUP</span>')}
-    ${chip(20, 152, 96, 'ALAE', 'sel')}${chip(124, 152, 96, 'BOSS')}${chip(228, 152, 96, 'NONE')}
+    ${chip(20, 152, 96, 'JAMIE', 'sel')}${chip(124, 152, 96, 'BOSS')}${chip(228, 152, 96, 'NONE')}
     ${A(20, 210, 440, null, '<span class="ow-labm">NUDGE AFTER</span>')}
     ${chip(20, 232, 96, '12 H')}${chip(124, 232, 96, '24 H', 'sel')}${chip(228, 232, 96, '48 H')}
     ${A(20, 280, 458, 40, '<b>SAVE</b>', 'ow-btn')}
@@ -6899,10 +6899,10 @@ FEATURE({ group: 'owner', id: 'ow-delegate', name: 'Who approves what', section:
     lines: ['Boss picks the approver and backup', 'Locked types stay with Boss', 'He chooses which pings he gets'] }),
   { step: 'Who approves', kick: K + 'Delegating', title: 'Hand off a type of yes', sub: 'Every request type, its approver, its backup and its nudge time.', start: '#ow_ap1', enter: 'zoom', lead: 1100, beats: [
     ['wait', 700], HL('#ow_ap1', 32, 250, 476, 34, { hold: 1200 }),
-    sub('Your missed punches go to the bar manager. Boss hands them to Ilgen.'),
+    sub('Your missed punches go to the bar manager. Boss hands them to Luca.'),
     T('#ow_ap1', 486, 476), ON('.ow-sh'), ['wait', 900],
     T('#ow_ap1', 236, 522), ON('.ow-ap'), ['wait', 700],
-    sub('Alae stays as backup: she gets it if Ilgen is off or hasn’t answered in 24 hours.'), ['wait', 1600],
+    sub('Jamie stays as backup: she gets it if Luca is off or hasn’t answered in 24 hours.'), ['wait', 1600],
     T('#ow_ap1', 270, 730), ON('.ow-sh', false), ['wait', 200], ON('.ow-new'), ['wait', 1000],
     sub('Bonuses and shop refunds are LOCKED. Only Boss approves those.'), ['scroll', .35, 900],
     HL('#ow_ap1', 32, 760, 476, 64, { hold: 1600 }), ['wait', 600]
@@ -7508,12 +7508,12 @@ const MAPSLIDE = (step, a, b, kick, title, sub, at) => ({
   }
 });
 FEATURE({ group: 'soon', id: 'cs-network', name: 'The network', steps: [
-  INTRO({ kick: 'Coming soon · The network', title: 'One bar. Then a street.', lead: 'STAFF ROOM is built for Café Society first. Some of its best features only work when the bars around us use it too.',
+  INTRO({ kick: 'Coming soon · The network', title: 'One bar. Then a street.', lead: 'STAFF ROOM™ is built for Café Society first. Some of its best features only work when the bars around us use it too.',
     lines: ['Valletta first', 'Then Malta and Gozo', 'One day, maybe, bar streets around the world'] }),
   MAPSLIDE('Valletta', MT_A, MT_B, 'Coming soon · The network', 'It starts on one street.', 'Café Society first. Then the bars around it in Valletta, each one a dot, each one connected.', [700, 1900]),
   MAPSLIDE('Malta', MT_B, MT_C, 'Coming soon · The network', 'Then the island.', 'Sliema, St Julian’s, the Three Cities, Mdina, Gozo. Every bar that joins makes the network more useful to the others.', [4300, 5300]),
   MAPSLIDE('The world', MT_C, MT_END, 'Coming soon · The network', 'Then, who knows?', 'Nightlife hotspots around the world could join the same way, one street at a time.', [5800, 7000]),
-  REST({ step: 'What’s next', kick: 'Coming soon', title: 'Four kinds of coming soon', lines: ['<b>Ready for any venue.</b> Built and working.', '<b>Needs the street.</b> Works once other bars join STAFF ROOM.', '<b>Later.</b> Planned for 2027, after the app goes live.', '<b>In your language.</b> Translation, and the team that checks it.'] })
+  REST({ step: 'What’s next', kick: 'Coming soon', title: 'Four kinds of coming soon', lines: ['<b>Ready for any venue.</b> Built and working.', '<b>Needs the street.</b> Works once other bars join STAFF ROOM™.', '<b>Later.</b> Planned for 2027, after the app goes live.', '<b>In your language.</b> Translation, and the team that checks it.'] })
 ]});
 
 
@@ -7545,9 +7545,9 @@ LAP('#soon_lap_book', () => `<div class="sl">${lapSide('Your bar · desktop', [[
 
 
 LAP('#soon_lap_comm', () => `<div class="sl">${lapSide('Bar manager · desktop', [['Workspace', ['Workspace']], ['Floor', ['Private events', 'Music & acts', 'Safe night']], ['Stock', ['Inventory', 'Stock between sites', 'Allergens', 'Deliveries']], ['People', ['Roster builder', 'Open shifts', 'Supplemental income', 'Team']], ['Money', ['Tips payout', 'Accountant export']]], 'Workspace')}
-  <div class="mn"><div class="lh"><div><div class="k">Fri 17 · 18:40</div><h1>Workspace</h1></div><div class="k">Bar manager · Alae</div></div>
+  <div class="mn"><div class="lh"><div><div class="k">Fri 17 · 18:40</div><h1>Workspace</h1></div><div class="k">Bar manager · Jamie</div></div>
    <div class="lbl" style="margin:1.47em 0 0.63em">Needs you</div>
-   ${[['Reply to Sarah Camilleri', 'Event enquiry · 60 guests', 'Open', 1], ['Bar fridge (dairy) too warm', '6.2 °C at 14:10', 'Log', 1], ['Invoice missing · Blue Harbour', 'Asked Sun 12', 'Chase'], ['Time off · Olena Kovalenko', '3 days · unpaid', 'Approve'], ['Time off · Kiran Thapa', 'Mon 10 · 1 day', 'Approve'], ['Alae', 'Can you do the stock count before 19:00?', 'Read']].map(r => `<div class="tr" style="grid-template-columns:1fr auto;padding:9em 0 9em 10em;border-left:3em solid ${r[3] ? '#ff5a4f' : 'transparent'}"><span><b>${r[0]}</b><small>${r[1]}</small></span><span class="bt${r[2] === 'Approve' || r[2] === 'Chase' ? ' f' : ''}"><span>${r[2]}</span></span></div>`).join('')}
+   ${[['Reply to Sarah Camilleri', 'Event enquiry · 60 guests', 'Open', 1], ['Bar fridge (dairy) too warm', '6.2 °C at 14:10', 'Log', 1], ['Invoice missing · Blue Harbour', 'Asked Sun 12', 'Chase'], ['Time off · Olena Kovalenko', '3 days · unpaid', 'Approve'], ['Time off · Kiran Thapa', 'Mon 10 · 1 day', 'Approve'], ['Jamie', 'Can you do the stock count before 19:00?', 'Read']].map(r => `<div class="tr" style="grid-template-columns:1fr auto;padding:9em 0 9em 10em;border-left:3em solid ${r[3] ? '#ff5a4f' : 'transparent'}"><span><b>${r[0]}</b><small>${r[1]}</small></span><span class="bt${r[2] === 'Approve' || r[2] === 'Chase' ? ' f' : ''}"><span>${r[2]}</span></span></div>`).join('')}
    <div class="drw"><div class="k" style="font-size:9.5em;letter-spacing:.18em;font-weight:700;color:#7fb0ff">COMMUNITY · VALLETTA</div><div style="font-size:28em;font-weight:300;margin:.3em 0 .4em;text-transform:uppercase">The street</div>
     <div class="al" style="transition-delay:.25s"><small class="nt" style="letter-spacing:.14em;font-weight:700">WHO HAS… · 190 M</small><b>Fresh mint? Two bunches.</b><small>Nettle Room · 2 min ago</small><div class="bts"><span class="bt f mint"><span>I have some</span></span><span class="bt"><span>Reply privately</span></span></div></div>
     <div class="al" style="transition-delay:.4s"><small class="nt" style="letter-spacing:.14em;font-weight:700">POWER CUT · 260 M</small><b>Merchants St is dark. Anyone got a spare card machine?</b><small>Marisa · 9 min ago</small></div>
@@ -7562,7 +7562,7 @@ const lapIn = (key, o, beats) => Object.assign({ device: 'laptop', start: key, e
 
 
 FEATURE({ group: 'soon', id: 'cs-setup', name: 'Setting up a new bar', steps: [
-  INTRO({ kick: KA + ' · Setup', title: 'A new bar, set up by itself', lead: 'Any bar can set up STAFF ROOM on its own: its name, its apps, its team, and a look and voice that feel like its own app.',
+  INTRO({ kick: KA + ' · Setup', title: 'A new bar, set up by itself', lead: 'Any bar can set up STAFF ROOM™ on its own: its name, its apps, its team, and a look and voice that feel like its own app.',
     lines: ['Name the bar and pick its starting apps', 'Invite the team with one link each', 'Its own logo, colours, font, icon, names and words'] }),
   NW(2, Object.assign({ step: 'The bar', kick: KA, sub: 'Name the bar and say how many venues it has.' }, TAG1), { 3: [W8(500)], 4: [SUB('Pick the starting apps. Anything the bar doesn’t need stays off.')], 7: [SUB('Maltese forms, deadlines and minimum wages come loaded.')], end: [W8(900)] }),
   NW(3, Object.assign({ step: 'The team', kick: KA, sub: 'Paste the team, one person a line. Each gets a link to sign in.' }, TAG1), { end: [W8(600)] }),
@@ -7625,7 +7625,7 @@ FEATURE({ group: 'soon', id: 'cs-talentpool', name: 'Talent pool (managers)', st
 
 
 FEATURE({ group: 'soon', id: 'cs-alerts', name: 'Street alerts', steps: [
-  INTRO({ kick: KS + ' · Alerts', title: 'Ask the whole street', lead: 'One message to every STAFF ROOM bar nearby: out of limes, power cut, trouble at a door. It only works once the bars around us use STAFF ROOM, so it waits for them.',
+  INTRO({ kick: KS + ' · Alerts', title: 'Ask the whole street', lead: 'One message to every STAFF ROOM™ bar nearby: out of limes, power cut, trouble at a door. It only works once the bars around us use STAFF ROOM™, so it waits for them.',
     lines: ['Ask, and answer in a line', 'Reply privately to one bar', 'Safety alerts, with faces blurred'] }),
   NW(14, Object.assign({ step: 'Ask', kick: KS, sub: 'Alerts from bars nearby land on the board.' }, TAG2), { 2: [SUB('A bar 190 m away needs mint. Answer in one line.')] }),
   NW(15, Object.assign({ step: 'Send one', kick: KS, sub: 'Pick the kind of alert, write it, choose how far it goes.' }, TAG2), { end: [W8(500)] }),
@@ -7637,10 +7637,10 @@ FEATURE({ group: 'soon', id: 'cs-alerts', name: 'Street alerts', steps: [
     W8(1000), TAP('.cm'), CLS('', 'open'), W8(2200), SUB('Answer without leaving what you were doing.'), TAP('.mint', { cls: 'on' }), CLS('.cmp', 'on'), W8(2200)])
 ]});
 FEATURE({ group: 'soon', id: 'cs-chat', name: 'The shitpost chat and what’s on', steps: [
-  INTRO({ kick: KS + ' · Chat', title: 'The shitpost chat and what’s on', lead: 'One chat for everyone with the app, at every STAFF ROOM bar, and tonight at every STAFF ROOM bar in Valletta, ours included. Both need the other bars on board.' }),
+  INTRO({ kick: KS + ' · Chat', title: 'The shitpost chat and what’s on', lead: 'One chat for everyone with the app, at every STAFF ROOM™ bar, and tonight at every STAFF ROOM™ bar in Valletta, ours included. Both need the other bars on board.' }),
   NW(19, Object.assign({ step: 'Chat', kick: KS, sub: 'Everyone with the app, at every bar on the street, in one chat.' }, TAG2), { end: [W8(400)] }),
   
-  Object.assign(NW(20, Object.assign({ step: 'What’s on', kick: KS, sub: 'Tonight and this week at every STAFF ROOM bar in Valletta.' }, TAG2)), { beats: [
+  Object.assign(NW(20, Object.assign({ step: 'What’s on', kick: KS, sub: 'Tonight and this week at every STAFF ROOM™ bar in Valletta.' }, TAG2)), { beats: [
     W8(400),
     ['tap', 120 / 540, 395 / 1169, { to: 'R2_cm_whatson', via: 'push' }], W8(600),
     ['tap', 82 / 540, 229 / 1169, {}], ['hl', 14 / 540, 190 / 1169, 512 / 540, 82 / 1169, { hold: 900 }], W8(300),
@@ -7676,8 +7676,8 @@ FEATURE({ group: 'soon', id: 'cs-rota', name: 'Drafted rota', steps: [
   INTRO({ kick: KL + ' · Rota', title: 'The rota, drafted for you', lead: 'A first draft of the week, from past sales, for the manager to adjust. Planned for 2027, after rostering has run in the app for a while.' }),
   NW(31, Object.assign({ step: 'Draft', kick: KL, sub: 'A drafted week to start from. Keep what works, save it as a template.' }, TAG3), { end: [W8(400)] })
 ]});
-FEATURE({ group: 'soon', id: 'cs-apron', name: 'Apron Cred', steps: [
-  INTRO({ kick: KL + ' · Apron Cred', title: 'Apron Cred', lead: 'Your training levels, then the longer road to earning your apron: education, logged experience, leadership and Lost Souls Club participation. The details are still to be decided.' }),
+FEATURE({ group: 'soon', id: 'cs-apron', name: 'Staff Training', steps: [
+  INTRO({ kick: KL + ' · Staff Training', title: 'Staff Training', lead: 'Your training levels, then the longer road to earning your apron: education, logged experience, leadership and Lost Souls Club participation. The details are still to be decided.' }),
   NW(32, Object.assign({ step: 'Badges', kick: KL, sub: 'Finish your Bar 1 training, step by step.' }, TAG3), { end: [SUB('Then the apron: more benchmarks to reach. The details are still to be decided.'), W8(2200)] })
 ]});
 
@@ -7751,7 +7751,7 @@ PH('#soon_contract', shead('Contrato', 'Español', 'Cláusula 4', 'Período de p
 const KT = 'Coming soon · Translation', TT = { tag: 'FROM ~MARCH 2027' };
 const R3 = (o, beats) => Object.assign({ kick: KT, lead: 1000, hold: 2000 }, TT, o, { beats });
 FEATURE({ group: 'soon', id: 'cs-translate', name: 'The app in your language', steps: [
-  INTRO({ kick: KT, title: 'The app in your language', lead: 'STAFF ROOM starts in English. From around March 2027, staff can switch it to their own language, once checkers on the team have approved every word.',
+  INTRO({ kick: KT, title: 'The app in your language', lead: 'STAFF ROOM™ starts in English. From around March 2027, staff can switch it to their own language, once checkers on the team have approved every word.',
     lines: ['Pick your language in Settings', 'Screens and posts arrive in your language', 'The original is one tap away, and you can suggest better wording', 'Contracts, pay and safety stay binding in English'] }),
   R3({ step: 'Pick it', title: 'Pick your language', sub: 'Settings, then Language. Only checked languages are listed.', start: '#soon_lang' }, [
     W8(2400), TAP('.lg-es', { cls: 'sel' }), CLS('.lg-en', 'sel', false), W8(700), TAP('.cta', { cls: 'on', to: '#soon_home', via: 'back' }),
@@ -7834,7 +7834,7 @@ H('#tr_c2', BH(1, 'Screen text') + `<div class="crd"><div class="cx">Screen text
   <div class="two"><div class="bt"><span>Right</span></div><div class="bt tgt"><span>Save my fix</span></div></div></div>`);
 H('#tr_c3', BH(2, 'Screen text') + `<div class="crd"><div class="cx">Screen text · Tips</div><div class="sen">Fair share</div><div class="dr"><small>AI draft · house feature name: translate or keep in English?</small><span>Reparto justo</span></div>
   <div class="two"><div class="bt"><span>Right</span></div><div class="bt"><span>Save my fix</span></div></div><div class="bt tgt" style="margin-top:12em"><span>Not sure · flag it</span></div></div>
-  <div class="tos ft"><span><span class="fl">⚑</span> Sent to the managers: Boss, Ilgen, Alae.</span></div>`);
+  <div class="tos ft"><span><span class="fl">⚑</span> Sent to the managers: Boss, Luca, Jamie.</span></div>`);
 H('#tr_c4', BH(3, 'Contract help copy') + `<div class="crd"><div class="cx">Contract · signing (help copy)</div><div class="sen">The English contract is the one you sign. This translation is to help you read it.</div>
   <div class="dr"><small>AI draft · English is binding</small><span>El contrato en inglés es el que firmas. Esta traducción te ayuda a leerlo.</span></div>
   <div class="two"><div class="bt tgt"><span>Right</span></div><div class="bt"><span>Save my fix</span></div></div></div>`);
@@ -7879,7 +7879,7 @@ const NEXT = (to, via = 'push') => TAP('.tgt', { cls: 'on', to, via, after: 220 
 const CH = (step, title, lead, lines) => REST({ step, kick: KTT + ' · ' + step, title, lead, lines });
 const hero = {
   type: 'custom', step: 'Intro', title: 'Join the translation team',
-  render(){ return `<div class="soon-hero"><p class="ik">STAFF ROOM · the translation team</p><div class="dw">${TR_DRAFTS.map(d => `<span dir="auto">${d[1]}</span>`).join('')}</div><p class="dl"></p>
+  render(){ return `<div class="soon-hero"><p class="ik">STAFF ROOM™ · the translation team</p><div class="dw">${TR_DRAFTS.map(d => `<span dir="auto">${d[1]}</span>`).join('')}</div><p class="dl"></p>
     <div class="fx"><div>Paid per batch</div><div>First come, first served</div><div>A pool of volunteers</div></div>
     <p class="hl">“Listen up”, drafted by the AI in the staff’s languages. None of it is checked yet. That is the job.</p></div>`; },
   async play(s, el, run, k){ const sp = $$('.dw span', el), lb = $('.dl', el); let i = 0;
@@ -7887,7 +7887,7 @@ const hero = {
       lb.textContent = TR_DRAFTS[i][0] === 'English' ? 'English' : TR_DRAFTS[i][0] + ' · draft, waiting for a checker'; await k.wait(1150); i = (i + 1) % TR_DRAFTS.length; } }
 };
 FEATURE({ group: 'soon', id: 'cs-tteam', name: 'Translation team: joining', steps: [
-  INTRO({ kick: 'Coming soon · ' + KTT, title: 'Join the translation team', lead: 'STAFF ROOM starts in English. Other languages are added once staff who speak them have checked every word. The programme starts inside the app after 1 January 2027, and paid checkers do the work.',
+  INTRO({ kick: 'Coming soon · ' + KTT, title: 'Join the translation team', lead: 'STAFF ROOM™ starts in English. Other languages are added once staff who speak them have checked every word. The programme starts inside the app after 1 January 2027, and paid checkers do the work.',
     lines: ['The job: the AI drafts, you decide', 'Training: about 15 minutes, once', 'Claiming: batches go to the pool, first come, first served'] }),
   hero,
   CH('The job', 'What a checker does', 'The AI writes a first draft of every piece of text in the app. A checker who speaks the language reads each draft and decides whether it is right.'),
@@ -7935,7 +7935,7 @@ FEATURE({ group: 'soon', id: 'cs-tteam-work', name: 'Translation team: the work'
   TRR('Pay', '#tr_p2', 'Boss confirms it', 'Each checker’s monthly batch total goes into Boss’s approvals, then onto payroll.', [RD('a b c d e f g h i j k l m'), TAP('.tgt', { cls: 'on' }), CLS('.py', 'on'), W8(2200)], { enter: 'push' }),
   { type: 'custom', step: 'Sign up', title: 'Sign up', hold: 18000,
     render(){ return `<div class="soon-end"><p class="ik irv">Coming soon · ${KTT} · Sign up</p><h1 class="irv">Fluent in another language?</h1>
-      <p class="il irv">Sign up to join the pool for your language. Do the training once, then claim batches when they come up. The programme starts inside STAFF ROOM after 1 January 2027.</p>
+      <p class="il irv">Sign up to join the pool for your language. Do the training once, then claim batches when they come up. The programme starts inside STAFF ROOM™ after 1 January 2027.</p>
       <div class="row"><div class="soon-sign irv"><a class="go" href="${SIGNUP_URL}" target="_blank" rel="noopener"><span dir="auto">SIGN ME UP</span></a><small class="swl">English</small><a class="lk" href="${SIGNUP_URL}" target="_blank" rel="noopener">Watch the full orientation</a></div>
       <div class="soon-todo irv"><h4>STILL TO BE DECIDED BY THE HOUSE</h4><ol><li>The size of a batch. Proposed: up to 25 items or 300 English words.</li><li>The rate paid per batch.</li><li>How long a claimed batch can be held before it goes back to the pool.</li><li>One checker per language, or two, the second spot-checking 10%.</li><li>Which languages go first.</li><li>Paid shift time, own time, or either.</li><li>Whether guest phrase cards are part of it.</li></ol></div></div>
       <p class="mot irv">The wrong place for the Right people</p></div>`; },
@@ -8526,7 +8526,7 @@ const MF_SIGN = MF_OPT.order === 'problem' ? ['what the problem is,', 'who “we
 
 const MF_WHY_INTRO = [
   
-  mfBeat({ step: 'Intro', num: '02', kick: 'Manifesto · STAFF ROOM', lines: [{ t: 'STAFF ROOM evolved from behind our own bar at Café Society Valletta.', sz: 'l' }], gap: 70, hold: 2600 }),
+  mfBeat({ step: 'Intro', num: '02', kick: 'Manifesto · STAFF ROOM™', lines: [{ t: 'STAFF ROOM™ evolved from behind our own bar at Café Society Valletta.', sz: 'l' }], gap: 70, hold: 2600 }),
   mfBeat({ step: 'Intro', lines: [{ t: 'We are problem solvers,', sz: 'xl', w: 'heavy' }], sub: 'and this app is just all our solved problems in one place.' }),
   MF_OPT.agenda === 'cut' ? null : mfBeat({ step: 'Intro', lines: [{ t: 'So let’s look at', sz: 'm' }].concat(MF_SIGN.map(t => ({ t, sz: 'l', w: 'heavy' }))), lgap: 500, hold: 2000 })
 ];
@@ -8723,7 +8723,7 @@ FEATURE({ group: 'manifesto', id: 'mf-lsc', name: 'Lost Souls Club', steps: [
   
   
   { type: 'custom', step: 'The nervous system', cut: true, render(){
-      return `<div class="pad"><div class="mfp mfhome${MFW()}"><p class="in mfr">Introducing</p><h2 class="wm">STAFF ROOM</h2><p class="hm">out of the group chat. into the community.</p>${mfDraft}</div></div>`; },
+      return `<div class="pad"><div class="mfp mfhome${MFW()}"><p class="in mfr">Introducing</p><h2 class="wm">STAFF ROOM™</h2><p class="hm">out of the group chat. into the community.</p>${mfDraft}</div></div>`; },
     async play(s, el, run, k){
       mfStart(); const q = c => $(c, el);
       await mfRise([q('.in')], k, 0, 800); await k.wait(250);
@@ -8732,7 +8732,7 @@ FEATURE({ group: 'manifesto', id: 'mf-lsc', name: 'Lost Souls Club', steps: [
       await k.wait(2800);
     } },
   mfBeat({ step: 'The nervous system', lines: [{ t: 'If Valletta and Malta are the skeleton of the bar scene,', sz: 'l' }], hold: 1800 }),
-  mfBeat({ step: 'The nervous system', cut: false, lines: [{ t: 'STAFF ROOM will be its nervous system.', sz: 'xl', w: 'heavy' }], sub: 'Every bar, every shift and every person behind the bar, connected, so the whole scene can move as one.', hold: 2800 })
+  mfBeat({ step: 'The nervous system', cut: false, lines: [{ t: 'STAFF ROOM™ will be its nervous system.', sz: 'xl', w: 'heavy' }], sub: 'Every bar, every shift and every person behind the bar, connected, so the whole scene can move as one.', hold: 2800 })
 ]});
 
 FEATURE({ group: 'manifesto', id: 'mf-why', name: 'Why we built it', steps: [
@@ -8751,12 +8751,12 @@ const MF_FIVE = [
 ];
 
 const MF_GOALS = [
-  { t: 'Advocating for a living wage', m: ['Every hour counted, every tip split in the open, every payslip on time.', 'If a period averages below minimum wage, the app tops it up.', 'We will actively encourage every bar using STAFF ROOM to put the money it saves into their staff’s wages.', { t: 'And we push for pay you can actually live on in Malta.', w: 'heavy' }],
+  { t: 'Advocating for a living wage', m: ['Every hour counted, every tip split in the open, every payslip on time.', 'If a period averages below minimum wage, the app tops it up.', 'We will actively encourage every bar using STAFF ROOM™ to put the money it saves into their staff’s wages.', { t: 'And we push for pay you can actually live on in Malta.', w: 'heavy' }],
     app: [['Clock in at the bar, on the server’s clock', 'Pilot'], ['Payroll and tips, line by line', 'Pilot'], ['Pay topped up if a pay period averages below minimum wage', 'Pilot']] },
   { t: 'Holistic Hospitality', m: [{ t: 'Hospitality starts with how we treat each other.', w: 'heavy' }, 'Night work asks a lot of a body and a mind.', 'Rest, health and a voice are part of the job, not a perk.'],
     app: [['Check-in: say how you are, anonymously', 'Pilot'], ['Time off and sick days, asked and answered in the app', 'Pilot'], ['Ask for a one-on-one when you need one', 'Pilot']] },
   { t: 'Real careers, not stopgaps', m: ['Hospitality is a profession, with a craft, a history and a future.', 'We train for it, and we give credit for the work.'],
-    app: [['SOPs, Know-it-all and The Lab in your pocket', 'Pilot'], ['Your training level opens new apps', 'Pilot'], ['Apron Cred: your skills, on record', 'Coming']] },
+    app: [['SOPs, Know-it-all and The Lab in your pocket', 'Pilot'], ['Your training level opens new apps', 'Pilot'], ['Staff Training: your skills, on record', 'Coming']] },
   { t: 'Cooperation, not competition', m: ['A full bar can send guests next door.', { t: 'An empty fridge can borrow limes.', w: 'heavy' }, 'Bars do better when they help each other.', 'Bars, residents and the authorities at one table, so the night works for everyone who shares the street.', { t: 'Many of us live in Valletta too, so we also want it to be a home over a destination.', w: 'heavy' }],
     app: [['Ask the whole street for a hand', 'Needs the street'], ['Order together for better prices', 'Needs the street'], ['Put on a night with the bar next door', 'Needs the street']] },
   { t: 'A safe space,|for guests, for staff, for each other', m: ['The guest at the door, the bartender behind the bar, the colleague walking home.', { t: 'Everyone looks out for everyone.', w: 'heavy' }, 'We serve people, not just drinks. Knowing when to stop is part of the job.'],
@@ -8817,7 +8817,7 @@ FEATURE({ group: 'manifesto', id: 'mf-stand', name: 'Rooted in Malta', steps: [
     extra: '<p class="mfas mfr">(Their signals were to hide from police, ours are to aid the police, but the spirit of cooperation is the same.)</p>',
     after: async (el, k) => { await k.wait(300); await mfRise([$('.mfas', el)], k, 0, 900); await k.wait(3400); }, hold: 700 }),
   mfBeat({ step: 'Intro', lines: [{ t: 'So we haven’t invented anything new.', sz: 'xl', w: 'heavy' }], hold: 2000 }),
-  mfBeat({ step: 'Intro', lines: [{ t: 'If those pub owners on Strait Street in its heyday had iPhones,', sz: 'm', nt: 1 }, { t: 'they’d have been using STAFF ROOM already.', sz: 'l', w: 'heavy', nt: 1 }], lgap: 500, hold: 3200 }),
+  mfBeat({ step: 'Intro', lines: [{ t: 'If those pub owners on Strait Street in its heyday had iPhones,', sz: 'm', nt: 1 }, { t: 'they’d have been using STAFF ROOM™ already.', sz: 'l', w: 'heavy', nt: 1 }], lgap: 500, hold: 3200 }),
   { type: 'custom', step: 'Our mission', render(){
       return `<div class="pad"><div class="mfp mfc one${MFW()}"><p class="mfk mfr">Where it starts · Café Society’s mission</p>
         <h2 class="mfh s">${mfWords('Three things|we are here for.')}</h2>
@@ -9451,7 +9451,7 @@ window.playShort = function(){
     ssBeat({ step: SS, lines: [{ t: 'Staff aren’t just the labour column on the ledger', sz: 'm', nt: 1 }, { t: 'they are the *lifeblood* of the business', sz: 'l', nt: 1 }], hold: 2400 }),
     ssSwap(ssMf('mf-why', 'mfcy', SS, null, 1.8), MF_CHAIN, ['We treat staff well and provide them a community', 'They enjoy their lives', 'They stay and contribute to the scene', 'Standard of service goes up, and turnover goes down']),
     ssBeat({ step: SS, lines: [{ t: 'If Valletta and Malta are the skeleton of this community,', sz: 'l' }], hold: 1600 }),
-    ssBeat({ step: SS, cut: false, lgap: 200, lines: [{ t: 'STAFF ROOM will be its', sz: 'm' }, { t: '*nervous*', sz: 'xl' }, { t: '*system*', sz: 'xl' }],
+    ssBeat({ step: SS, cut: false, lgap: 200, lines: [{ t: 'STAFF ROOM™ will be its', sz: 'm' }, { t: '*nervous*', sz: 'xl' }, { t: '*system*', sz: 'xl' }],
       sub: 'Every bar\nevery shift\nevery person behind the bar,\nconnected,\nso the whole scene can move as one.', hold: 2800 })
   ];
 
@@ -9480,7 +9480,7 @@ window.playShort = function(){
     ssCap(R('mg-samedaysick', 2), { kick: 'Manager’s view', title: 'Sarah takes it', sub: 'Sarah claimed it seven minutes after the ping.\n(Data from who stepped in to cover, how often, and how quickly, helps inform the bar manager who is being a team player.)', caps: ['Approve it.', 'Sarah has the shift, Geoff is off it, and the bar team is told.'] }),
     ssCap(R('ow-home', 1), { kick: 'Owner · Home', title: 'The whole venue, at a glance', sub: 'Yesterday’s takings, labour against target, and who is working right now.', caps: ['Boss’s day. Entries marked ONLY YOU are private to Boss, but block off that time for one-on-one meeting requests.', 'Then every request waiting on Boss, counted by type.', 'Listen up sits on Boss’s home screen: one line, and it reaches the whole team', 'Along the bottom: approvals, people, roster, money, operations and record.'] }),
     ssBeat({ step: SS, lines: [{ t: 'STAFF ROOM is built to make red tape easier,', sz: 'l', nt: 1 }, { t: 'not to go around it.', sz: 'l', nt: 1 }], hold: 2600 }),
-    ssCap(R('ow-legal', 1), { kick: 'LEGAL', title: 'Every deadline, counted down', sub: 'What is in progress, what is due, and what doesn’t match.', caps: ['STAFF ROOM is programmed with all of Malta’s immigration, employment, VAT, licensing and permitting laws, policies and requirements, as it pledges to do in every location it launches in', 'New hires have their info and documents automatically collected, and deadlines are tracked for Identità and Jobsplus applications', 'The next deadlines, by date. Each one opens a filled-in form.', 'Permits, grouped: in progress, up for renewal, active.', 'Boss files it with their own e-ID'] })
+    ssCap(R('ow-legal', 1), { kick: 'LEGAL', title: 'Every deadline, counted down', sub: 'What is in progress, what is due, and what doesn’t match.', caps: ['STAFF ROOM™ is programmed with all of Malta’s immigration, employment, VAT, licensing and permitting laws, policies and requirements, as it pledges to do in every location it launches in', 'New hires have their info and documents automatically collected, and deadlines are tracked for Identità and Jobsplus applications', 'The next deadlines, by date. Each one opens a filled-in form.', 'Permits, grouped: in progress, up for renewal, active.', 'Boss files it with their own e-ID'] })
   ];
 
 
@@ -9507,7 +9507,7 @@ const liteReel = (start, beats) => ssCap({ kick: '', title: '', tag: 'COMING SOO
   const end1 = [
     ssFlow({ step: SS, lines: ['STAFF ROOM started as a chaotic collection of <span class="skw" style="--r:-5deg;--y:-.08em">spreadsheets,</span> <span class="skw" style="--r:4deg;--y:.1em">SOPs,</span> and <span class="skw" style="--r:-3deg;--y:.14em">envelopes</span> <span class="skw" style="--r:6deg;--y:-.04em">of</span> <span class="skw" style="--r:-2deg;--y:.08em">cash.</span>', 'In 2025 we started building the architecture on Coda, and automating admin processes and onboarding workflows.'], hold: 1200 }),
     ssBeat({ step: SS, lines: [{ t: 'It’s already working,', sz: 'xl' }], sub: 'and we want to share it with our friends.', hold: 2400 }),
-    ssFlow({ step: SS, lines: ['With Barney’s help, we wrote the code for STAFF ROOM.', 'On 1 January 2027, we make the switch ourselves and start the pilot programme.'], hold: 1200 }),
+    ssFlow({ step: SS, lines: ['With Barney’s help, we wrote the code for STAFF ROOM™.', 'On 1 January 2027, we make the switch ourselves and start the pilot programme.'], hold: 1200 }),
     ssBeat({ step: SS, lines: [{ t: 'We’ve developed a modular, highly customisable, commercial version', sz: 'l', nt: 1 }], sub: 'that will also be offered to 10 more Valletta bars to join us in the pilot,', hold: 2400 }),
     ...ssMonReels(SS, 'With features that cater to every corner of the industry'),
     ssBeat({ step: SS, lines: [{ t: 'And from June 2027, it will be on the market for any bar in Malta to sign up for (price to be determined)', sz: 'l', nt: 1 }], hold: 3000 }),
@@ -9517,7 +9517,7 @@ const liteReel = (start, beats) => ssCap({ kick: '', title: '', tag: 'COMING SOO
       <p class="sfnd"><span>From the founders of <img src="img/lsc_h.png" alt="Lost Souls Club">.</span><span>By bartenders, for bartenders</span></p></div></div>`,   
       play: async (s, el, run, k) => { k = ssK(run, k); await ssRise([$('h1', el), $('.m', el)], k, 500, 900); await k.wait(500); await ssRise([$('.sfnd', el)], k, 0, 900); await k.wait(2600); } }
   ];
-  const end = { type: 'custom', step: SS, stop: true, _mf: 1, render: () => `<div class="pad"><div class="shc"><p class="q">Want STAFF ROOM at your bar?</p><div class="ml">${tmmBtn('intro')}</div>
+  const end = { type: 'custom', step: SS, stop: true, _mf: 1, render: () => `<div class="pad"><div class="shc"><p class="q">Want STAFF ROOM™ at your bar?</p><div class="ml">${tmmBtn('intro')}</div>
       <div class="bb"><button type="button" data-a>Watch again</button><button type="button" data-h>See every workflow</button></div></div></div>`,
     play: async (s, el, run, k) => { k = ssK(run, k);
       await ssRise([$('.q', el), $('.ml', el), $('.bb', el)], k, 450, 900); } };
@@ -9668,7 +9668,7 @@ const PORTAL_CARDS = {
   ["lite-safe","Safe night and getting home","Share a cab or a walk home with hospo people."],
   ["lite-sos","SOS","Call for help from responders nearby."],
   ["lite-rights","Your rights","Plain-words guides, payslip checks and permit deadlines."],
-  ["lite-learn","Learn","Short courses that count towards your Apron Cred."],
+  ["lite-learn","Learn","Short courses that count towards your Staff Training."],
   ["cs-bodymind","Body & mind","Breathing, coping tools and support in Malta. Private to you."],
   ["lite-refer","Refer your boss","A reward for you if your employer adopts the full suite."]]],
  ["The network", [
@@ -9677,7 +9677,7 @@ const PORTAL_CARDS = {
   ["cs-chat","The shitpost chat","Everyone with the app, one chat."],
   ["cs-together","Buying and nights together","Group buying and shared nights between bars."],
   ["cs-locals","Locals map","Locals prices near you. Say hi and tell them where you work."],
-  ["cs-apron","Apron Cred","A record of your training and experience you keep."]]],
+  ["cs-apron","Staff Training","A record of your training and experience you keep."]]],
  ["Translation", [
   ["cs-translate","The app in your language","Every screen in your language, checked by people."],
   ["cs-tteam","Translation team: joining","Paid volunteers who check every line."],
@@ -9701,7 +9701,7 @@ const LSC_LINE = `<p class="plsc"><span class="pl1">From the founders of <img sr
   L('lite-pa', 'Your own personal assistant', 'Calendar, to-dos and your roster, linked.', [
     R('Calendar', 'l2_dl1', 'Open your calendar.', [T(.169, .222, 'l2_cal1'), T(.373, .19, 'l2_cal2', 'fade')]),
     R('To-dos', 'l2_todo0', 'Your to-dos, with dates that land on the calendar.', [T(.5, .506, 'l2_todo1', 'fade')]),
-    R('Roster', 'l2_roster0', 'Add your roster, even if your bar doesn’t use STAFF ROOM.', [T(.877, .164, 'l2_roster1', 'fade')])]);
+    R('Roster', 'l2_roster0', 'Add your roster, even if your bar doesn’t use STAFF ROOM™.', [T(.877, .164, 'l2_roster1', 'fade')])]);
   L('lite-gigs', 'Gigs and invoices', 'DJs and performers get booked, promote their nights and invoice.', [
     R('Gigs', 'l2_gigs0', 'Your gigs and offers.', [T(.5, .422, 'l2_gigs1')]),
     R('Invoice', 'l2_inv0', 'Invoice the venue when the night is done.', [T(.5, .464, 'l2_inv1')])]);
@@ -9722,8 +9722,8 @@ const LSC_LINE = `<p class="plsc"><span class="pl1">From the founders of <img sr
     R('Guides', 'l2_legal0', 'Your rights, in plain words.', [T(.5, .191, 'l2_legal1')]),
     R('Payslip check', 'l2_pay0', 'Check your payslip. For anything serious, talk to a lawyer or an accountant.', [T(.5, .437, 'l2_pay1')]),
     R('Permit', 'l2_permit0', 'Your permit deadlines, tracked.', [T(.5, .256, 'l2_permit1', 'fade')])]);
-  L('lite-learn', 'Learn', 'Short courses that count towards your Apron Cred.', [
-    R('Learn', 'l2_learn0', 'Short courses that count towards your Apron Cred.', [T(.5, .412, 'l2_learn1')])]);
+  L('lite-learn', 'Learn', 'Short courses that count towards your Staff Training.', [
+    R('Learn', 'l2_learn0', 'Short courses that count towards your Staff Training.', [T(.5, .412, 'l2_learn1')])]);
   L('lite-refer', 'Refer your boss', 'A reward for you if your employer adopts the full suite.', [
     R('Refer your boss', 'l2_apps0', 'Refer your boss from the apps screen.', [T(.5, .925, 'l2_apps1', 'fade')])]);
 }
@@ -9741,7 +9741,7 @@ TYPES.ipad = {
 {
   const P = (step, scr, title, sub) => ({ type: 'ipad', step, scr, kick: 'Onboarding · ' + step, title, sub });
   FEATURE({ group: 'onboard', id: 'onboard', name: 'Onboarding a new bar', steps: [
-    INTRO({ kick: 'Onboarding · Coming soon', title: 'Onboarding a new bar', lead: 'The STAFF ROOM ambassador sits down with a new bar on an iPad. Together they set the bar up, using only settings that have already been checked against the law.',
+    INTRO({ kick: 'Onboarding · Coming soon', title: 'Onboarding a new bar', lead: 'The STAFF ROOM™ ambassador sits down with a new bar on an iPad. Together they set the bar up, using only settings that have already been checked against the law.',
       lines: ['Meet the venue', 'Business details', 'Pick the modules', 'Make it yours', 'Legal check', 'Review and sign'] }),
     P('Before the meeting', 'today', 'The ambassador’s day', 'Appointments, drafts in progress and the pipeline.'),
     P('Before the meeting', 'newonb', 'New onboarding', 'Start from a booked meeting, start blank, or pick up a draft.'),
@@ -9806,7 +9806,7 @@ function menuHtml(){
   return `<div class="pmenu">${nh.length ? mSec('new', 'NEW HIRE', [['', nh]], '') : ''}${
     PCOLS.map(c => mSec(c, c, groupsOf(c), '')).join('')}</div>`;
 }
-const LEAD = () => window.LEAD_MORE ? `<div class="plead"><h3>Want STAFF ROOM at your bar?</h3>${PILOT_OFFER}${tmmBtn('pilot-more', 'w')}</div>` : '';
+const LEAD = () => window.LEAD_MORE ? `<div class="plead"><h3>Want STAFF ROOM™ at your bar?</h3>${PILOT_OFFER}${tmmBtn('pilot-more', 'w')}</div>` : '';
 let SEEN = new Set();
 try { SEEN = new Set(JSON.parse(localStorage.getItem('sr_seen') || '[]')); } catch (e) {}
 function markSeen(){ if (!PORTAL) return; $$('[data-f]', PORTAL).forEach(b => b.classList.toggle('seen', SEEN.has(b.dataset.f))); }
@@ -9977,8 +9977,85 @@ function nextName(){
 { const _g4 = goTo; goTo = function(){ document.querySelectorAll('.kb').forEach(k => k.parentNode && k.parentNode.removeChild(k)); return _g4.apply(this, arguments); }; }
 
 FEATURES.splice(0, FEATURES.length, ...FEATURES.filter(f => !["st-shop", "st-lsc"].includes(f.id)));
-Object.assign(SIZES, {"sr_ac_desk_0_0": [540, 1271], "sr_ac_export_0_0": [540, 1271], "sr_ac_export_0_1": [540, 1271], "sr_ac_export_0_2": [540, 1225], "sr_ac_ledger_0_0": [540, 1271], "sr_ac_payroll_0_0": [540, 1271], "sr_ac_payroll_0_1": [540, 1271], "sr_ac_topay_0_0": [540, 1169], "sr_ac_topay_0_1": [540, 1169], "sr_cs_alerts_0_0": [540, 1807], "sr_cs_alerts_0_1": [540, 3612], "sr_cs_bodymind_0_0": [540, 1169], "sr_cs_bookings_0_0": [540, 1418], "sr_cs_bookings_0_1": [540, 1277], "sr_cs_bookings_0_2": [540, 1169], "sr_cs_bookings_1_0": [540, 1418], "sr_cs_bookings_1_1": [540, 1169], "sr_cs_bookings_1_2": [540, 1169], "sr_cs_chat_0_0": [540, 1807], "sr_cs_chat_0_1": [540, 2164], "sr_cs_cover_0_0": [540, 1169], "sr_cs_cover_0_1": [540, 1169], "sr_cs_gethome_0_0": [540, 1169], "sr_cs_kitchen_0_0": [540, 1169], "sr_cs_kitchen_0_1": [540, 1169], "sr_cs_kitchen_1_0": [540, 1169], "sr_cs_locals_0_0": [540, 1169], "sr_cs_network_0_0": [540, 1169], "sr_cs_rota_0_0": [540, 2005], "sr_cs_rota_0_1": [540, 2094], "sr_cs_setup_0_0": [540, 1248], "sr_cs_setup_0_1": [540, 1248], "sr_cs_setup_0_2": [540, 1320], "sr_cs_setup_1_0": [540, 1169], "sr_cs_setup_1_1": [540, 1169], "sr_cs_setup_1_2": [540, 1169], "sr_cs_sos_0_0": [540, 1169], "sr_cs_talentpool_0_0": [540, 1169], "sr_cs_talentpool_0_1": [540, 1169], "sr_cs_together_0_0": [540, 1169], "sr_cs_together_0_1": [540, 1169], "sr_cs_together_1_0": [540, 1169], "sr_cs_together_1_1": [540, 1169], "sr_cs_translate_0_0": [540, 1371], "sr_cs_translate_0_1": [540, 1371], "sr_cs_tteam_0_0": [540, 1169], "sr_cs_tteam_1_0": [540, 1169], "sr_cs_tteam_1_1": [540, 1188], "sr_cs_tteam_work_0_0": [540, 1169], "sr_cs_tteam_work_0_1": [540, 1169], "sr_cs_tteam_work_1_0": [540, 1909], "sr_mg_approvals_0_0": [540, 3612], "sr_mg_approvals_0_1": [540, 3612], "sr_mg_events_0_0": [540, 1169], "sr_mg_events_0_1": [540, 1169], "sr_mg_events_1_0": [540, 1393], "sr_mg_hire_0_0": [540, 1887], "sr_mg_hire_1_0": [540, 1169], "sr_mg_hours_0_0": [540, 1437], "sr_mg_leave_0_0": [540, 1198], "sr_mg_leave_0_1": [540, 1169], "sr_mg_meeting_0_0": [540, 1169], "sr_mg_meeting_0_1": [540, 1169], "sr_mg_music_0_0": [540, 1656], "sr_mg_music_0_1": [540, 1169], "sr_mg_music_1_0": [540, 1656], "sr_mg_music_1_1": [540, 1169], "sr_mg_order_0_0": [540, 2316], "sr_mg_order_0_1": [540, 1169], "sr_mg_reports_0_0": [540, 1846], "sr_mg_roster_0_0": [540, 2005], "sr_mg_roster_0_1": [540, 2094], "sr_mg_roster_1_0": [1440, 900], "sr_mg_samedaysick_0_0": [540, 1169], "sr_mg_samedaysick_0_1": [540, 1169], "sr_mg_seat_0_0": [540, 3612], "sr_mg_seat_0_1": [540, 3612], "sr_mg_seat_1_0": [1440, 900], "sr_mg_sites_0_0": [540, 1169], "sr_mg_sites_0_1": [540, 1169], "sr_mg_social_0_0": [540, 1793], "sr_mg_social_0_1": [540, 1169], "sr_mg_swaps_0_0": [540, 1169], "sr_mg_swaps_0_1": [540, 1169], "sr_mg_swaps_1_0": [540, 1169], "sr_mg_swaps_1_1": [540, 1169], "sr_mg_tips_0_0": [540, 1169], "sr_mg_tonight_0_0": [540, 1418], "sr_mg_tonight_0_1": [540, 1202], "sr_mg_variance_0_0": [540, 2316], "sr_mg_variance_0_1": [540, 1169], "sr_mg_wagecost_0_0": [540, 2005], "sr_mg_wagecost_0_1": [540, 2094], "sr_ow_access_0_0": [540, 1680], "sr_ow_access_0_1": [540, 1680], "sr_ow_bonus_0_0": [540, 1169], "sr_ow_bonus_0_1": [540, 1169], "sr_ow_contracts_0_0": [540, 1169], "sr_ow_contracts_0_1": [540, 1169], "sr_ow_contracts_0_2": [540, 1169], "sr_ow_dash_0_0": [540, 1846], "sr_ow_dash_0_1": [540, 2316], "sr_ow_delegate_0_0": [540, 5011], "sr_ow_desk_0_0": [1440, 900], "sr_ow_desk_0_1": [1440, 900], "sr_ow_home_0_0": [540, 3612], "sr_ow_home_0_1": [540, 3612], "sr_ow_jobsplus_0_0": [540, 1169], "sr_ow_jobsplus_0_1": [540, 1169], "sr_ow_legal_0_0": [540, 1169], "sr_ow_night_0_0": [540, 1169], "sr_ow_permits_0_0": [540, 1169], "sr_ow_queue_0_0": [540, 3612], "sr_ow_queue_0_1": [540, 3612], "sr_ow_queue_0_2": [540, 3612], "sr_ow_staff_0_0": [540, 1169], "sr_st_1on1_0_0": [540, 1169], "sr_st_1on1_0_1": [540, 1169], "sr_st_alerts_0_0": [540, 1169], "sr_st_alerts_0_1": [540, 1257], "sr_st_allergens_0_0": [540, 1169], "sr_st_allergens_0_1": [540, 1195], "sr_st_calendar_0_0": [540, 2315], "sr_st_calendar_0_1": [540, 2315], "sr_st_checkin_0_0": [540, 1169], "sr_st_checkin_0_1": [540, 1169], "sr_st_checkin_0_2": [540, 1169], "sr_st_checkin_0_3": [540, 1169], "sr_st_clockin_0_0": [540, 1169], "sr_st_clockin_0_1": [540, 1169], "sr_st_clockin_0_2": [540, 1169], "sr_st_clockin_1_0": [540, 1169], "sr_st_clockin_1_1": [540, 1169], "sr_st_close_0_0": [540, 1169], "sr_st_close_0_1": [540, 1169], "sr_st_custom_0_0": [540, 1641], "sr_st_custom_0_1": [540, 1641], "sr_st_custom_0_2": [540, 1641], "sr_st_custom_1_0": [540, 1371], "sr_st_custom_1_1": [540, 1371], "sr_st_delivery_0_0": [540, 1169], "sr_st_existing_0_0": [540, 1169], "sr_st_existing_0_1": [540, 1169], "sr_st_existing_0_2": [540, 1169], "sr_st_expense_0_0": [540, 1169], "sr_st_home_0_0": [540, 2315], "sr_st_home_0_1": [540, 2315], "sr_st_info_0_0": [540, 2783], "sr_st_info_0_1": [540, 1846], "sr_st_info_0_2": [540, 1846], "sr_st_info_1_0": [540, 1169], "sr_st_info_1_1": [540, 1169], "sr_st_lab_0_0": [540, 1169], "sr_st_lab_0_1": [540, 1292], "sr_st_listen_0_0": [540, 2315], "sr_st_lost_0_0": [540, 1169], "sr_st_meetings_0_0": [540, 1169], "sr_st_meetings_0_1": [540, 1169], "sr_st_menu_0_0": [540, 2315], "sr_st_menu_0_1": [540, 2315], "sr_st_menu_0_2": [540, 1641], "sr_st_messages_0_0": [540, 1169], "sr_st_messages_0_1": [540, 1169], "sr_st_pay_0_0": [540, 1169], "sr_st_pay_0_1": [540, 1169], "sr_st_repair_0_0": [540, 1169], "sr_st_repair_0_1": [540, 1184], "sr_st_roster_0_0": [540, 1437], "sr_st_roster_0_1": [540, 1169], "sr_st_roster_1_0": [540, 1169], "sr_st_roster_1_1": [540, 1169], "sr_st_rules_0_0": [540, 1169], "sr_st_safe_0_0": [540, 1169], "sr_st_safe_0_1": [540, 1169], "sr_st_scrapbook_0_0": [540, 3500], "sr_st_scrapbook_0_1": [540, 1169], "sr_st_sick_0_0": [540, 1169], "sr_st_signup_0_0": [540, 1169], "sr_st_signup_0_1": [540, 1169], "sr_st_signup_1_0": [540, 1169], "sr_st_signup_1_1": [540, 1169], "sr_st_signup_1_2": [540, 1169], "sr_st_sops_0_0": [540, 1169], "sr_st_sops_0_1": [540, 1169], "sr_st_specs_0_0": [540, 1169], "sr_st_specs_0_1": [540, 1407], "sr_st_stock_0_0": [540, 2316], "sr_st_stock_0_1": [540, 1169], "sr_st_stock_0_2": [540, 1169], "sr_st_timeoff_0_0": [540, 1383], "sr_st_timeoff_0_1": [540, 1383], "sr_st_timeoff_1_0": [540, 1169], "sr_st_timeoff_1_1": [540, 1169], "sr_st_timeoff_1_2": [540, 1169], "sr_st_timeoff_1_3": [540, 1169], "sr_st_timeoff_1_4": [540, 1169], "sr_st_tips_0_0": [540, 1169], "sr_st_todo_0_0": [540, 2315], "sr_st_todo_0_1": [540, 2224], "sr_st_todo_1_0": [540, 1169]});
+Object.assign(SIZES, {"F_bl_00_apps_tile": [540, 1169], "F_sb_00_apps_tile": [540, 1169], "F_sos_00_apps_tile": [540, 1169], "JA4": [540, 2015], "l2_learn0": [540, 1169], "l2_learn1": [540, 1169], "l2_permit0": [540, 1169], "l2_permit1": [540, 1169], "portal_thumbs": [4200, 2611], "sr_ac_desk_0_0": [540, 1271], "sr_ac_export_0_0": [540, 1271], "sr_ac_export_0_1": [540, 1271], "sr_ac_export_0_2": [540, 1225], "sr_ac_ledger_0_0": [540, 1271], "sr_ac_payroll_0_0": [540, 1271], "sr_ac_payroll_0_1": [540, 1271], "sr_ac_topay_0_0": [540, 1169], "sr_ac_topay_0_1": [540, 1169], "sr_cs_alerts_0_0": [540, 1807], "sr_cs_alerts_0_1": [540, 3612], "sr_cs_bodymind_0_0": [540, 1169], "sr_cs_bookings_0_0": [540, 1418], "sr_cs_bookings_0_1": [540, 1277], "sr_cs_bookings_0_2": [540, 1169], "sr_cs_bookings_1_0": [540, 1418], "sr_cs_bookings_1_1": [540, 1169], "sr_cs_bookings_1_2": [540, 1169], "sr_cs_chat_0_0": [540, 1807], "sr_cs_chat_0_1": [540, 2164], "sr_cs_cover_0_0": [540, 1169], "sr_cs_cover_0_1": [540, 1169], "sr_cs_gethome_0_0": [540, 1169], "sr_cs_kitchen_0_0": [540, 1169], "sr_cs_kitchen_0_1": [540, 1169], "sr_cs_kitchen_1_0": [540, 1169], "sr_cs_locals_0_0": [540, 1169], "sr_cs_network_0_0": [540, 1169], "sr_cs_rota_0_0": [540, 2005], "sr_cs_rota_0_1": [540, 2094], "sr_cs_setup_0_0": [540, 1248], "sr_cs_setup_0_1": [540, 1248], "sr_cs_setup_0_2": [540, 1320], "sr_cs_setup_1_0": [540, 1169], "sr_cs_setup_1_1": [540, 1169], "sr_cs_setup_1_2": [540, 1169], "sr_cs_sos_0_0": [540, 1169], "sr_cs_talentpool_0_0": [540, 1169], "sr_cs_talentpool_0_1": [540, 1169], "sr_cs_together_0_0": [540, 1169], "sr_cs_together_0_1": [540, 1169], "sr_cs_together_1_0": [540, 1169], "sr_cs_together_1_1": [540, 1169], "sr_cs_translate_0_0": [540, 1371], "sr_cs_translate_0_1": [540, 1371], "sr_cs_tteam_0_0": [540, 1169], "sr_cs_tteam_1_0": [540, 1169], "sr_cs_tteam_1_1": [540, 1188], "sr_cs_tteam_work_0_0": [540, 1169], "sr_cs_tteam_work_0_1": [540, 1169], "sr_cs_tteam_work_1_0": [540, 1909], "sr_mg_approvals_0_0": [540, 3612], "sr_mg_approvals_0_1": [540, 3612], "sr_mg_events_0_0": [540, 1169], "sr_mg_events_0_1": [540, 1169], "sr_mg_events_1_0": [540, 1393], "sr_mg_hire_0_0": [540, 1887], "sr_mg_hire_1_0": [540, 1169], "sr_mg_hours_0_0": [540, 1437], "sr_mg_leave_0_0": [540, 1198], "sr_mg_leave_0_1": [540, 1169], "sr_mg_meeting_0_0": [540, 1169], "sr_mg_meeting_0_1": [540, 1169], "sr_mg_music_0_0": [540, 1656], "sr_mg_music_0_1": [540, 1169], "sr_mg_music_1_0": [540, 1656], "sr_mg_music_1_1": [540, 1169], "sr_mg_order_0_0": [540, 2316], "sr_mg_order_0_1": [540, 1169], "sr_mg_reports_0_0": [540, 1846], "sr_mg_roster_0_0": [540, 2005], "sr_mg_roster_0_1": [540, 2094], "sr_mg_roster_1_0": [1440, 900], "sr_mg_samedaysick_0_0": [540, 1169], "sr_mg_samedaysick_0_1": [540, 1169], "sr_mg_seat_0_0": [540, 3612], "sr_mg_seat_0_1": [540, 3612], "sr_mg_seat_1_0": [1440, 900], "sr_mg_sites_0_0": [540, 1169], "sr_mg_sites_0_1": [540, 1169], "sr_mg_social_0_0": [540, 1793], "sr_mg_social_0_1": [540, 1169], "sr_mg_swaps_0_0": [540, 1169], "sr_mg_swaps_0_1": [540, 1169], "sr_mg_swaps_1_0": [540, 1169], "sr_mg_swaps_1_1": [540, 1169], "sr_mg_tips_0_0": [540, 1169], "sr_mg_tonight_0_0": [540, 1418], "sr_mg_tonight_0_1": [540, 1202], "sr_mg_variance_0_0": [540, 2316], "sr_mg_variance_0_1": [540, 1169], "sr_mg_wagecost_0_0": [540, 2005], "sr_mg_wagecost_0_1": [540, 2094], "sr_ow_access_0_0": [540, 1680], "sr_ow_access_0_1": [540, 1680], "sr_ow_bonus_0_0": [540, 1169], "sr_ow_bonus_0_1": [540, 1169], "sr_ow_contracts_0_0": [540, 1169], "sr_ow_contracts_0_1": [540, 1169], "sr_ow_contracts_0_2": [540, 1169], "sr_ow_dash_0_0": [540, 1846], "sr_ow_dash_0_1": [540, 2316], "sr_ow_delegate_0_0": [540, 5011], "sr_ow_desk_0_0": [1440, 900], "sr_ow_desk_0_1": [1440, 900], "sr_ow_home_0_0": [540, 3612], "sr_ow_home_0_1": [540, 3612], "sr_ow_jobsplus_0_0": [540, 1169], "sr_ow_jobsplus_0_1": [540, 1169], "sr_ow_legal_0_0": [540, 1169], "sr_ow_night_0_0": [540, 1169], "sr_ow_permits_0_0": [540, 1169], "sr_ow_queue_0_0": [540, 3612], "sr_ow_queue_0_1": [540, 3612], "sr_ow_queue_0_2": [540, 3612], "sr_ow_staff_0_0": [540, 1169], "sr_st_1on1_0_0": [540, 1169], "sr_st_1on1_0_1": [540, 1169], "sr_st_alerts_0_0": [540, 1169], "sr_st_alerts_0_1": [540, 1257], "sr_st_allergens_0_0": [540, 1169], "sr_st_allergens_0_1": [540, 1195], "sr_st_calendar_0_0": [540, 2315], "sr_st_calendar_0_1": [540, 2315], "sr_st_checkin_0_0": [540, 1169], "sr_st_checkin_0_1": [540, 1169], "sr_st_checkin_0_2": [540, 1169], "sr_st_checkin_0_3": [540, 1169], "sr_st_clockin_0_0": [540, 1169], "sr_st_clockin_0_1": [540, 1169], "sr_st_clockin_0_2": [540, 1169], "sr_st_clockin_1_0": [540, 1169], "sr_st_clockin_1_1": [540, 1169], "sr_st_close_0_0": [540, 1169], "sr_st_close_0_1": [540, 1169], "sr_st_custom_0_0": [540, 1641], "sr_st_custom_0_1": [540, 1641], "sr_st_custom_0_2": [540, 1641], "sr_st_custom_1_0": [540, 1371], "sr_st_custom_1_1": [540, 1371], "sr_st_delivery_0_0": [540, 1169], "sr_st_existing_0_0": [540, 1169], "sr_st_existing_0_1": [540, 1169], "sr_st_existing_0_2": [540, 1169], "sr_st_expense_0_0": [540, 1169], "sr_st_home_0_0": [540, 2315], "sr_st_home_0_1": [540, 2315], "sr_st_info_0_0": [540, 2783], "sr_st_info_0_1": [540, 1846], "sr_st_info_0_2": [540, 1846], "sr_st_info_1_0": [540, 1169], "sr_st_info_1_1": [540, 1169], "sr_st_lab_0_0": [540, 1169], "sr_st_lab_0_1": [540, 1292], "sr_st_listen_0_0": [540, 2315], "sr_st_lost_0_0": [540, 1169], "sr_st_meetings_0_0": [540, 1169], "sr_st_meetings_0_1": [540, 1169], "sr_st_menu_0_0": [540, 2315], "sr_st_menu_0_1": [540, 2315], "sr_st_menu_0_2": [540, 1641], "sr_st_messages_0_0": [540, 1169], "sr_st_messages_0_1": [540, 1169], "sr_st_pay_0_0": [540, 1169], "sr_st_pay_0_1": [540, 1169], "sr_st_repair_0_0": [540, 1169], "sr_st_repair_0_1": [540, 1184], "sr_st_roster_0_0": [540, 1437], "sr_st_roster_0_1": [540, 1169], "sr_st_roster_1_0": [540, 1169], "sr_st_roster_1_1": [540, 1169], "sr_st_rules_0_0": [540, 1169], "sr_st_safe_0_0": [540, 1169], "sr_st_safe_0_1": [540, 1169], "sr_st_scrapbook_0_0": [540, 3500], "sr_st_scrapbook_0_1": [540, 1169], "sr_st_sick_0_0": [540, 1169], "sr_st_signup_0_0": [540, 1169], "sr_st_signup_0_1": [540, 1169], "sr_st_signup_1_0": [540, 1169], "sr_st_signup_1_1": [540, 1169], "sr_st_signup_1_2": [540, 1169], "sr_st_sops_0_0": [540, 1169], "sr_st_sops_0_1": [540, 1169], "sr_st_specs_0_0": [540, 1169], "sr_st_specs_0_1": [540, 1407], "sr_st_stock_0_0": [540, 2316], "sr_st_stock_0_1": [540, 1169], "sr_st_stock_0_2": [540, 1169], "sr_st_timeoff_0_0": [540, 1383], "sr_st_timeoff_0_1": [540, 1383], "sr_st_timeoff_1_0": [540, 1169], "sr_st_timeoff_1_1": [540, 1169], "sr_st_timeoff_1_2": [540, 1169], "sr_st_timeoff_1_3": [540, 1169], "sr_st_timeoff_1_4": [540, 1169], "sr_st_tips_0_0": [540, 1169], "sr_st_todo_0_0": [540, 2315], "sr_st_todo_0_1": [540, 2224], "sr_st_todo_1_0": [540, 1169]});
 const SR_REELS = {"st-signup": [{"step": "Welcome", "sub": "Your manager sends you a link. Open it and sign in.", "start": "sr_st_signup_0_0", "beats": [["wait", 900], ["sub", "Sign in with Google."], ["tap", 0.5, 0.8667, {"to": "sr_st_signup_0_1", "via": "fade"}], ["wait", 1400]]}, {"step": "Sign", "sub": "Read your contract, then draw your signature.", "start": "sr_st_signup_1_0", "beats": [["wait", 900], ["tap", 0.5, 0.2094, {"to": "sr_st_signup_1_1", "via": "fade"}], ["sub", "Save it and set up Face ID."], ["tap", 0.5, 0.6432, {"to": "sr_st_signup_1_2", "via": "fade"}], ["wait", 1400]]}], "st-existing": [{"step": "Sign once", "sub": "Everyone already on the team signs once, in the app.", "start": "sr_st_existing_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.2094, {"to": "sr_st_existing_0_1", "via": "fade"}], ["sub", "Save it. Face ID keeps it yours."], ["tap", 0.5, 0.6432, {"to": "sr_st_existing_0_2", "via": "fade"}], ["wait", 1400]]}], "st-home": [{"step": "Tour", "sub": "Your home screen: your days, Listen up, locals prices and your to-dos.", "start": "sr_st_home_0_0", "beats": [["wait", 900], ["sub", "Scroll down for to-dos and tonight\u2019s bookings."], ["scroll", 0.35], ["scroll", "end"], ["sub", "Every app you use is one tap away."], ["tap", 0.8747, 0.9302, {"to": "sr_st_home_0_1", "via": "sheet"}], ["wait", 1400]]}], "st-calendar": [{"step": "Your week", "sub": "The days across the top are your calendar: shifts, deliveries, tastings.", "start": "sr_st_calendar_0_0", "beats": [["wait", 900], ["sub", "Tap + to add something of your own."], ["tap", 0.6718, 0.0877, {"to": "sr_st_calendar_0_1", "via": "fade"}], ["wait", 1400]]}], "st-listen": [{"step": "Read it", "sub": "LISTEN UP is for news from the managers. Swipe across to read each one.", "start": "sr_st_listen_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "st-todo": [{"step": "Tick it", "sub": "Your to-dos sit on the home screen.", "start": "sr_st_todo_0_0", "beats": [["wait", 900], ["sub", "Tap the box when the job is done."], ["tap", 0.5, 0.5576, {"to": "sr_st_todo_0_1", "via": "fade"}], ["wait", 1400]]}, {"step": "Your list", "sub": "Done jobs stay on the list, ticked, with who handed them to you.", "start": "sr_st_todo_1_0", "beats": [["wait", 900], ["wait", 1400]]}], "st-menu": [{"step": "Profile", "sub": "Tap your name at the top of the home screen.", "start": "sr_st_menu_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.059, {"to": "sr_st_menu_0_1", "via": "sheet"}], ["sub", "Make the app yours."], ["tap", 0.5, 0.0987, {"to": "sr_st_menu_0_2", "via": "fade"}], ["wait", 1400]]}], "st-custom": [{"step": "Colour and font", "sub": "Pick a font just for you. Your colleagues see theirs.", "start": "sr_st_custom_0_0", "beats": [["wait", 900], ["sub", "Try another style."], ["tap", 0.2654, 0.194, {"to": "sr_st_custom_0_1", "via": "fade"}], ["sub", "Light or dark, your call."], ["tap", 0.3146, 0.7287, {"to": "sr_st_custom_0_2", "via": "fade"}], ["wait", 1400]]}, {"step": "Language", "sub": "Pick your language. The whole app switches.", "start": "sr_st_custom_1_0", "beats": [["wait", 900], ["tap", 0.5, 0.2802, {"to": "sr_st_custom_1_1", "via": "fade"}], ["wait", 1400]]}], "st-roster": [{"step": "Your week", "sub": "Your shifts for the week, in one list.", "start": "sr_st_roster_0_0", "beats": [["wait", 900], ["sub", "Want more hours? See the open shifts."], ["tap", 0.5, 0.1654, {"to": "sr_st_roster_0_1", "via": "fade"}], ["wait", 1400]]}, {"step": "Claim", "sub": "Open shifts anyone trained and free can claim.", "start": "sr_st_roster_1_0", "beats": [["wait", 900], ["sub", "Claim it. Your manager approves it."], ["tap", 0.5, 0.3144, {"to": "sr_st_roster_1_1", "via": "fade"}], ["wait", 1400]]}], "st-clockin": [{"step": "Clock in", "sub": "At the door, open CLOCK IN. The app checks you are at the bar.", "start": "sr_st_clockin_0_0", "beats": [["wait", 900], ["sub", "At the door, on GPS."], ["tap", 0.1935, 0.3947, {"to": "sr_st_clockin_0_1", "via": "fade"}], ["sub", "Tap CLOCK IN. The time comes from the server, not your phone."], ["tap", 0.5, 0.6206, {"to": "sr_st_clockin_0_2", "via": "fade"}], ["wait", 1400]]}, {"step": "Away from the bar", "sub": "No signal in the basement? It still works on the bar wi-fi.", "start": "sr_st_clockin_1_0", "beats": [["wait", 900], ["tap", 0.6242, 0.3947, {"to": "sr_st_clockin_1_1", "via": "fade"}], ["wait", 1400]]}], "st-timeoff": [{"step": "Holiday", "sub": "Your leave balance, in hours, worked out for you.", "start": "sr_st_timeoff_0_0", "beats": [["wait", 900], ["sub", "Ask for time off."], ["tap", 0.5, 0.9284, {"to": "sr_st_timeoff_0_1", "via": "fade"}], ["wait", 1400]]}, {"step": "Can\u2019t work", "sub": "Days you can never work. The roster builder won\u2019t book you then.", "start": "sr_st_timeoff_1_0", "beats": [["wait", 900], ["tap", 0.2415, 0.3481, {"to": "sr_st_timeoff_1_1", "via": "fade"}], ["tap", 0.7399, 0.3997, {"to": "sr_st_timeoff_1_2", "via": "fade"}], ["sub", "Say until when."], ["tap", 0.2541, 0.4512, {"to": "sr_st_timeoff_1_3", "via": "fade"}], ["tap", 0.5, 0.5999, {"to": "sr_st_timeoff_1_4", "via": "fade"}], ["wait", 1400]]}], "st-pay": [{"step": "Payslips", "sub": "Every payslip and your FS3, in one place. Only you can see them.", "start": "sr_st_pay_0_0", "beats": [["wait", 900], ["sub", "Open a month."], ["tap", 0.5, 0.232, {"to": "sr_st_pay_0_1", "via": "fade"}], ["wait", 1400]]}], "st-tips": [{"step": "This week", "sub": "Your tips for the week, and how they were split.", "start": "sr_st_tips_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "st-expense": [{"step": "Receipt", "sub": "Paid for something for the bar? Snap the receipt.", "start": "sr_st_expense_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "st-delivery": [{"step": "Snap it", "sub": "A delivery arrives. Snap the invoice.", "start": "sr_st_delivery_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "st-stock": [{"step": "Count", "sub": "Count bottle by bottle. Type to find one fast.", "start": "sr_st_stock_0_0", "beats": [["wait", 900], ["sub", "Type a bottle."], ["tap", 0.5, 0.1523, {"to": "sr_st_stock_0_1", "via": "fade"}], ["sub", "Tap it and enter what you see."], ["tap", 0.5, 0.4291, {"to": "sr_st_stock_0_2", "via": "fade"}], ["wait", 1400]]}], "st-allergens": [{"step": "Check", "sub": "A guest asks what\u2019s in a drink. Open ALLERGENS.", "start": "sr_st_allergens_0_0", "beats": [["wait", 900], ["sub", "Tap the drink."], ["tap", 0.5, 0.1958, {"to": "sr_st_allergens_0_1", "via": "fade"}], ["wait", 1400]]}], "st-close": [{"step": "Close", "sub": "Closing is four steps, in order.", "start": "sr_st_close_0_0", "beats": [["wait", 900], ["sub", "Start with the till."], ["tap", 0.5, 0.3228, {"to": "sr_st_close_0_1", "via": "fade"}], ["wait", 1400]]}], "st-repair": [{"step": "Report", "sub": "Something broken? Add it to the list.", "start": "sr_st_repair_0_0", "beats": [["wait", 900], ["sub", "Or open one already reported."], ["tap", 0.5, 0.1941, {"to": "sr_st_repair_0_1", "via": "fade"}], ["wait", 1400]]}], "st-sops": [{"step": "Checklist", "sub": "Every SOP, short and current.", "start": "sr_st_sops_0_0", "beats": [["wait", 900], ["sub", "Open the one you need."], ["tap", 0.41, 0.1271, {"to": "sr_st_sops_0_1", "via": "fade"}], ["wait", 1400]]}], "st-specs": [{"step": "Batch and prep", "sub": "Batches and prep, with yields and cost.", "start": "sr_st_specs_0_0", "beats": [["wait", 900], ["sub", "Open a batch."], ["tap", 0.5, 0.2309, {"to": "sr_st_specs_0_1", "via": "fade"}], ["wait", 1400]]}], "st-lab": [{"step": "Costing", "sub": "Every recipe is costed from today\u2019s invoice prices.", "start": "sr_st_lab_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.3037, {"to": "sr_st_lab_0_1", "via": "fade"}], ["wait", 1400]]}], "st-info": [{"step": "Holidays", "sub": "Public holidays and festas, so you know what\u2019s coming.", "start": "sr_st_info_0_0", "beats": [["wait", 900], ["tap", 0.332, 0.0753, {"to": "sr_st_info_0_1", "via": "fade"}], ["sub", "Open one for the story."], ["tap", 0.5, 0.2423, {"to": "sr_st_info_0_2", "via": "fade"}], ["wait", 1400]]}, {"step": "Your city", "sub": "A guide to the city for guests who ask.", "start": "sr_st_info_1_0", "beats": [["wait", 900], ["tap", 0.5025, 0.1806, {"to": "sr_st_info_1_1", "via": "fade"}], ["wait", 1400]]}], "st-scrapbook": [{"step": "Add", "sub": "Photos and videos from the team, all in one album.", "start": "sr_st_scrapbook_0_0", "beats": [["wait", 900], ["sub", "Add yours."], ["tap", 0.5, 0.0698, {"to": "sr_st_scrapbook_0_1", "via": "fade"}], ["wait", 1400]]}], "st-checkin": [{"step": "Check-in", "sub": "Once a month: how are you doing? Anonymous.", "start": "sr_st_checkin_0_0", "beats": [["wait", 900], ["tap", 0.6867, 0.262, {"to": "sr_st_checkin_0_1", "via": "fade"}], ["tap", 0.5, 0.3754, {"to": "sr_st_checkin_0_2", "via": "fade"}], ["sub", "Send it. No names."], ["tap", 0.5, 0.6285, {"to": "sr_st_checkin_0_3", "via": "fade"}], ["wait", 1400]]}], "st-safe": [{"step": "Need help", "sub": "Safe night: help, fast, for the people on shift.", "start": "sr_st_safe_0_0", "beats": [["wait", 900], ["sub", "A guest asks for Angela."], ["tap", 0.7346, 0.2131, {"to": "sr_st_safe_0_1", "via": "fade"}], ["wait", 1400]]}], "st-meetings": [{"step": "Meetings", "sub": "Staff meetings are recorded, and the minutes go to everyone.", "start": "sr_st_meetings_0_0", "beats": [["wait", 900], ["sub", "Pick the meeting."], ["tap", 0.5, 0.2283, {"to": "sr_st_meetings_0_1", "via": "fade"}], ["wait", 1400]]}], "st-1on1": [{"step": "One-on-ones", "sub": "One-on-ones happen in the same app, and stay private.", "start": "sr_st_1on1_0_0", "beats": [["wait", 900], ["sub", "Pick a one-on-one."], ["tap", 0.8042, 0.2283, {"to": "sr_st_1on1_0_1", "via": "fade"}], ["wait", 1400]]}], "st-lost": [{"step": "Log it", "sub": "Lost property is logged, and matched across bars on the street.", "start": "sr_st_lost_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "st-messages": [{"step": "Inbox", "sub": "Need help with the app? Message the STAFF ROOM team.", "start": "sr_st_messages_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.5677, {"to": "sr_st_messages_0_1", "via": "fade"}], ["wait", 1400]]}], "st-alerts": [{"step": "Offline", "sub": "No signal? It still works, and catches up when you are back online.", "start": "sr_st_alerts_0_0", "beats": [["wait", 900], ["tap", 0.2615, 0.4447, {"to": "sr_st_alerts_0_1", "via": "fade"}], ["wait", 1400]]}], "mg-seat": [{"step": "Your home", "sub": "Everything waiting on you is on your home screen.", "start": "sr_mg_seat_0_0", "beats": [["wait", 900], ["scroll", 0.3], ["sub", "Your apps."], ["tap", 0.8747, 0.9553, {"to": "sr_mg_seat_0_1", "via": "sheet"}], ["wait", 1400]]}, {"step": "Workspace", "sub": "On a laptop, the same apps open side by side.", "start": "sr_mg_seat_1_0", "beats": [["wait", 900], ["wait", 1400]], "device": "laptop"}], "mg-roster": [{"step": "Build", "sub": "Start the week from last week, or let the app fill it.", "start": "sr_mg_roster_0_0", "beats": [["wait", 900], ["sub", "Fill it from the forecast."], ["tap", 0.7154, 0.1781, {"to": "sr_mg_roster_0_1", "via": "fade"}], ["wait", 1400]]}, {"step": "On a laptop", "sub": "The builder is easiest on a laptop.", "start": "sr_mg_roster_1_0", "beats": [["wait", 900], ["wait", 1400]], "device": "laptop"}], "mg-wagecost": [{"step": "Wages", "sub": "The wage cost of the week sits under the grid as you build it.", "start": "sr_mg_wagecost_0_0", "beats": [["wait", 900], ["tap", 0.7154, 0.1781, {"to": "sr_mg_wagecost_0_1", "via": "fade"}], ["sub", "Scroll down for the wage cost."], ["scroll", "end"], ["wait", 1400]]}], "mg-swaps": [{"step": "Post", "sub": "Post a shift anyone trained and free can claim.", "start": "sr_mg_swaps_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.1931, {"to": "sr_mg_swaps_0_1", "via": "fade"}], ["wait", 1400]]}, {"step": "Pick", "sub": "Two people claimed it. You pick.", "start": "sr_mg_swaps_1_0", "beats": [["wait", 900], ["tap", 0.5, 0.5518, {"to": "sr_mg_swaps_1_1", "via": "fade"}], ["wait", 1400]]}], "mg-samedaysick": [{"step": "The gap", "sub": "Someone calls in sick. One tap pings the cover pool.", "start": "sr_mg_samedaysick_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.523, {"to": "sr_mg_samedaysick_0_1", "via": "fade"}], ["wait", 1400]]}], "mg-leave": [{"step": "Calendar", "sub": "Team leave on one calendar, with clashes marked.", "start": "sr_mg_leave_0_0", "beats": [["wait", 900], ["sub", "Approve straight from the list."], ["tap", 0.9055, 0.9019, {"to": "sr_mg_leave_0_1", "via": "fade"}], ["wait", 1400]]}], "mg-hours": [{"step": "Hours", "sub": "Hours this week, and what\u2019s left before 48.", "start": "sr_mg_hours_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "mg-approvals": [{"step": "Quick OKs", "sub": "Requests wait on your home screen. Approve or refuse in one tap.", "start": "sr_mg_approvals_0_0", "beats": [["wait", 900], ["tap", 0.2366, 0.3501, {"to": "sr_mg_approvals_0_1", "via": "fade"}], ["wait", 1400]]}], "mg-order": [{"step": "Below par", "sub": "What\u2019s below par is listed at the top. It goes on the next order.", "start": "sr_mg_order_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.5073, {"to": "sr_mg_order_0_1", "via": "fade"}], ["wait", 1400]]}], "mg-sites": [{"step": "The list", "sub": "Stock moving between your sites, counted out and counted in.", "start": "sr_mg_sites_0_0", "beats": [["wait", 900], ["sub", "A difference is flagged."], ["tap", 0.5, 0.2838, {"to": "sr_mg_sites_0_1", "via": "fade"}], ["wait", 1400]]}], "mg-reports": [{"step": "Dashboard", "sub": "Labour against sales, hours and what needs you.", "start": "sr_mg_reports_0_0", "beats": [["wait", 900], ["scroll", 0.5], ["wait", 1400]]}], "mg-tips": [{"step": "Pay out", "sub": "The week\u2019s tips, split by hours worked.", "start": "sr_mg_tips_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "mg-events": [{"step": "Enquiry", "sub": "Every private event enquiry in one inbox.", "start": "sr_mg_events_0_0", "beats": [["wait", 900], ["sub", "Late replies turn red."], ["tap", 0.5, 0.3576, {"to": "sr_mg_events_0_1", "via": "fade"}], ["wait", 1400]]}, {"step": "Quote", "sub": "Build the quote: per head, minimum spend or hire fee.", "start": "sr_mg_events_1_0", "beats": [["wait", 900], ["scroll", 0.5], ["wait", 1400]]}], "mg-hire": [{"step": "New hire", "sub": "Choose the steps a new starter goes through.", "start": "sr_mg_hire_0_0", "beats": [["wait", 900], ["wait", 1400]]}, {"step": "The team", "sub": "The whole team, with contracts and hours.", "start": "sr_mg_hire_1_0", "beats": [["wait", 900], ["wait", 1400]]}], "mg-meeting": [{"step": "Record", "sub": "Pick who is there and record. The minutes write themselves for you to check.", "start": "sr_mg_meeting_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.2283, {"to": "sr_mg_meeting_0_1", "via": "fade"}], ["wait", 1400]]}], "mg-music": [{"step": "The month", "sub": "Every act this month: confirmed, offered or pencilled.", "start": "sr_mg_music_0_0", "beats": [["wait", 900], ["sub", "Open an offer."], ["tap", 0.5, 0.7847, {"to": "sr_mg_music_0_1", "via": "fade"}], ["wait", 1400]]}, {"step": "Settle up", "sub": "After the night, settle up with the act.", "start": "sr_mg_music_1_0", "beats": [["wait", 900], ["tap", 0.5, 0.54, {"to": "sr_mg_music_1_1", "via": "fade"}], ["wait", 1400]]}], "mg-social": [{"step": "The plan", "sub": "The week\u2019s posts, planned by the team.", "start": "sr_mg_social_0_0", "beats": [["wait", 900], ["sub", "Describe a night in your own words."], ["tap", 0.367, 0.125, {"to": "sr_mg_social_0_1", "via": "fade"}], ["wait", 1400]]}], "mg-variance": [{"step": "Count", "sub": "Counts against the book show what went missing.", "start": "sr_mg_variance_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.3027, {"to": "sr_mg_variance_0_1", "via": "fade"}], ["wait", 1400]]}], "mg-tonight": [{"step": "Tonight", "sub": "Tonight at a glance: covers by the hour.", "start": "sr_mg_tonight_0_0", "beats": [["wait", 900], ["sub", "Notes and allergies, on each booking."], ["tap", 0.5, 0.4792, {"to": "sr_mg_tonight_0_1", "via": "fade"}], ["wait", 1400]]}], "cs-bookings": [{"step": "Tonight", "sub": "Every booking, from every platform, in one list.", "start": "sr_cs_bookings_0_0", "beats": [["wait", 900], ["tap", 0.382, 0.1403, {"to": "sr_cs_bookings_0_1", "via": "fade"}], ["sub", "The door counts against your licence."], ["tap", 0.5907, 0.1756, {"to": "sr_cs_bookings_0_2", "via": "fade"}], ["wait", 1400]]}, {"step": "Inbox", "sub": "Messages from every inbox, answered by the team.", "start": "sr_cs_bookings_1_0", "beats": [["wait", 900], ["tap", 0.7471, 0.1403, {"to": "sr_cs_bookings_1_1", "via": "fade"}], ["sub", "Reviews show who was on shift."], ["tap", 1.1443, 0.1918, {"to": "sr_cs_bookings_1_2", "via": "fade"}], ["wait", 1400]]}], "cs-kitchen": [{"step": "Kitchen", "sub": "Kitchen checks: temperatures, cleaning, waste.", "start": "sr_cs_kitchen_0_0", "beats": [["wait", 900], ["tap", 0.7346, 0.2131, {"to": "sr_cs_kitchen_0_1", "via": "fade"}], ["wait", 1400]]}, {"step": "Waste", "sub": "Log waste as it happens.", "start": "sr_cs_kitchen_1_0", "beats": [["wait", 900], ["wait", 1400]]}], "cs-cover": [{"step": "Opt in", "sub": "Happy to be on call? Join the cover pool. Never required.", "start": "sr_cs_cover_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.2054, {"to": "sr_cs_cover_0_1", "via": "fade"}], ["wait", 1400]]}], "cs-rota": [{"step": "Draft", "sub": "The app drafts the week from the forecast. You check it.", "start": "sr_cs_rota_0_0", "beats": [["wait", 900], ["tap", 0.7154, 0.1781, {"to": "sr_cs_rota_0_1", "via": "fade"}], ["wait", 1400]]}], "cs-talentpool": [{"step": "Guest shifts", "sub": "Shifts at other bars, for people with spare hours.", "start": "sr_cs_talentpool_0_0", "beats": [["wait", 900], ["sub", "Post one of yours."], ["tap", 0.8042, 0.1805, {"to": "sr_cs_talentpool_0_1", "via": "fade"}], ["wait", 1400]]}], "ow-home": [{"step": "Home", "sub": "The owner\u2019s home: what needs you, then the day.", "start": "sr_ow_home_0_0", "beats": [["wait", 900], ["scroll", 0.4], ["sub", "Every app."], ["tap", 0.8747, 0.9553, {"to": "sr_ow_home_0_1", "via": "sheet"}], ["wait", 1400]]}], "ow-desk": [{"step": "The desk", "sub": "On a laptop it becomes a desk: every app down the side.", "start": "sr_ow_desk_0_0", "beats": [["wait", 900], ["tap", 0.9806, 0.0624, {"to": "sr_ow_desk_0_1", "via": "fade"}], ["wait", 1400]], "device": "laptop"}], "ow-queue": [{"step": "Approve", "sub": "One queue for every request.", "start": "sr_ow_queue_0_0", "beats": [["wait", 900], ["tap", 0.2366, 0.3501, {"to": "sr_ow_queue_0_1", "via": "fade"}], ["sub", "And the next."], ["tap", 0.2366, 0.3501, {"to": "sr_ow_queue_0_2", "via": "fade"}], ["wait", 1400]]}], "ow-delegate": [{"step": "Settings", "sub": "Your house settings: names, logo, font, home layout.", "start": "sr_ow_delegate_0_0", "beats": [["wait", 900], ["scroll", 0.5], ["wait", 1400]]}], "ow-night": [{"step": "The close", "sub": "Every close comes to you, signed off by the closer.", "start": "sr_ow_night_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "ow-bonus": [{"step": "Pay", "sub": "Payslips, with anything paid on top shown on its own line.", "start": "sr_ow_bonus_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.232, {"to": "sr_ow_bonus_0_1", "via": "fade"}], ["wait", 1400]]}], "ow-dash": [{"step": "Dashboard", "sub": "Labour as a share of sales, hours, leave and below-par stock.", "start": "sr_ow_dash_0_0", "beats": [["wait", 900], ["tap", 0.7346, 0.2727, {"to": "sr_ow_dash_0_1", "via": "fade"}], ["wait", 1400]]}], "ow-access": [{"step": "App library", "sub": "Every app in the library. Switch on what your bar needs.", "start": "sr_ow_access_0_0", "beats": [["wait", 900], ["tap", 0.8145, 0.5067, {"to": "sr_ow_access_0_1", "via": "fade"}], ["wait", 1400]]}], "ow-staff": [{"step": "The team", "sub": "Everyone on the team, with contract type and hours.", "start": "sr_ow_staff_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "ow-contracts": [{"step": "Countersign", "sub": "Sign once as the employer.", "start": "sr_ow_contracts_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.2094, {"to": "sr_ow_contracts_0_1", "via": "fade"}], ["tap", 0.5, 0.6432, {"to": "sr_ow_contracts_0_2", "via": "fade"}], ["wait", 1400]]}], "ow-jobsplus": [{"step": "Jobsplus", "sub": "Jobsplus and Identit\u00e0 deadlines, counted down.", "start": "sr_ow_jobsplus_0_0", "beats": [["wait", 900], ["sub", "Mark it filed."], ["tap", 0.8812, 0.2517, {"to": "sr_ow_jobsplus_0_1", "via": "fade"}], ["wait", 1400]]}], "ow-permits": [{"step": "Permits", "sub": "Single Permit renewals, with every date tracked.", "start": "sr_ow_permits_0_0", "beats": [["wait", 900], ["scroll", 0.4], ["wait", 1400]]}], "ow-legal": [{"step": "Deadlines", "sub": "Every legal deadline in one list.", "start": "sr_ow_legal_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "ac-desk": [{"step": "The month", "sub": "Everything the accountant needs for the month, in one place.", "start": "sr_ac_desk_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "ac-payroll": [{"step": "Payroll", "sub": "Hours, rates, sick and leave, ready for payroll.", "start": "sr_ac_payroll_0_0", "beats": [["wait", 900], ["tap", 0.1953, 0.7326, {"to": "sr_ac_payroll_0_1", "via": "fade"}], ["wait", 1400]]}], "ac-topay": [{"step": "Invoices", "sub": "Supplier invoices are scanned, then listed to pay.", "start": "sr_ac_topay_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.2175, {"to": "sr_ac_topay_0_1", "via": "fade"}], ["wait", 1400]]}], "ac-ledger": [{"step": "Export", "sub": "Tips stay out of the ledger: they belong to the team.", "start": "sr_ac_ledger_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "ac-export": [{"step": "Send", "sub": "Pick the accountant\u2019s own software, then send the month.", "start": "sr_ac_export_0_0", "beats": [["wait", 900], ["tap", 0.5733, 0.7326, {"to": "sr_ac_export_0_1", "via": "fade"}], ["tap", 0.5, 0.8697, {"to": "sr_ac_export_0_2", "via": "fade"}], ["wait", 1400]]}], "cs-setup": [{"step": "The bar", "sub": "Set up the house: name, type of place, sites and tips.", "start": "sr_cs_setup_0_0", "beats": [["wait", 900], ["tap", 0.1651, 0.4758, {"to": "sr_cs_setup_0_1", "via": "fade"}], ["tap", 0.5, 0.9525, {"to": "sr_cs_setup_0_2", "via": "fade"}], ["wait", 1400]]}, {"step": "The look", "sub": "Make it yours: name, colour and welcome line.", "start": "sr_cs_setup_1_0", "beats": [["wait", 900], ["tap", 0.3858, 0.3953, {"to": "sr_cs_setup_1_1", "via": "fade"}], ["tap", 0.5, 0.6901, {"to": "sr_cs_setup_1_2", "via": "fade"}], ["wait", 1400]]}], "cs-alerts": [{"step": "Alerts", "sub": "Urgent alerts from bars on the street.", "start": "sr_cs_alerts_0_0", "beats": [["wait", 900], ["sub", "An alert comes in."], ["tap", 0.5, 0.5846, {"to": "sr_cs_alerts_0_1", "via": "fade"}], ["wait", 1400]]}], "cs-chat": [{"step": "Chat", "sub": "The shitpost chat, for everyone with the app.", "start": "sr_cs_chat_0_0", "beats": [["wait", 900], ["tap", 0.7282, 0.1068, {"to": "sr_cs_chat_0_1", "via": "fade"}], ["wait", 1400]]}], "cs-together": [{"step": "Buying", "sub": "Bars buying together, each with its own invoice.", "start": "sr_cs_together_0_0", "beats": [["wait", 900], ["tap", 0.2654, 0.706, {"to": "sr_cs_together_0_1", "via": "fade"}], ["wait", 1400]]}, {"step": "Nights", "sub": "Nights shared between bars.", "start": "sr_cs_together_1_0", "beats": [["wait", 900], ["tap", 0.7346, 0.3363, {"to": "sr_cs_together_1_1", "via": "fade"}], ["wait", 1400]]}], "cs-locals": [{"step": "Locals prices", "sub": "Locals prices, for people who work in hospitality.", "start": "sr_cs_locals_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "cs-translate": [{"step": "Pick it", "sub": "Pick your language.", "start": "sr_cs_translate_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.3326, {"to": "sr_cs_translate_0_1", "via": "fade"}], ["wait", 1400]]}], "cs-tteam": [{"step": "The job", "sub": "Speak another language? Join the translation team. Paid.", "start": "sr_cs_tteam_0_0", "beats": [["wait", 900], ["wait", 1400]]}, {"step": "Training", "sub": "A short training first.", "start": "sr_cs_tteam_1_0", "beats": [["wait", 900], ["tap", 0.5, 0.6409, {"to": "sr_cs_tteam_1_1", "via": "fade"}], ["wait", 1400]]}], "cs-tteam-work": [{"step": "Checking", "sub": "Check what the app drafted. Fix it or approve it.", "start": "sr_cs_tteam_work_0_0", "beats": [["wait", 900], ["tap", 0.5, 0.6409, {"to": "sr_cs_tteam_work_0_1", "via": "fade"}], ["wait", 1400]]}, {"step": "The engine", "sub": "House rules and approved examples teach the engine.", "start": "sr_cs_tteam_work_1_0", "beats": [["wait", 900], ["wait", 1400]]}], "cs-sos": [{"step": "SOS", "sub": "Trouble on the street? One button calls for help.", "start": "sr_cs_sos_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "cs-gethome": [{"step": "Home safe", "sub": "Walking home late? Share the walk, or share a cab.", "start": "sr_cs_gethome_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "cs-bodymind": [{"step": "Check in", "sub": "A quick check-in on how you are doing. Private.", "start": "sr_cs_bodymind_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "cs-network": [{"step": "The street", "sub": "Bars on the same street, working together.", "start": "sr_cs_network_0_0", "beats": [["wait", 900], ["wait", 1400]]}], "st-rules": [{"step": "House rules", "sub": "House rules and how-tos, always to hand.", "start": "sr_st_rules_0_0", "beats": [["wait", 900], ["wait", 1400]]}]};
-FEATURES.forEach(f => { if (!['staff','manager','accountant','owner','soon'].includes(f.group)) return; const intros = f.steps.filter(s => s && s.type === 'intro'); const r = SR_REELS[f.id]; f.steps = r ? [...intros, ...r.map(x => { const o = Object.assign({ type: 'reel', enter: 'fade', hold: 1800 }, x); if (!o.device) delete o.device; return o; })] : intros; });
+const SR_KEEP = {
+"st-signup": [
+"About you",
+"Contact and ID",
+"Bank"
+],
+"st-home": [
+"Laptop"
+],
+"st-messages": [
+"Laptop"
+],
+"st-roster": [
+"Laptop"
+],
+"st-timeoff": [
+"Availability"
+],
+"st-allergens": [
+"Laptop"
+],
+"st-safe": [
+"Laptop"
+],
+"mg-swaps": [
+"Approve"
+],
+"mg-samedaysick": [
+"Paperwork"
+],
+"mg-order": [
+"Set par",
+"Order",
+"Send"
+],
+"mg-music": [
+"Offer",
+"Confirm",
+"Set times"
+],
+"mg-social": [
+"Caption",
+"Describe a night"
+],
+"ac-payroll": [
+"Hours"
+],
+"ow-bonus": [
+"Confirm"
+],
+"ow-jobsplus": [
+"Permit costs"
+],
+"cs-bookings": [
+"The door",
+"Lists",
+"Booking page"
+],
+"cs-bodymind": [
+"Breathe",
+"Tank check",
+"Support",
+"For less",
+"Be counted"
+],
+"cs-talentpool": [
+"Search"
+],
+"cs-alerts": [
+"Ask",
+"Send one",
+"Reply",
+"Safety",
+"Safety"
+]
+};
+const SR_ORDER = {"st-signup": ["Welcome", "About you", "Contact and ID", "Bank", "Sign"], "mg-swaps": ["Post", "Pick", "Approve"], "mg-music": ["The month", "Offer", "Confirm", "Set times", "Settle up"], "cs-bodymind": ["Breathe", "Tank check", "Check in", "Support", "For less", "Be counted"], "cs-alerts": ["Ask", "Send one", "Reply", "Safety", "Alerts"], "cs-bookings": ["Tonight", "The door", "Lists", "Inbox", "Booking page"]};
+FEATURES.forEach(f => { if (!['staff','manager','accountant','owner','soon'].includes(f.group)) return; const intros = f.steps.filter(s => s && s.type === 'intro'); const r = SR_REELS[f.id]; const kp = SR_KEEP[f.id] || [], kept = f.steps.filter(s => s && s.type !== 'intro' && kp.includes(s.step)); let seq = [...(r || []).map(x => { const o = Object.assign({ type: 'reel', enter: 'fade', hold: 1800 }, x); if (!o.device) delete o.device; return o; }), ...kept]; const ord = SR_ORDER[f.id]; if (ord) seq.sort((a, b) => ord.indexOf(a.step) - ord.indexOf(b.step)); f.steps = [...intros, ...seq]; });
 boot();
 </script></body></html>
