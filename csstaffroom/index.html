@@ -194,8 +194,8 @@ body .stage{left:var(--sbw);top:var(--toph)}
 .sarr:hover{opacity:1}
 .sarr svg{width:18px;height:32px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .sarr.off{opacity:0;pointer-events:none}
-.pp{position:fixed;left:calc(var(--sbw) + clamp(16px,3vw,40px));bottom:clamp(12px,2.4svh,22px);z-index:45;display:flex;align-items:center;gap:9px;background:none;border:0;padding:6px 0;cursor:pointer;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#bdbdbd}
-.pp svg{width:11px;height:11px;fill:#fff}
+.pp{position:fixed;left:calc(var(--sbw) + clamp(16px,3vw,40px));bottom:clamp(2px,calc(2.4svh - 10px),12px);z-index:45;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0 4px;min-height:44px;min-width:44px;cursor:pointer;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#bdbdbd}
+.pp svg{width:13px;height:13px;fill:#fff}
 .pp:hover{color:#fff}
 body:not(.playing) .pp,body:not(.playing) .sarr{display:none}
 body.paused .steps button.on{color:#fff;border-bottom-color:#fff}
@@ -263,9 +263,9 @@ body.paused .steps button.on{color:#fff;border-bottom-color:#fff}
   .mbar{display:flex;align-items:center;gap:4px;position:fixed;left:0;right:0;bottom:0;height:var(--mbh);padding:0 10px env(safe-area-inset-bottom);z-index:45;background:#000;border-top:1px solid #1a1a1a}
   body:not(.playing) .mbar{display:none}
   .mbar button{background:none;border:0;height:48px;min-width:48px;display:grid;place-items:center;cursor:pointer;color:#fff}
-  .mbar svg{width:12px;height:20px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-  .mbar .mpp svg{width:13px;height:13px;fill:#fff;stroke:none}
-  .mbar .mct{margin-left:auto;display:flex;gap:10px;padding:0 14px;border:1px solid #333;height:40px;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+  .mbar svg{width:14px;height:24px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .mbar .mpp svg{width:15px;height:15px;fill:#fff;stroke:none}
+  .mbar .mct{margin-left:auto;display:flex;gap:10px;padding:0 14px;border:1px solid #333;height:44px;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
   .mbar .mct svg{width:16px;height:12px;stroke-width:1.5}
   
   .side{top:auto;left:0;right:0;width:auto;height:min(88svh,720px);border-right:0;border-top:1px solid #262626;border-radius:18px 18px 0 0;transform:translateY(104%);padding-bottom:env(safe-area-inset-bottom)}
@@ -290,10 +290,10 @@ body.paused .steps button.on{color:#fff;border-bottom-color:#fff}
 .sf.done::after{content:'✓';margin-left:8px;font-size:11px;color:#2ecc71}
 .sbnone{margin:6px 22px 0;font-size:13px;font-weight:300;line-height:1.45;color:#bdbdbd}
 .sbnone b{font-weight:500;color:#fff}
-.spd{position:fixed;left:calc(var(--sbw) + clamp(16px,3vw,40px) + 92px);bottom:clamp(12px,2.4svh,22px);z-index:45;background:none;border:0;padding:6px 0;cursor:pointer;font-size:11px;letter-spacing:.16em;color:#bdbdbd}
+.spd{position:fixed;left:calc(var(--sbw) + clamp(16px,3vw,40px) + 128px);bottom:clamp(2px,calc(2.4svh - 10px),12px);z-index:45;background:none;border:0;padding:0 6px;min-height:44px;min-width:44px;cursor:pointer;font-size:14px;letter-spacing:.14em;color:#bdbdbd}
 .spd:hover{color:#fff}
 body:not(.playing) .spd{display:none}
-.mbar .spd{position:static;font-size:12px;min-width:44px}
+.mbar .spd{position:static;font-size:14px;min-width:48px;min-height:48px}
 .cend{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .cend button{background:none;border:1px solid #555;color:#fff;padding:14px 20px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .cend button:first-child{background:#fff;color:#000;border-color:#fff}
@@ -744,6 +744,7 @@ body:not(.playing) .pallb,body.vid .pallb{display:none}
 
 @media (min-width:901px){
   body.playing .pp,body.playing .spd,body.playing .vtime{bottom:clamp(12px,2.4svh,22px)!important}
+  body.playing .pp,body.playing .spd{bottom:calc(clamp(12px,2.4svh,22px) - 8px)!important}
   body.playing .pp{left:calc(50% - 74px)}
   body.playing .spd{left:calc(50% + 34px)}
   body.playing.vid .pp{left:calc(50% - 120px)}
