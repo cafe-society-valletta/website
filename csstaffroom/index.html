@@ -59,7 +59,7 @@ img{-webkit-user-drag:none;user-select:none}
 .cap .ck .tg.net{border-color:#7fb0ff;color:#7fb0ff}
 .cap .ck .tg.alt{border-color:#bdbdbd;color:#bdbdbd}
 .cap h2{font-weight:300;font-size:clamp(28px,3.2vw,52px);line-height:1;letter-spacing:.01em;text-transform:uppercase;margin:0}
-.cap p{margin:16px 0 0;font-size:clamp(15px,1.2vw,18px);line-height:1.45;color:#bdbdbd;font-weight:300;min-height:1.45em}
+.cap p{margin:16px 0 0;font-size:clamp(16px,1.4vw,20px);line-height:1.45;color:#e6e6e6;font-weight:300;min-height:1.45em}
 .cap p span{display:inline-block;transition:opacity .35s var(--ease),transform .45s var(--ease)}
 .cap p span.out{opacity:0;transform:translateY(6px)}
 .devslot{height:100%;display:flex;align-items:center;justify-content:center;position:relative}
@@ -118,7 +118,7 @@ img{-webkit-user-drag:none;user-select:none}
  .rl .cap{max-width:none;align-self:end}
  .rl .cap .ck{margin-bottom:6px}
  .rl .cap h2{font-size:clamp(20px,6vw,28px)}
- .rl .cap p{font-size:14px;margin-top:6px;min-height:0}
+ .rl .cap p{font-size:16px;margin-top:6px;min-height:0}
  .rl .sidepad{display:none}
  .slide .pad{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 52px)}
  .rl,.rl.wide{grid-template-rows:104px minmax(0,1fr)}
@@ -183,16 +183,16 @@ img{-webkit-user-drag:none;user-select:none}
 .fname:empty{display:none}
 .steps{flex:1;min-width:0;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 94%,transparent)}
 .steps::-webkit-scrollbar{display:none}
-.steps button{flex:0 0 auto;background:none;border:0;border-bottom:2px solid #222;padding:10px 16px 9px;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;color:#8d8d8d;cursor:pointer;white-space:nowrap;transition:color .3s,border-color .3s}
+.steps button{flex:0 0 auto;background:none;border:0;border-bottom:2px solid #333;padding:10px 16px 9px;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;color:#a6a6a6;cursor:pointer;white-space:nowrap;transition:color .3s,border-color .3s}
 .steps button i{font-style:normal;font-weight:300;margin-right:7px;opacity:.7}
-.steps button.done{color:#a8a8a8;border-bottom-color:#6a6a6a}
+.steps button.done{color:#cfcfcf;border-bottom-color:#8a8a8a}
 .steps button.on{color:#fff;border-bottom-color:#fff}
 .steps button:hover{color:#fff}
 
 body .stage{left:var(--sbw);top:var(--toph)}
-.sarr{position:absolute;left:0;top:0;z-index:30;width:30px;height:36px;background:none;border:0;padding:0;display:grid;place-items:center;cursor:pointer;opacity:.55;transition:opacity .25s,transform .55s var(--ease)}
+.sarr{position:absolute;left:0;top:0;z-index:30;width:48px;height:64px;background:none;border:0;padding:0;display:grid;place-items:center;cursor:pointer;opacity:.85;transition:opacity .25s,transform .55s var(--ease)}
 .sarr:hover{opacity:1}
-.sarr svg{width:12px;height:20px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sarr svg{width:18px;height:32px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .sarr.off{opacity:0;pointer-events:none}
 .pp{position:fixed;left:calc(var(--sbw) + clamp(16px,3vw,40px));bottom:clamp(12px,2.4svh,22px);z-index:45;display:flex;align-items:center;gap:9px;background:none;border:0;padding:6px 0;cursor:pointer;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#bdbdbd}
 .pp svg{width:11px;height:11px;fill:#fff}
@@ -248,10 +248,10 @@ body.paused .steps button.on{color:#fff;border-bottom-color:#fff}
   body .stage{bottom:var(--mbh)}
   .top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:start;gap:6px 12px;padding:14px 16px 0;height:calc(var(--toph) - 30px);background:#000}
   .top .menu{display:none}
-  .fname{max-width:none;font-size:15px;grid-column:1}
+  .fname{max-width:none;font-size:15px;grid-column:1;white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15}
   .fname b{font-size:9.5px;letter-spacing:.24em}
-  .sname{display:block;margin:0;grid-column:2;grid-row:1;align-self:end;text-align:right;font-size:14px;font-weight:300;color:#d6d6d6;max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sname i{display:block;font-style:normal;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+  .sname{display:block;margin:0;grid-column:2;grid-row:1;align-self:end;text-align:right;font-size:16px;font-weight:300;color:#e6e6e6;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sname i{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
   .steps{grid-column:1/3;gap:4px;overflow:visible;mask-image:none;padding:4px 0}
   .steps button{flex:1 1 0;min-width:0;font-size:0;padding:0;height:14px;border:0;background:none;position:relative}
   .steps button i{display:none}
@@ -393,6 +393,13 @@ body.vid .vprog.hov .vlab{opacity:1}
 .poff dt{margin:0;font-size:15px;color:#9a9a9a;font-weight:300}
 .poff dd{margin:0;font-size:15px;color:#fff;font-weight:400;text-align:right}
 .plead .poff{max-width:460px;margin-left:auto;margin-right:auto;text-align:left}
+
+
+.navhint{position:fixed;left:50%;bottom:clamp(64px,10svh,110px);transform:translate(-50%,12px);z-index:60;background:rgba(12,12,12,.94);border:1px solid #fff;padding:14px 22px;font:300 16px/1.45 Outfit,sans-serif;color:#fff;text-align:center;width:max-content;max-width:min(88vw,540px);opacity:0;transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
+.navhint.in{opacity:1;transform:translate(-50%,0)}
+.navhint b{display:block;font-weight:500;font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:6px}
+@media (max-width:900px){.navhint{width:88vw;bottom:calc(var(--mbh,64px) + 18px)}}
+@media (min-width:901px){.rl .cap{justify-self:end}}
 
 
 body.nosb{--sbw:0px}
@@ -1171,7 +1178,7 @@ OPS.count = async (c, x, y, w, h, from, to, o = {}) => {
   const el = document.createElement('div'); el.className = 'typ';
   el.style.cssText = `left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%;background:${o.bg || '#000'};color:${o.color || '#fff'};font-size:${o.size || 28}em;font-weight:${o.weight || 300};justify-content:${o.align || 'flex-start'};padding:0;${o.css || ''}`;
   c.dev.cur.ov.appendChild(el);
-  const fmt = o.fmt || (v => Math.round(v).toString());
+  const fmt = o.fmt || (o.dec != null ? (v => v.toLocaleString('en-GB', { minimumFractionDigits: o.dec, maximumFractionDigits: o.dec })) : (v => Math.round(v).toString()));
   await c.tween(o.ms || 900, e => { el.textContent = (o.pre || '') + fmt(lerp(from, to, e)) + (o.post || ''); }, E.out);
 };
 OPS.cap = async (c, text) => { setSub(c.slide, text); };
@@ -1418,8 +1425,16 @@ function openFeature(id, at = 0){
   const f = FEATURES.find(x => x.id === id); if (!f) return;
   document.body.classList.add('playing'); document.body.classList.remove('vid'); $('.home') && $('.home').classList.add('gone');
   FEAT = f; ROLE = { id: f.seat || SEAT[f.group] || 'staff' }; LIST = f.steps.filter(Boolean).map(s => Object.assign({}, s)); IDX = -1;
-  renderSteps(); markSide(); goTo(Math.min(at, LIST.length - 1));
+  renderSteps(); markSide(); goTo(Math.min(at, LIST.length - 1)); navHint();
 }
+
+function navHint(){ if (document.body.classList.contains('vid')) return; let n = 0; try { n = +(sessionStorage.getItem('sr_navhint') || 0); } catch (e) {} if (n >= 2) return;
+  try { sessionStorage.setItem('sr_navhint', n + 1); } catch (e) {} const old = document.querySelector('.navhint'); if (old) old.remove();
+  const ph = matchMedia('(max-width:900px)').matches, h = document.createElement('div'); h.className = 'navhint';
+  h.innerHTML = ph ? '<b>Go at your own pace</b>Swipe left or right, or tap \u2039 \u203a.<br>Leave it and it plays on its own.' : '<b>Go at your own pace</b>Click \u203a or any step name, or use the \u2190 \u2192 keys.<br>Leave it and it plays on its own.';
+  document.body.appendChild(h); requestAnimationFrame(() => h.classList.add('in'));
+  const bye = () => { h.classList.remove('in'); setTimeout(() => h.remove(), 500); ['keydown', 'touchend', 'click'].forEach(ev => removeEventListener(ev, early, true)); };
+  const t0 = Date.now(), early = () => { if (Date.now() - t0 > 600) bye(); }; ['keydown', 'touchend', 'click'].forEach(ev => addEventListener(ev, early, true)); setTimeout(bye, 7000); }
 let COURSE = null, USER_RATE = 1;   
 function nextFeature(dir = 1){
   const i = FEATURES.indexOf(FEAT) + dir; if (i < 0 || i >= FEATURES.length) return;
@@ -1509,7 +1524,7 @@ function home(){
 }
 function boot(){
   document.body.insertAdjacentHTML('afterbegin', `
-  <aside class="side"><button type="button" class="brand" aria-label="Back to the start"><span class="bw"><img class="blsc" src="img/lsc_h.png" alt="Lost Souls Club"><span class="bn">STAFF ROOM</span></span></button><button type="button" class="shut" aria-label="Close contents"></button><label class="sbs"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input class="sbq" type="search" placeholder="Find a workflow" aria-label="Find a workflow"></label><p class="sbnone" hidden></p><nav class="sbnav" aria-label="Features"></nav></aside>
+  <aside class="side"><button type="button" class="brand" aria-label="Back to the start"><span class="bw"><img class="blsc" src="img/lsc_h.png" alt="Lost Souls Club"><span class="bn">STAFF ROOM™</span></span></button><button type="button" class="shut" aria-label="Close contents"></button><label class="sbs"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input class="sbq" type="search" placeholder="Find a workflow" aria-label="Find a workflow"></label><p class="sbnone" hidden></p><nav class="sbnav" aria-label="Features"></nav></aside>
   <div class="scrim"></div>
   <header class="top"><button type="button" class="menu" aria-label="Menu"><svg viewBox="0 0 18 14"><path d="M1 2h16M1 7h16M1 12h16"/></svg></button><p class="fname"></p><p class="sname"></p><nav class="steps" aria-label="Steps"></nav></header>
   <main class="stage"><button type="button" class="sarr pv" aria-label="Previous step"><svg viewBox="0 0 12 20"><path d="M10 2 L2 10 L10 18"/></svg></button><button type="button" class="sarr nx" aria-label="Next step"><svg viewBox="0 0 12 20"><path d="M2 2 L10 10 L2 18"/></svg></button><button type="button" class="skipin" hidden>Skip to the workflow →</button><button type="button" class="skipnx">Skip to next section →</button><div class="vprog" role="slider" aria-label="Timeline" tabindex="0"><i></i><b class="vdot"></b></div><button type="button" class="vclose" aria-label="Close the intro">Close ✕</button></main>
@@ -1608,7 +1623,7 @@ function tellMore(src){
     <p class="tmmk">STAFF ROOM</p><h2 id="tmmh">Tell me more</h2>${PILOT_OFFER}
     <form novalidate><label class="tmml">Your email<input type="email" name="e" required autocomplete="email" placeholder="you@yourbar.com"></label>
     <label class="tmml">Your bar <small>(optional)</small><input type="text" name="b" maxlength="120" autocomplete="organization"></label>
-    <label class="tmmc"><input type="checkbox" name="c" required><span>You can contact me about STAFF ROOM. I can ask you to stop at any time.</span></label>
+    <label class="tmmc"><input type="checkbox" name="c" required><span>You can contact me about STAFF ROOM™. I can ask you to stop at any time.</span></label>
     <p class="tmmerr" hidden></p><button type="submit" class="tmms">Send</button></form><p class="tmmok" hidden>Thank you. We will be in touch.</p></div>`;
   document.body.appendChild(m); requestAnimationFrame(() => m.classList.add('in'));
   const f = $('form', m), err = $('.tmmerr', m), close = () => { m.remove(); document.removeEventListener('keydown', esc); if (!was) setPaused(false); };
@@ -4451,7 +4466,7 @@ HTMLS['#net_locals'] = { size: [540, 1169], html: () => {
   const G = NETG, B = [0, 0, 37, 33.5];
   const cl = G.C.map((c, i) => c.dots.map(p => `<circle class="lmd" cx="${p[0]}" cy="${p[1]}" r=".34" fill="#fff"/>`).join('')).join('') + G.VD.map(p => `<circle class="lmd" cx="${p[0]}" cy="${p[1]}" r=".34" fill="#fff"/>`).join('');
   return `<div class="netx"><div class="tp"><u>← Apps</u><span>2027 · all bars</span></div>
-   <h1>Locals map</h1><p class="sb">Locals prices at every STAFF ROOM bar in Malta and Gozo. Tap an area.</p>
+   <h1>Locals map</h1><p class="sb">Locals prices at every STAFF ROOM™ bar in Malta and Gozo. Tap an area.</p>
    <div class="netmap"><svg viewBox="${B.join(' ')}" class="lmsvg" preserveAspectRatio="xMidYMid meet"><g class="lmcam">
      <path d="${netPath(G.MALTA, 1)}${netPath(G.GOZO, 1)}${netPath(G.COMINO, 1)}" fill="#121212" stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
      ${cl}<circle cx="${G.CS[0]}" cy="${G.CS[1]}" r=".5" class="lmr" fill="none" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
@@ -4472,7 +4487,7 @@ LIVE.netLocalsZoom = async (c) => {
   const lb = $('.lmh', L.el), ln = $('.lmn', L.el), list = $('.lml', L.el);
   await c.tween(220, e => { list.style.opacity = 1 - e; }, E.io);
   lb.textContent = 'Valletta'; ln.textContent = 'Locals lists';
-  list.innerHTML = [['Café Society', 'Our list. Set by Jake, the same on every phone', 'OURS'], ['A STAFF ROOM bar · 120 m', 'Hospitality staff and locals', '›'], ['A STAFF ROOM bar · 260 m', 'Hospitality staff', '›'], ['A STAFF ROOM bar · 380 m', 'Locals, Sunday to Thursday', '›']].map(([a, b, x]) => `<div class="rw"><div><b>${a}</b><small>${b}</small></div><em>${x}</em></div>`).join('');
+  list.innerHTML = [['Café Society', 'Our list. Set by Jake, the same on every phone', 'OURS'], ['A STAFF ROOM™ bar · 120 m', 'Hospitality staff and locals', '›'], ['A STAFF ROOM™ bar · 260 m', 'Hospitality staff', '›'], ['A STAFF ROOM™ bar · 380 m', 'Locals, Sunday to Thursday', '›']].map(([a, b, x]) => `<div class="rw"><div><b>${a}</b><small>${b}</small></div><em>${x}</em></div>`).join('');
   await c.tween(380, e => { list.style.opacity = e; list.style.transform = `translateY(${(1 - e) * 16}em)`; }, E.out);
 };
 
@@ -4646,7 +4661,7 @@ const G2 = [
     n('F_bl_06_new_warning').type(24, 518, 492, 46, 'Out of limes. Anyone spare a bag?', { size: 22, cps: 26, hold: 120 }),
     tapStamp('F_bl_06_new_warning', 383, 1048, 291, 1021, 185, 55, 'All of Valletta', 'on', 11.5),
     n('F_bl_06_new_warning').chip(117, 1021, 85, 55, '500 m', 'off', 11.5),
-    ['wait', 200], n('F_bl_06_new_warning').pill(880, pill('Sent to every STAFF ROOM phone in Valletta'), { hold: 1200 })
+    ['wait', 200], n('F_bl_06_new_warning').pill(880, pill('Sent to every STAFF ROOM™ phone in Valletta'), { hold: 1200 })
   ], hold: 400 }),
   R(K2, T2, { title: 'Power cut on the street', start: '#net_bl01', beats: [
     n('#net_bl01').tap(360, 420, { to: 'F_bl_04_private_reply', via: 'push' }),
@@ -4874,7 +4889,7 @@ SECTIONS.end = { label:'Join', slides:[
      const others = ROLES.filter(r => r.id !== ROLE.id).map(r => `<button type="button" data-seat="${r.id}">${r.pick}</button>`).join('');
      return `<div class="pad"><div class="en">
        <h2 class="big rv">${_ENDLINE[ROLE.id] || ''}</h2>
-       <div class="tr rv"><p><b>Speak another language?</b> Help check STAFF ROOM in it, so every new starter reads it in their own. Paid, from January.</p><a class="smu" href="https://claude.ai/artifact/VybxRmGY1Yd1osu9bqK4Um" target="_blank" rel="noopener">SIGN ME UP</a></div>
+       <div class="tr rv"><p><b>Speak another language?</b> Help check STAFF ROOM™ in it, so every new starter reads it in their own. Paid, from January.</p><a class="smu" href="https://claude.ai/artifact/VybxRmGY1Yd1osu9bqK4Um" target="_blank" rel="noopener">SIGN ME UP</a></div>
        <a class="ref rv" href="#" aria-disabled="true" data-noref>REFERRAL PROGRAMME<span aria-hidden="true">→</span></a>
        <p class="pil rv">STAFF ROOM goes live as a pilot programme on 1 Jan 2027. Stay tuned for more details.</p>
        <div class="seats rv"><span class="lbl">See it from another seat</span>${others}<button type="button" class="bk" data-start>Back to start</button></div>
@@ -7508,12 +7523,12 @@ const MAPSLIDE = (step, a, b, kick, title, sub, at) => ({
   }
 });
 FEATURE({ group: 'soon', id: 'cs-network', name: 'The network', steps: [
-  INTRO({ kick: 'Coming soon · The network', title: 'One bar. Then a street.', lead: 'STAFF ROOM is built for Café Society first. Some of its best features only work when the bars around us use it too.',
+  INTRO({ kick: 'Coming soon · The network', title: 'One bar. Then a street.', lead: 'STAFF ROOM™ is built for Café Society first. Some of its best features only work when the bars around us use it too.',
     lines: ['Valletta first', 'Then Malta and Gozo', 'One day, maybe, bar streets around the world'] }),
   MAPSLIDE('Valletta', MT_A, MT_B, 'Coming soon · The network', 'It starts on one street.', 'Café Society first. Then the bars around it in Valletta, each one a dot, each one connected.', [700, 1900]),
   MAPSLIDE('Malta', MT_B, MT_C, 'Coming soon · The network', 'Then the island.', 'Sliema, St Julian’s, the Three Cities, Mdina, Gozo. Every bar that joins makes the network more useful to the others.', [4300, 5300]),
   MAPSLIDE('The world', MT_C, MT_END, 'Coming soon · The network', 'Then, who knows?', 'Nightlife hotspots around the world could join the same way, one street at a time.', [5800, 7000]),
-  REST({ step: 'What’s next', kick: 'Coming soon', title: 'Four kinds of coming soon', lines: ['<b>Ready for any venue.</b> Built and working.', '<b>Needs the street.</b> Works once other bars join STAFF ROOM.', '<b>Later.</b> Planned for 2027, after the app goes live.', '<b>In your language.</b> Translation, and the team that checks it.'] })
+  REST({ step: 'What’s next', kick: 'Coming soon', title: 'Four kinds of coming soon', lines: ['<b>Ready for any venue.</b> Built and working.', '<b>Needs the street.</b> Works once other bars join STAFF ROOM™.', '<b>Later.</b> Planned for 2027, after the app goes live.', '<b>In your language.</b> Translation, and the team that checks it.'] })
 ]});
 
 
@@ -7562,7 +7577,7 @@ const lapIn = (key, o, beats) => Object.assign({ device: 'laptop', start: key, e
 
 
 FEATURE({ group: 'soon', id: 'cs-setup', name: 'Setting up a new bar', steps: [
-  INTRO({ kick: KA + ' · Setup', title: 'A new bar, set up by itself', lead: 'Any bar can set up STAFF ROOM on its own: its name, its apps, its team, and a look and voice that feel like its own app.',
+  INTRO({ kick: KA + ' · Setup', title: 'A new bar, set up by itself', lead: 'Any bar can set up STAFF ROOM™ on its own: its name, its apps, its team, and a look and voice that feel like its own app.',
     lines: ['Name the bar and pick its starting apps', 'Invite the team with one link each', 'Its own logo, colours, font, icon, names and words'] }),
   NW(2, Object.assign({ step: 'The bar', kick: KA, sub: 'Name the bar and say how many venues it has.' }, TAG1), { 3: [W8(500)], 4: [SUB('Pick the starting apps. Anything the bar doesn’t need stays off.')], 7: [SUB('Maltese forms, deadlines and minimum wages come loaded.')], end: [W8(900)] }),
   NW(3, Object.assign({ step: 'The team', kick: KA, sub: 'Paste the team, one person a line. Each gets a link to sign in.' }, TAG1), { end: [W8(600)] }),
@@ -7625,7 +7640,7 @@ FEATURE({ group: 'soon', id: 'cs-talentpool', name: 'Talent pool (managers)', st
 
 
 FEATURE({ group: 'soon', id: 'cs-alerts', name: 'Street alerts', steps: [
-  INTRO({ kick: KS + ' · Alerts', title: 'Ask the whole street', lead: 'One message to every STAFF ROOM bar nearby: out of limes, power cut, trouble at a door. It only works once the bars around us use STAFF ROOM, so it waits for them.',
+  INTRO({ kick: KS + ' · Alerts', title: 'Ask the whole street', lead: 'One message to every STAFF ROOM™ bar nearby: out of limes, power cut, trouble at a door. It only works once the bars around us use STAFF ROOM™, so it waits for them.',
     lines: ['Ask, and answer in a line', 'Reply privately to one bar', 'Safety alerts, with faces blurred'] }),
   NW(14, Object.assign({ step: 'Ask', kick: KS, sub: 'Alerts from bars nearby land on the board.' }, TAG2), { 2: [SUB('A bar 190 m away needs mint. Answer in one line.')] }),
   NW(15, Object.assign({ step: 'Send one', kick: KS, sub: 'Pick the kind of alert, write it, choose how far it goes.' }, TAG2), { end: [W8(500)] }),
@@ -7637,10 +7652,10 @@ FEATURE({ group: 'soon', id: 'cs-alerts', name: 'Street alerts', steps: [
     W8(1000), TAP('.cm'), CLS('', 'open'), W8(2200), SUB('Answer without leaving what you were doing.'), TAP('.mint', { cls: 'on' }), CLS('.cmp', 'on'), W8(2200)])
 ]});
 FEATURE({ group: 'soon', id: 'cs-chat', name: 'The shitpost chat and what’s on', steps: [
-  INTRO({ kick: KS + ' · Chat', title: 'The shitpost chat and what’s on', lead: 'One chat for everyone with the app, at every STAFF ROOM bar, and tonight at every STAFF ROOM bar in Valletta, ours included. Both need the other bars on board.' }),
+  INTRO({ kick: KS + ' · Chat', title: 'The shitpost chat and what’s on', lead: 'One chat for everyone with the app, at every STAFF ROOM™ bar, and tonight at every STAFF ROOM™ bar in Valletta, ours included. Both need the other bars on board.' }),
   NW(19, Object.assign({ step: 'Chat', kick: KS, sub: 'Everyone with the app, at every bar on the street, in one chat.' }, TAG2), { end: [W8(400)] }),
   
-  Object.assign(NW(20, Object.assign({ step: 'What’s on', kick: KS, sub: 'Tonight and this week at every STAFF ROOM bar in Valletta.' }, TAG2)), { beats: [
+  Object.assign(NW(20, Object.assign({ step: 'What’s on', kick: KS, sub: 'Tonight and this week at every STAFF ROOM™ bar in Valletta.' }, TAG2)), { beats: [
     W8(400),
     ['tap', 120 / 540, 395 / 1169, { to: 'R2_cm_whatson', via: 'push' }], W8(600),
     ['tap', 82 / 540, 229 / 1169, {}], ['hl', 14 / 540, 190 / 1169, 512 / 540, 82 / 1169, { hold: 900 }], W8(300),
@@ -7751,7 +7766,7 @@ PH('#soon_contract', shead('Contrato', 'Español', 'Cláusula 4', 'Período de p
 const KT = 'Coming soon · Translation', TT = { tag: 'FROM ~MARCH 2027' };
 const R3 = (o, beats) => Object.assign({ kick: KT, lead: 1000, hold: 2000 }, TT, o, { beats });
 FEATURE({ group: 'soon', id: 'cs-translate', name: 'The app in your language', steps: [
-  INTRO({ kick: KT, title: 'The app in your language', lead: 'STAFF ROOM starts in English. From around March 2027, staff can switch it to their own language, once checkers on the team have approved every word.',
+  INTRO({ kick: KT, title: 'The app in your language', lead: 'STAFF ROOM™ starts in English. From around March 2027, staff can switch it to their own language, once checkers on the team have approved every word.',
     lines: ['Pick your language in Settings', 'Screens and posts arrive in your language', 'The original is one tap away, and you can suggest better wording', 'Contracts, pay and safety stay binding in English'] }),
   R3({ step: 'Pick it', title: 'Pick your language', sub: 'Settings, then Language. Only checked languages are listed.', start: '#soon_lang' }, [
     W8(2400), TAP('.lg-es', { cls: 'sel' }), CLS('.lg-en', 'sel', false), W8(700), TAP('.cta', { cls: 'on', to: '#soon_home', via: 'back' }),
@@ -7879,7 +7894,7 @@ const NEXT = (to, via = 'push') => TAP('.tgt', { cls: 'on', to, via, after: 220 
 const CH = (step, title, lead, lines) => REST({ step, kick: KTT + ' · ' + step, title, lead, lines });
 const hero = {
   type: 'custom', step: 'Intro', title: 'Join the translation team',
-  render(){ return `<div class="soon-hero"><p class="ik">STAFF ROOM · the translation team</p><div class="dw">${TR_DRAFTS.map(d => `<span dir="auto">${d[1]}</span>`).join('')}</div><p class="dl"></p>
+  render(){ return `<div class="soon-hero"><p class="ik">STAFF ROOM™ · the translation team</p><div class="dw">${TR_DRAFTS.map(d => `<span dir="auto">${d[1]}</span>`).join('')}</div><p class="dl"></p>
     <div class="fx"><div>Paid per batch</div><div>First come, first served</div><div>A pool of volunteers</div></div>
     <p class="hl">“Listen up”, drafted by the AI in the staff’s languages. None of it is checked yet. That is the job.</p></div>`; },
   async play(s, el, run, k){ const sp = $$('.dw span', el), lb = $('.dl', el); let i = 0;
@@ -7887,7 +7902,7 @@ const hero = {
       lb.textContent = TR_DRAFTS[i][0] === 'English' ? 'English' : TR_DRAFTS[i][0] + ' · draft, waiting for a checker'; await k.wait(1150); i = (i + 1) % TR_DRAFTS.length; } }
 };
 FEATURE({ group: 'soon', id: 'cs-tteam', name: 'Translation team: joining', steps: [
-  INTRO({ kick: 'Coming soon · ' + KTT, title: 'Join the translation team', lead: 'STAFF ROOM starts in English. Other languages are added once staff who speak them have checked every word. The programme starts inside the app after 1 January 2027, and paid checkers do the work.',
+  INTRO({ kick: 'Coming soon · ' + KTT, title: 'Join the translation team', lead: 'STAFF ROOM™ starts in English. Other languages are added once staff who speak them have checked every word. The programme starts inside the app after 1 January 2027, and paid checkers do the work.',
     lines: ['The job: the AI drafts, you decide', 'Training: about 15 minutes, once', 'Claiming: batches go to the pool, first come, first served'] }),
   hero,
   CH('The job', 'What a checker does', 'The AI writes a first draft of every piece of text in the app. A checker who speaks the language reads each draft and decides whether it is right.'),
@@ -7935,7 +7950,7 @@ FEATURE({ group: 'soon', id: 'cs-tteam-work', name: 'Translation team: the work'
   TRR('Pay', '#tr_p2', 'Jake confirms it', 'Each checker’s monthly batch total goes into Jake’s approvals, then onto payroll.', [RD('a b c d e f g h i j k l m'), TAP('.tgt', { cls: 'on' }), CLS('.py', 'on'), W8(2200)], { enter: 'push' }),
   { type: 'custom', step: 'Sign up', title: 'Sign up', hold: 18000,
     render(){ return `<div class="soon-end"><p class="ik irv">Coming soon · ${KTT} · Sign up</p><h1 class="irv">Fluent in another language?</h1>
-      <p class="il irv">Sign up to join the pool for your language. Do the training once, then claim batches when they come up. The programme starts inside STAFF ROOM after 1 January 2027.</p>
+      <p class="il irv">Sign up to join the pool for your language. Do the training once, then claim batches when they come up. The programme starts inside STAFF ROOM™ after 1 January 2027.</p>
       <div class="row"><div class="soon-sign irv"><a class="go" href="${SIGNUP_URL}" target="_blank" rel="noopener"><span dir="auto">SIGN ME UP</span></a><small class="swl">English</small><a class="lk" href="${SIGNUP_URL}" target="_blank" rel="noopener">Watch the full orientation</a></div>
       <div class="soon-todo irv"><h4>STILL TO BE DECIDED BY THE HOUSE</h4><ol><li>The size of a batch. Proposed: up to 25 items or 300 English words.</li><li>The rate paid per batch.</li><li>How long a claimed batch can be held before it goes back to the pool.</li><li>One checker per language, or two, the second spot-checking 10%.</li><li>Which languages go first.</li><li>Paid shift time, own time, or either.</li><li>Whether guest phrase cards are part of it.</li></ol></div></div>
       <p class="mot irv">The wrong place for the Right people</p></div>`; },
@@ -8526,7 +8541,7 @@ const MF_SIGN = MF_OPT.order === 'problem' ? ['what the problem is,', 'who “we
 
 const MF_WHY_INTRO = [
   
-  mfBeat({ step: 'Intro', num: '02', kick: 'Manifesto · STAFF ROOM', lines: [{ t: 'STAFF ROOM evolved from behind our own bar at Café Society Valletta.', sz: 'l' }], gap: 70, hold: 2600 }),
+  mfBeat({ step: 'Intro', num: '02', kick: 'Manifesto · STAFF ROOM™', lines: [{ t: 'STAFF ROOM™ evolved from behind our own bar at Café Society Valletta.', sz: 'l' }], gap: 70, hold: 2600 }),
   mfBeat({ step: 'Intro', lines: [{ t: 'We are problem solvers,', sz: 'xl', w: 'heavy' }], sub: 'and this app is just all our solved problems in one place.' }),
   MF_OPT.agenda === 'cut' ? null : mfBeat({ step: 'Intro', lines: [{ t: 'So let’s look at', sz: 'm' }].concat(MF_SIGN.map(t => ({ t, sz: 'l', w: 'heavy' }))), lgap: 500, hold: 2000 })
 ];
@@ -8723,7 +8738,7 @@ FEATURE({ group: 'manifesto', id: 'mf-lsc', name: 'Lost Souls Club', steps: [
   
   
   { type: 'custom', step: 'The nervous system', cut: true, render(){
-      return `<div class="pad"><div class="mfp mfhome${MFW()}"><p class="in mfr">Introducing</p><h2 class="wm">STAFF ROOM</h2><p class="hm">out of the group chat. into the community.</p>${mfDraft}</div></div>`; },
+      return `<div class="pad"><div class="mfp mfhome${MFW()}"><p class="in mfr">Introducing</p><h2 class="wm">STAFF ROOM™</h2><p class="hm">out of the group chat. into the community.</p>${mfDraft}</div></div>`; },
     async play(s, el, run, k){
       mfStart(); const q = c => $(c, el);
       await mfRise([q('.in')], k, 0, 800); await k.wait(250);
@@ -8732,7 +8747,7 @@ FEATURE({ group: 'manifesto', id: 'mf-lsc', name: 'Lost Souls Club', steps: [
       await k.wait(2800);
     } },
   mfBeat({ step: 'The nervous system', lines: [{ t: 'If Valletta and Malta are the skeleton of the bar scene,', sz: 'l' }], hold: 1800 }),
-  mfBeat({ step: 'The nervous system', cut: false, lines: [{ t: 'STAFF ROOM will be its nervous system.', sz: 'xl', w: 'heavy' }], sub: 'Every bar, every shift and every person behind the bar, connected, so the whole scene can move as one.', hold: 2800 })
+  mfBeat({ step: 'The nervous system', cut: false, lines: [{ t: 'STAFF ROOM™ will be its nervous system.', sz: 'xl', w: 'heavy' }], sub: 'Every bar, every shift and every person behind the bar, connected, so the whole scene can move as one.', hold: 2800 })
 ]});
 
 FEATURE({ group: 'manifesto', id: 'mf-why', name: 'Why we built it', steps: [
@@ -8751,7 +8766,7 @@ const MF_FIVE = [
 ];
 
 const MF_GOALS = [
-  { t: 'Advocating for a living wage', m: ['Every hour counted, every tip split in the open, every payslip on time.', 'If a period averages below minimum wage, the app tops it up.', 'We will actively encourage every bar using STAFF ROOM to put the money it saves into their staff’s wages.', { t: 'And we push for pay you can actually live on in Malta.', w: 'heavy' }],
+  { t: 'Advocating for a living wage', m: ['Every hour counted, every tip split in the open, every payslip on time.', 'If a period averages below minimum wage, the app tops it up.', 'We will actively encourage every bar using STAFF ROOM™ to put the money it saves into their staff’s wages.', { t: 'And we push for pay you can actually live on in Malta.', w: 'heavy' }],
     app: [['Clock in at the bar, on the server’s clock', 'Pilot'], ['Payroll and tips, line by line', 'Pilot'], ['Pay topped up if a pay period averages below minimum wage', 'Pilot']] },
   { t: 'Holistic Hospitality', m: [{ t: 'Hospitality starts with how we treat each other.', w: 'heavy' }, 'Night work asks a lot of a body and a mind.', 'Rest, health and a voice are part of the job, not a perk.'],
     app: [['Check-in: say how you are, anonymously', 'Pilot'], ['Time off and sick days, asked and answered in the app', 'Pilot'], ['Ask for a one-on-one when you need one', 'Pilot']] },
@@ -8817,7 +8832,7 @@ FEATURE({ group: 'manifesto', id: 'mf-stand', name: 'Rooted in Malta', steps: [
     extra: '<p class="mfas mfr">(Their signals were to hide from police, ours are to aid the police, but the spirit of cooperation is the same.)</p>',
     after: async (el, k) => { await k.wait(300); await mfRise([$('.mfas', el)], k, 0, 900); await k.wait(3400); }, hold: 700 }),
   mfBeat({ step: 'Intro', lines: [{ t: 'So we haven’t invented anything new.', sz: 'xl', w: 'heavy' }], hold: 2000 }),
-  mfBeat({ step: 'Intro', lines: [{ t: 'If those pub owners on Strait Street in its heyday had iPhones,', sz: 'm', nt: 1 }, { t: 'they’d have been using STAFF ROOM already.', sz: 'l', w: 'heavy', nt: 1 }], lgap: 500, hold: 3200 }),
+  mfBeat({ step: 'Intro', lines: [{ t: 'If those pub owners on Strait Street in its heyday had iPhones,', sz: 'm', nt: 1 }, { t: 'they’d have been using STAFF ROOM™ already.', sz: 'l', w: 'heavy', nt: 1 }], lgap: 500, hold: 3200 }),
   { type: 'custom', step: 'Our mission', render(){
       return `<div class="pad"><div class="mfp mfc one${MFW()}"><p class="mfk mfr">Where it starts · Café Society’s mission</p>
         <h2 class="mfh s">${mfWords('Three things|we are here for.')}</h2>
@@ -9451,7 +9466,7 @@ window.playShort = function(){
     ssBeat({ step: SS, lines: [{ t: 'Staff aren’t just the labour column on the ledger', sz: 'm', nt: 1 }, { t: 'they are the *lifeblood* of the business', sz: 'l', nt: 1 }], hold: 2400 }),
     ssSwap(ssMf('mf-why', 'mfcy', SS, null, 1.8), MF_CHAIN, ['We treat staff well and provide them a community', 'They enjoy their lives', 'They stay and contribute to the scene', 'Standard of service goes up, and turnover goes down']),
     ssBeat({ step: SS, lines: [{ t: 'If Valletta and Malta are the skeleton of this community,', sz: 'l' }], hold: 1600 }),
-    ssBeat({ step: SS, cut: false, lgap: 200, lines: [{ t: 'STAFF ROOM will be its', sz: 'm' }, { t: '*nervous*', sz: 'xl' }, { t: '*system*', sz: 'xl' }],
+    ssBeat({ step: SS, cut: false, lgap: 200, lines: [{ t: 'STAFF ROOM™ will be its', sz: 'm' }, { t: '*nervous*', sz: 'xl' }, { t: '*system*', sz: 'xl' }],
       sub: 'Every bar\nevery shift\nevery person behind the bar,\nconnected,\nso the whole scene can move as one.', hold: 2800 })
   ];
 
@@ -9480,7 +9495,7 @@ window.playShort = function(){
     ssCap(R('mg-samedaysick', 2), { kick: 'Manager’s view', title: 'Sarah takes it', sub: 'Sarah claimed it seven minutes after the ping.\n(Data from who stepped in to cover, how often, and how quickly, helps inform the bar manager who is being a team player.)', caps: ['Approve it.', 'Sarah has the shift, Geoff is off it, and the bar team is told.'] }),
     ssCap(R('ow-home', 1), { kick: 'Owner · Home', title: 'The whole venue, at a glance', sub: 'Yesterday’s takings, labour against target, and who is working right now.', caps: ['Jake’s day. Entries marked ONLY YOU are private to Jake, but block off that time for one-on-one meeting requests.', 'Then every request waiting on Jake, counted by type.', 'Listen up sits on Jake’s home screen: one line, and it reaches the whole team', 'Along the bottom: approvals, people, roster, money, operations and record.'] }),
     ssBeat({ step: SS, lines: [{ t: 'STAFF ROOM is built to make red tape easier,', sz: 'l', nt: 1 }, { t: 'not to go around it.', sz: 'l', nt: 1 }], hold: 2600 }),
-    ssCap(R('ow-legal', 1), { kick: 'LEGAL SHIT', title: 'Every deadline, counted down', sub: 'What is in progress, what is due, and what doesn’t match.', caps: ['STAFF ROOM is programmed with all of Malta’s immigration, employment, VAT, licensing and permitting laws, policies and requirements, as it pledges to do in every location it launches in', 'New hires have their info and documents automatically collected, and deadlines are tracked for Identità and Jobsplus applications', 'The next deadlines, by date. Each one opens a filled-in form.', 'Permits, grouped: in progress, up for renewal, active.', 'Jake files it with his own e-ID'] })
+    ssCap(R('ow-legal', 1), { kick: 'LEGAL SHIT', title: 'Every deadline, counted down', sub: 'What is in progress, what is due, and what doesn’t match.', caps: ['STAFF ROOM™ is programmed with all of Malta’s immigration, employment, VAT, licensing and permitting laws, policies and requirements, as it pledges to do in every location it launches in', 'New hires have their info and documents automatically collected, and deadlines are tracked for Identità and Jobsplus applications', 'The next deadlines, by date. Each one opens a filled-in form.', 'Permits, grouped: in progress, up for renewal, active.', 'Jake files it with his own e-ID'] })
   ];
 
 
@@ -9507,7 +9522,7 @@ const liteReel = (start, beats) => ssCap({ kick: '', title: '', tag: 'COMING SOO
   const end1 = [
     ssFlow({ step: SS, lines: ['STAFF ROOM started as a chaotic collection of <span class="skw" style="--r:-5deg;--y:-.08em">spreadsheets,</span> <span class="skw" style="--r:4deg;--y:.1em">SOPs,</span> and <span class="skw" style="--r:-3deg;--y:.14em">envelopes</span> <span class="skw" style="--r:6deg;--y:-.04em">of</span> <span class="skw" style="--r:-2deg;--y:.08em">cash.</span>', 'In 2025 we started building the architecture on Coda, and automating admin processes and onboarding workflows.'], hold: 1200 }),
     ssBeat({ step: SS, lines: [{ t: 'It’s already working,', sz: 'xl' }], sub: 'and we want to share it with our friends.', hold: 2400 }),
-    ssFlow({ step: SS, lines: ['With Barney’s help, we wrote the code for STAFF ROOM.', 'On 1 January 2027, we make the switch ourselves and start the pilot programme.'], hold: 1200 }),
+    ssFlow({ step: SS, lines: ['With Barney’s help, we wrote the code for STAFF ROOM™.', 'On 1 January 2027, we make the switch ourselves and start the pilot programme.'], hold: 1200 }),
     ssBeat({ step: SS, lines: [{ t: 'We’ve developed a modular, highly customisable, commercial version', sz: 'l', nt: 1 }], sub: 'that will also be offered to 10 more Valletta bars to join us in the pilot,', hold: 2400 }),
     ...ssMonReels(SS, 'With features that cater to every corner of the industry'),
     ssBeat({ step: SS, lines: [{ t: 'And from June 2027, it will be on the market for any bar in Malta to sign up for (price to be determined)', sz: 'l', nt: 1 }], hold: 3000 }),
@@ -9517,7 +9532,7 @@ const liteReel = (start, beats) => ssCap({ kick: '', title: '', tag: 'COMING SOO
       <p class="sfnd"><span>From the founders of <img src="img/lsc_h.png" alt="Lost Souls Club">.</span><span>By bartenders, for bartenders</span></p></div></div>`,   
       play: async (s, el, run, k) => { k = ssK(run, k); await ssRise([$('h1', el), $('.m', el)], k, 500, 900); await k.wait(500); await ssRise([$('.sfnd', el)], k, 0, 900); await k.wait(2600); } }
   ];
-  const end = { type: 'custom', step: SS, stop: true, _mf: 1, render: () => `<div class="pad"><div class="shc"><p class="q">Want STAFF ROOM at your bar?</p><div class="ml">${tmmBtn('intro')}</div>
+  const end = { type: 'custom', step: SS, stop: true, _mf: 1, render: () => `<div class="pad"><div class="shc"><p class="q">Want STAFF ROOM™ at your bar?</p><div class="ml">${tmmBtn('intro')}</div>
       <div class="bb"><button type="button" data-a>Watch again</button><button type="button" data-h>See every workflow</button></div></div></div>`,
     play: async (s, el, run, k) => { k = ssK(run, k);
       await ssRise([$('.q', el), $('.ml', el), $('.bb', el)], k, 450, 900); } };
@@ -9699,7 +9714,7 @@ const LSC_LINE = `<p class="plsc"><span class="pl1">From the founders of <img sr
   L('lite-pa', 'Your own personal assistant', 'Calendar, to-dos and your roster, linked.', [
     R('Calendar', 'l2_dl1', 'Open your calendar.', [T(.169, .222, 'l2_cal1'), T(.373, .19, 'l2_cal2', 'fade')]),
     R('To-dos', 'l2_todo0', 'Your to-dos, with dates that land on the calendar.', [T(.5, .506, 'l2_todo1', 'fade')]),
-    R('Roster', 'l2_roster0', 'Add your roster, even if your bar doesn’t use STAFF ROOM.', [T(.877, .164, 'l2_roster1', 'fade')])]);
+    R('Roster', 'l2_roster0', 'Add your roster, even if your bar doesn’t use STAFF ROOM™.', [T(.877, .164, 'l2_roster1', 'fade')])]);
   L('lite-gigs', 'Gigs and invoices', 'DJs and performers get booked, promote their nights and invoice.', [
     R('Gigs', 'l2_gigs0', 'Your gigs and offers.', [T(.5, .422, 'l2_gigs1')]),
     R('Invoice', 'l2_inv0', 'Invoice the venue when the night is done.', [T(.5, .464, 'l2_inv1')])]);
@@ -9739,7 +9754,7 @@ TYPES.ipad = {
 {
   const P = (step, scr, title, sub) => ({ type: 'ipad', step, scr, kick: 'Onboarding · ' + step, title, sub });
   FEATURE({ group: 'onboard', id: 'onboard', name: 'Onboarding a new bar', steps: [
-    INTRO({ kick: 'Onboarding · Coming soon', title: 'Onboarding a new bar', lead: 'The STAFF ROOM ambassador sits down with a new bar on an iPad. Together they set the bar up, using only settings that have already been checked against the law.',
+    INTRO({ kick: 'Onboarding · Coming soon', title: 'Onboarding a new bar', lead: 'The STAFF ROOM™ ambassador sits down with a new bar on an iPad. Together they set the bar up, using only settings that have already been checked against the law.',
       lines: ['Meet the venue', 'Business details', 'Pick the modules', 'Make it yours', 'Legal check', 'Review and sign'] }),
     P('Before the meeting', 'today', 'The ambassador’s day', 'Appointments, drafts in progress and the pipeline.'),
     P('Before the meeting', 'newonb', 'New onboarding', 'Start from a booked meeting, start blank, or pick up a draft.'),
@@ -9804,7 +9819,7 @@ function menuHtml(){
   return `<div class="pmenu">${nh.length ? mSec('new', 'NEW HIRE', [['', nh]], '') : ''}${
     PCOLS.map(c => mSec(c, c, groupsOf(c), '')).join('')}</div>`;
 }
-const LEAD = () => window.LEAD_MORE ? `<div class="plead"><h3>Want STAFF ROOM at your bar?</h3>${PILOT_OFFER}${tmmBtn('pilot-more', 'w')}</div>` : '';
+const LEAD = () => window.LEAD_MORE ? `<div class="plead"><h3>Want STAFF ROOM™ at your bar?</h3>${PILOT_OFFER}${tmmBtn('pilot-more', 'w')}</div>` : '';
 let SEEN = new Set();
 try { SEEN = new Set(JSON.parse(localStorage.getItem('sr_seen') || '[]')); } catch (e) {}
 function markSeen(){ if (!PORTAL) return; $$('[data-f]', PORTAL).forEach(b => b.classList.toggle('seen', SEEN.has(b.dataset.f))); }
