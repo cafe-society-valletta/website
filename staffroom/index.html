@@ -413,6 +413,8 @@ body.vid .vprog.hov .vlab{opacity:1}
   .slist button.on{color:#fff;font-weight:400}
   .slist button.on i{color:#fff}
 }
+.grainov{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;pointer-events:none;z-index:2147483647;mix-blend-mode:lighten;opacity:.75}
+@media (prefers-reduced-motion:reduce){.grainov{display:none}}
 
 
 body.nosb{--sbw:0px}
@@ -1696,6 +1698,14 @@ document.addEventListener('pointerover', e => { const tk = e.target.closest && e
   const l = $('.vlab', b); if (!tk) { if (!(e.target.closest && e.target.closest('.vprog'))) b.classList.remove('hov'); return; }
   if (l) { l.textContent = tk.dataset.s || ''; l.style.left = `clamp(${l.offsetWidth / 2 + 8}px, ${tk.style.left}, calc(100% - ${l.offsetWidth / 2 + 8}px))`; } b.classList.add('hov'); });
 document.addEventListener('pointerout', e => { const tk = e.target.closest && e.target.closest('.vprog .vtick'); if (tk) { const b = $('.vprog'); b && b.classList.remove('hov'); } });
+
+// film-grain overlay, top layer over everything (Chef 29 Nov: Lighten, 75%)
+(function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const v = document.createElement('video'); v.className = 'grainov'; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+  v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+  v.innerHTML = '<source src="img/grain.webm" type="video/webm"><source src="img/grain.mp4" type="video/mp4">';
+  const add = () => { document.body.appendChild(v); const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  if (document.body) add(); else document.addEventListener('DOMContentLoaded', add); })();
 
 const SECTIONS = {};
 
@@ -9485,7 +9495,7 @@ window.playShort = function(){
     ssSwap(ssMf('mf-why', 'mfav', SS, null, 1.5), MF_AVALANCHE, ['Malta Business Registry', 'Lands Authority permits', 'Jobsplus submission deadlines', 'Identità applications & fees', 'Payroll and Employment Policy', 'HR Policies', 'Sick Leave', 'Event Permits', 'Staff and Supplier Contracts', 'Finding maintenance workers', 'Staff welfare and mental health', 'Neighbours acting like competition, not community', 'Staff and customer safety', 'Group chats and group chats and group chats', 'High turnover and difficult hiring', 'High season & low season woes', 'Trash collection & BCRS BS', 'VAT submission & returns', 'FS3s and FS7s and FFS', '“Go back to your country”'],
       'an avalanche of bureaucracy and obstacles, and no community or civic support system.', 'with an avalanche of bureaucracy and obstacles,<br>and no community or civic support system'),
     ssFlow({ step: SS, lines: ['So good people burn out and move on,', 'and tired, unappreciated staff don’t make good ambassadors.'], hold: 1200 }),
-    ssBeat({ step: SS, lines: [{ t: 'How does STAFF ROOM solve it?', sz: 'm', nt: 1 }, { t: 'This app runs bars with a', sz: 'm' }, { t: 'STAFF FIRST', sz: 'xl' }, { t: 'approach to hospitality.', sz: 'm' }],
+    ssBeat({ step: SS, lines: [{ t: 'How does STAFF ROOM™ solve it?', sz: 'm', nt: 1 }, { t: 'This app runs bars with a', sz: 'm' }, { t: 'STAFF FIRST', sz: 'xl' }, { t: 'approach to hospitality.', sz: 'm' }],
       cap: 'Credit: Danny Meyer’s “Enlightened Hospitality” philosophy', hold: 2600 }),
     
     ssBeat({ step: SS, lines: [{ t: 'Staff aren’t just the labour column on the ledger', sz: 'm', nt: 1 }, { t: 'they are the *lifeblood* of the business', sz: 'l', nt: 1 }], hold: 2400 }),
@@ -9568,7 +9578,7 @@ const liteReel = (start, beats) => ssCap({ kick: '', title: '', tag: 'COMING SOO
   document.body.classList.add('playing', 'vid'); $('.home') && $('.home').classList.add('gone');
   FEAT = feat; ROLE = { id: 'staff' }; LIST = feat.steps.map(x => Object.assign({}, x)); IDX = -1;
   
-  { const SECS = [[/A MANIFESTO FROM BEHIND THE BAR/, 'A manifesto from behind the bar'], [/^ ?The problem /, 'The problem'], [/How does STAFF ROOM solve it/, 'Staff first'],
+  { const SECS = [[/A MANIFESTO FROM BEHIND THE BAR/, 'A manifesto from behind the bar'], [/^ ?The problem /, 'The problem'], [/How does STAFF ROOM/, 'Staff first'],
       [/Advocate for a living wage/, 'A living wage'], [/A safe space/, 'A safe space'], [/EMPATHY/, 'Empathy'], [/ Cooperation and community /, 'Cooperation and community'],
       [/whose bosses/, 'STAFF ROOM Lite'], [/It starts with one bar/, 'The network'], [/already working/, 'Already working']];
     let cur = SECS[0][1]; const marks = [];
