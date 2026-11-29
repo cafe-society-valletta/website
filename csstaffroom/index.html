@@ -413,8 +413,12 @@ body.vid .vprog.hov .vlab{opacity:1}
   .slist button.on{color:#fff;font-weight:400}
   .slist button.on i{color:#fff}
 }
-.grainov{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;pointer-events:none;z-index:2147483647;mix-blend-mode:lighten;opacity:.5}
-@media (prefers-reduced-motion:reduce){.grainov{display:none}}
+.topoov{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483646;mix-blend-mode:screen;opacity:.23}
+.topobl{position:fixed;inset:0;pointer-events:none;z-index:2147483645;-webkit-backdrop-filter:blur(3.5px) brightness(1.2) contrast(.85);backdrop-filter:blur(3.5px) brightness(1.2) contrast(.85);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}
+.grainov{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483646;mix-blend-mode:lighten;opacity:.35}
+.topoov,.grainov,.topobl{transition:opacity .4s ease}
+body.ov-off .topoov,body.ov-off .grainov,body.ov-off .topobl{opacity:0!important}
+@media (prefers-reduced-motion:reduce){.topoov,.topobl,.grainov{display:none}}
 
 
 body.nosb{--sbw:0px}
@@ -815,6 +819,196 @@ body:not(.playing) .pallb,body.vid .pallb{display:none}
 
 
 @media (min-width:901px){ .slide .pad{padding-left:clamp(92px,7.5vw,128px);padding-right:clamp(92px,7.5vw,128px)} }
+
+
+.pb{transition:background .2s,color .2s,transform .25s ease}
+.pb:hover{transform:scale(1.05)}
+.pmore .msec,.pmore .pmf,.pmore .pend{transition:filter .35s ease}
+.pmore:has(.mtt:hover) :is(.msec,.pend):not(:has(.mtt:hover)){filter:blur(1.1px) brightness(.85) contrast(.92)}
+@media (hover:none){.pb:hover{transform:none}}
+
+.pbst{display:flex;flex-direction:column;align-items:center;gap:16px}
+
+.prtl[data-v="why"] .pwhy{display:block}
+.pwhy{padding:0 clamp(16px,4vw,56px) 40px;font-family:Outfit,sans-serif;color:#fff}
+.pwhy section{max-width:1120px;margin:0 auto}
+.pwhy .wr{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.pwhy .wr.in{opacity:1;transform:none}
+.wh{padding:clamp(40px,8svh,90px) 0 10px}
+.wk{margin:0 0 22px;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#bdbdbd}
+.wh h2{margin:0;font-weight:200;font-size:clamp(40px,6.2vw,84px);line-height:1.02}
+.wh h2 b{font-weight:400}
+.wl{max-width:780px;margin:30px 0 0;font-weight:300;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:#e6e6e6}
+.wpath{display:flex;margin:44px 0 0;max-width:780px}
+.wpath span{flex:1;position:relative;padding-top:22px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#bdbdbd}
+.wpath span:before{content:"";position:absolute;top:5px;left:0;right:0;height:1px;background:#555}
+.wpath span:after{content:"";position:absolute;top:0;left:0;width:11px;height:11px;border-radius:50%;background:#000;border:1px solid #fff}
+.wpath span:first-child{color:#fff}
+.wpath span:first-child:after{background:#fff}
+.wnums{display:grid;grid-template-columns:1.4fr 1fr 1fr;border-top:1px solid #fff;border-bottom:1px solid #3a3a3a;margin-top:clamp(48px,8svh,90px)!important}
+.wn{padding:28px 28px 30px 0}
+.wn+.wn{padding-left:28px;border-left:1px solid #3a3a3a}
+.wn>b{display:block;font-weight:160;font-size:clamp(56px,7vw,96px);line-height:1}
+.wn>span{display:block;margin-top:12px;font-weight:300;font-size:16px;line-height:1.45;color:#cfcfcf}
+.wcmp{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.wcmp div{display:flex;flex-direction:column;gap:5px}
+.wcmp i{display:block;height:12px;background:#555;width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1) .3s}
+.wcmp .us i{background:#fff}
+.wr.in .wcmp i{width:var(--w)}
+.wcmp em{font-style:normal;font-size:14px;letter-spacing:.06em;color:#bdbdbd}
+.wsec{padding-top:clamp(64px,11svh,120px)}
+.wkh{margin:0 0 28px;font-size:15px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#bdbdbd;border-bottom:1px solid #3a3a3a;padding-bottom:12px}
+.wpts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wpt{border:1px solid #333;padding:24px 22px 26px;display:flex;flex-direction:column;gap:10px;background:#070707;transition:border-color .3s}
+.wpt:hover{border-color:#fff}
+.wpt em,.wcta em{font-style:normal;font-weight:160;font-size:44px;line-height:1;color:#8a8a8a}
+.wpt b{font-weight:500;font-size:20px;line-height:1.25}
+.wpt span{font-weight:300;font-size:16px;line-height:1.5;color:#d6d6d6}
+.wpt.wide{grid-column:span 2}
+.wloop{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:34px 54px;position:relative;counter-reset:l}
+.wloop li{position:relative;border:1px solid #fff;padding:16px 16px;min-height:86px;display:flex;align-items:center;font-size:16px;line-height:1.35;font-weight:300}
+.wloop li:nth-child(1){grid-area:1/1}.wloop li:nth-child(2){grid-area:1/2}.wloop li:nth-child(3){grid-area:2/2}.wloop li:nth-child(4){grid-area:2/1}
+.wloop li:after{position:absolute;font-size:24px;line-height:1;color:#fff}
+.wloop li:nth-child(1):after{content:"→";right:-40px;top:50%;transform:translateY(-50%)}
+.wloop li:nth-child(2):after{content:"↓";bottom:-31px;left:50%;transform:translateX(-50%)}
+.wloop li:nth-child(3):after{content:"←";left:-40px;top:50%;transform:translateY(-50%)}
+.wloop li:nth-child(4):after{content:"↑";top:-31px;left:50%;transform:translateX(-50%)}
+.wloop li:nth-child(4){background:#fff;color:#000}
+.wstack{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:stretch}
+.wbars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.wbr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 112px;gap:16px;align-items:center}
+.wbl{font-weight:300;font-size:15px;line-height:1.3;color:#d6d6d6}
+.wbt{display:flex;height:14px}
+.wbt i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.wbt i.rg{background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 6px)}
+.wbt i.qs{width:30px;border:1px dashed #888;background:none;box-sizing:border-box}
+.wr.in .wbt i{transform:none}
+.wbr b{font-weight:400;font-size:15px;text-align:right;white-space:nowrap}
+.wbr.q b{color:#9a9a9a}
+.wtot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #fff;margin-top:20px;padding-top:14px}
+.wtot span{font-weight:500;font-size:17px}
+.wtot b{font-weight:200;font-size:48px;line-height:1}
+.wsm{margin:12px 0 0;font-weight:300;font-size:14px;line-height:1.45;color:#9a9a9a}
+.wvs{border:1px solid #fff;padding:32px 30px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.wvs .wvl .srlogo{font-size:40px}
+.wvs b{font-weight:300;font-size:clamp(24px,2.4vw,32px);line-height:1.2}
+.wvs>span:last-child{font-weight:300;font-size:16px;color:#cfcfcf}
+.wh2{margin:0 0 34px;font-weight:200;font-size:clamp(36px,5vw,64px);line-height:1.05}
+.wctas{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.wcta{display:grid;grid-template-columns:70px 1fr;gap:14px;border-top:1px solid #fff;padding:24px 0 30px}
+.wcta em{color:#fff}
+.wcta b{display:block;font-weight:400;font-size:22px;line-height:1.2}
+.wtag{display:inline-block;margin:10px 0 2px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.16em;background:#fff;color:#000;padding:5px 9px}
+.wcta span{display:block;margin-top:10px;font-weight:300;font-size:16px;line-height:1.5;color:#d6d6d6}
+.wcta.wide{grid-column:span 2}
+.wroles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.wroles div{border:1px solid #5a5a5a;padding:16px}
+.wroles strong{display:block;font-weight:500;font-size:18px;margin-bottom:6px}
+.wroles small{display:block;font-weight:300;font-size:15px;line-height:1.45;color:#cfcfcf}
+.wtl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid #fff;position:relative}
+.wtl li{position:relative;padding:26px 14px 0 0}
+.wtl li:before{content:"";position:absolute;top:-7px;left:0;width:13px;height:13px;border-radius:50%;background:#fff}
+.wtl li.sb:before{background:#000;border:1px dashed #fff;box-sizing:border-box}
+.wtl li.go:before{width:21px;height:21px;top:-11px;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.wtl b{display:block;font-weight:500;font-size:18px;line-height:1.2;margin-bottom:8px}
+.wtl span{display:block;font-weight:300;font-size:15px;line-height:1.45;color:#cfcfcf}
+.wtl li.sb b,.wtl li.sb span{color:#a8a8a8}
+.wask{margin-top:clamp(64px,10svh,110px)!important;background:#fff;color:#000;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.wask b{font-weight:500;font-size:clamp(26px,3vw,38px);white-space:nowrap}
+.wask span{font-weight:400;font-size:17px;line-height:1.45;max-width:520px}
+.wmotto{text-align:center;margin:60px 0 0;font-weight:200;font-size:22px;letter-spacing:.04em;color:#e6e6e6}
+body.pwhyv .topoov,body.pwhyv .grainov,body.pwhyv .topobl{opacity:0!important}
+@media (max-width:1000px){
+  .wpts{grid-template-columns:1fr 1fr}
+  .wstack{grid-template-columns:1fr}
+  .wtl{grid-template-columns:1fr;border-top:0;border-left:1px solid #fff;margin-left:8px}
+  .wtl li{padding:0 0 26px 26px}
+  .wtl li:before{left:-7px;top:3px}
+  .wtl li.go:before{left:-11px;top:-1px}
+}
+@media (max-width:700px){
+  .wnums{grid-template-columns:1fr}
+  .wn,.wn+.wn{padding:24px 0;border-left:0}
+  .wn+.wn{border-top:1px solid #3a3a3a}
+  .wpts,.wctas{grid-template-columns:1fr}
+  .wpt.wide,.wcta.wide{grid-column:auto;grid-row:auto}
+  .wloop{gap:30px 34px}
+  .wloop li{font-size:15px;padding:12px;min-height:96px}
+  .wloop li:nth-child(1):after{right:-28px}.wloop li:nth-child(3):after{left:-28px}
+  .wbr{grid-template-columns:1fr 92px;gap:6px 12px}
+  .wbl{grid-column:1/-1}
+  .wcta{grid-template-columns:52px 1fr}
+  .wcta em,.wpt em{font-size:36px}
+  .wroles{grid-template-columns:1fr}
+  .wask{flex-direction:column;align-items:flex-start;padding:24px}
+  .wask b{white-space:normal}
+  .wpath span{font-size:13px;letter-spacing:.08em}
+}
+@media (prefers-reduced-motion:reduce){.pwhy .wr{opacity:1;transform:none;transition:none}.wbt i,.wcmp i{transition:none}}
+
+.prtl .pb.w{background:none;color:#fff}
+.prtl .pb:hover,.prtl .pb.w:hover{background:#fff;color:#000}
+
+.wgo{display:flex;justify-content:center;margin-top:clamp(64px,10svh,110px)!important}
+.wgo .pb{font-size:20px;padding:20px 48px}
+.prtl[data-v="join"] .pjoin{display:block}
+.pjoin{padding:0 clamp(16px,4vw,56px) 40px;font-family:Outfit,sans-serif;color:#fff}
+.jf{max-width:720px;margin:0 auto;padding-top:clamp(36px,7svh,80px);display:flex;flex-direction:column;gap:22px}
+.jf .wh2{margin-bottom:10px}
+.jn{display:flex;flex-direction:column;gap:8px}
+.jn span,.jl p{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#bdbdbd;margin:0}
+.jn input,.jn textarea{background:#0b0b0b;border:1px solid #555;color:#fff;font:300 18px/1.4 Outfit,sans-serif;padding:13px 14px;border-radius:0;outline:none;resize:vertical}
+.jn input:focus,.jn textarea:focus{border-color:#fff}
+.jhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.jo{border:1px solid #3a3a3a;transition:border-color .25s}
+.jo:has(.jc input:checked){border-color:#fff}
+.jc{display:flex;gap:16px;align-items:flex-start;padding:20px;cursor:pointer}
+.jc input,.jchips input{position:absolute;opacity:0;pointer-events:none}
+.jc i{flex:0 0 26px;height:26px;border:1px solid #fff;margin-top:2px;position:relative}
+.jc input:checked+i{background:#fff}
+.jc input:checked+i:after{content:"";position:absolute;left:8px;top:3px;width:7px;height:13px;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.jc input:focus-visible+i{outline:2px solid #fff;outline-offset:3px}
+.jc b{display:block;font-weight:500;font-size:21px;line-height:1.25}
+.jc small{display:block;margin-top:6px;font-weight:300;font-size:16px;line-height:1.5;color:#d0d0d0}
+.jl{display:none;padding:0 20px 22px 62px;flex-direction:column;gap:16px}
+.jf.jtr .jl{display:flex}
+.jchips{display:flex;flex-wrap:wrap;gap:10px}
+.jchips span{display:inline-block;border:1px solid #777;padding:10px 16px;font-size:16px;letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.jchips input:checked+span{background:#fff;color:#000;border-color:#fff}
+.jchips input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.jmsg{margin:0;min-height:1.4em;font-size:17px;color:#e6e6e6}
+.jbtns{display:flex;justify-content:center}
+.jbtns .pb{font-size:18px;padding:16px 56px}
+.jf.jdone .jo,.jf.jdone .jn,.jf.jdone .jbtns{display:none}
+.jf.jdone .jmsg{font-size:26px;font-weight:300;text-align:center;padding:30px 0}
+.jsoon{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;border-top:1px solid #2a2a2a;padding-top:30px;margin-top:10px}
+.jsoon .pb[disabled],.jsoon .pb[disabled]:hover{opacity:.38;cursor:not-allowed;background:none;color:#fff;transform:none;flex-direction:column;gap:8px}
+.jsoon .psoon{font-style:normal;font-size:12px;letter-spacing:.16em}
+@media (max-width:700px){.jl{padding-left:20px}.jc{padding:16px}.jsoon .pb{width:100%}}
+
+.wtl{display:flex}
+.wtl li{flex:1 1 0;min-width:0;cursor:default;outline:none;transition:flex-grow .45s cubic-bezier(.2,.7,.2,1),background .3s}
+.wtl li:hover,.wtl li:focus-within,.wtl li:focus{flex-grow:2.6;background:linear-gradient(#111,rgba(17,17,17,0))}
+.wtl li:hover b,.wtl li:focus b{font-size:20px}
+.wtl b{transition:font-size .3s}
+.wtx{margin:0;max-height:0;opacity:0;overflow:hidden;font-weight:300;font-size:16px;line-height:1.5;color:#fff;transition:max-height .5s ease,opacity .4s ease,margin .4s ease}
+.wtl li:hover .wtx,.wtl li:focus .wtx{max-height:320px;opacity:1;margin:12px 0 4px}
+@media (max-width:1000px){.wtl{display:grid}.wtl li{cursor:pointer}.wtl li:hover,.wtl li:focus{background:none}}
+.wroles .wtag{margin:2px 0 8px}
+.jc .wtag{margin:8px 0 0}
+.jchips:empty{display:none}
+.jchip{background:#fff;color:#000;border:0;padding:9px 34px 9px 14px;font:500 16px/1 Outfit,sans-serif;letter-spacing:.04em;cursor:pointer;position:relative}
+.jchip:after{content:"×";position:absolute;right:12px;top:50%;transform:translateY(-52%);font-size:18px;font-weight:300}
+.jchip:hover{background:#d8d8d8}
+.jadd{display:flex;gap:10px}
+.jadd input{flex:1;min-width:0;background:#0b0b0b;border:1px solid #555;color:#fff;font:300 18px/1.4 Outfit,sans-serif;padding:12px 14px;border-radius:0;outline:none}
+.jadd input:focus{border-color:#fff}
+.jadd input::placeholder{color:#777}
+.jadd .pb{padding:12px 22px;font-size:14px}
+.jtip{border-left:2px solid #fff;padding:6px 0 6px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.jtip p{margin:0;font-weight:300;font-size:17px;line-height:1.5;color:#e6e6e6}
+.jtip .pb{font-size:14px;padding:12px 22px}
+.jf.jdone .jtip{display:flex}
 </style></head><body>
 <script>
 const SIZES = {"1_Feed": [540, 1174], "1b_Add": [540, 1174], "2_Count": [540, 1174], "3_Part": [540, 1174], "4_Count": [540, 1174], "5a_End": [540, 1174], "5b_All": [540, 1174], "6a_Order": [540, 2435], "6b_Order": [540, 1174], "7_Order": [540, 1165], "A4_Invoice_Caf": [540, 1131], "AC1": [540, 1733], "AC2": [540, 1359], "AC4": [540, 1174], "AC6": [540, 1713], "AC9": [540, 1475], "AG1_Staff": [540, 1214], "AG3": [540, 1178], "AP1_Jake_approvals_table_all": [540, 1551], "Accordion_MESSAGES_open": [540, 1292], "Accordion_TO_DO_open": [540, 1275], "CS10": [540, 1174], "CS1_Your": [540, 1174], "CS2": [540, 1174], "CS3": [540, 1174], "CS4": [540, 1174], "CS5": [540, 1174], "CS6": [540, 1174], "CS7": [540, 1174], "CS8": [540, 1174], "CS9": [540, 1174], "Colour_picker_DARK": [540, 1217], "Colour_picker_LIGHT": [540, 1217], "D1a": [540, 1174], "D1b": [540, 1174], "D1c": [540, 1174], "D2": [540, 1174], "D3": [540, 1174], "D4": [540, 1174], "DO1": [540, 2697], "DO2": [540, 1174], "DW1": [540, 1351], "DW2": [540, 1174], "DW3": [540, 1174], "DW4": [540, 1174], "E1": [540, 1174], "E1b": [540, 1174], "E2": [540, 1436], "E3": [540, 1745], "E4": [540, 1174], "E5": [540, 1174], "HC1": [540, 1191], "HC2": [540, 1174], "HL1": [540, 1174], "IN1_Install": [540, 1174], "IN1_Invoices": [540, 1174], "IN2": [540, 1174], "IN3": [540, 1174], "IN6": [540, 1174], "IN7": [540, 1174], "IR0_Info": [540, 1174], "IR1": [540, 2578], "IR3": [540, 1174], "IR5": [540, 1174], "IR7": [540, 1547], "JA1": [540, 1443], "JA10": [540, 1174], "JA2": [540, 1650], "JA4": [540, 2015], "JA5": [540, 1174], "JA8": [540, 1174], "JA9": [540, 1174], "K1": [540, 1263], "K3": [540, 1174], "K4": [540, 1484], "K5": [540, 1394], "K6": [540, 1436], "LAB0": [540, 1174], "LAB1": [540, 2122], "LAB2": [540, 1599], "LAB3": [540, 1953], "LAB6": [540, 1821], "LG1_Ledger": [540, 1174], "LG2_Ledger": [540, 1174], "LS10": [540, 1174], "LS12": [540, 1174], "LS1_Calendar": [540, 1174], "LS5": [540, 1174], "LS6": [540, 1174], "LS7": [540, 1174], "LU1": [540, 1174], "LV1": [540, 1389], "M1": [540, 1174], "M3": [540, 1174], "M4": [540, 1174], "MM1_Meetings": [540, 1174], "MM1_My": [540, 1174], "MM2": [540, 1455], "MM3": [540, 1346], "MR1": [540, 1174], "MR2": [540, 1174], "MR4": [540, 1174], "MS1": [540, 1174], "MS2": [540, 1174], "MS5": [540, 1174], "MS7": [540, 1174], "MT1": [540, 1174], "MT2": [540, 1174], "MT5": [540, 1174], "NP1": [540, 1174], "O1": [540, 1174], "O2": [540, 1174], "O3": [540, 1174], "O4": [540, 1174], "O5": [540, 1174], "O6": [540, 1174], "O7": [540, 1174], "O8": [540, 1174], "O9": [540, 1174], "OF1": [540, 1174], "OF2": [540, 1174], "P1": [540, 1174], "P2": [540, 1284], "Pop_up_After_YES": [540, 1174], "Pop_up_Announcement": [540, 1174], "Pop_up_Apps_grid": [540, 1424], "Pop_up_IN4": [540, 1174], "Pop_up_Staff_menu": [540, 1217], "R1_Daily": [540, 3240], "R2_Month": [540, 1009], "RM1": [540, 1174], "RM2": [540, 1174], "RM3": [540, 1174], "RM4": [540, 1478], "RO1": [540, 1174], "RO11": [540, 1174], "RO13": [540, 1174], "RO14": [540, 1174], "RO15": [540, 1174], "RO16": [540, 1174], "RO17": [540, 1174], "RO18": [540, 1174], "RO1o": [540, 1174], "RO1w": [540, 1295], "RO2": [540, 1174], "RO20": [540, 1174], "RO2c": [540, 1174], "RO3": [540, 1174], "RO4r": [540, 1174], "RO6r": [540, 1174], "RO7r": [1174, 1116], "RO8": [540, 1174], "RO9r": [540, 1174], "RP1": [540, 1174], "RP2": [540, 1363], "S1_Education": [540, 1174], "S1_SHOP": [540, 1174], "S2_Malta": [540, 1174], "S3_Hospitality": [540, 1165], "S3_Order": [540, 1174], "S4_5": [540, 1174], "S4_Pack": [540, 1174], "S5_Ship": [540, 1174], "S5_What": [540, 2028], "S6_How": [540, 1174], "S7_Concerns": [540, 1174], "S7_Stock": [540, 1174], "S8_Done": [540, 1174], "S9a": [540, 1174], "SC0": [540, 1174], "SC1": [540, 1174], "SC13": [540, 1174], "SC2": [540, 1174], "SC3": [540, 1397], "SC4": [540, 1174], "SC6": [540, 1174], "SC7": [540, 1229], "SC9": [540, 1174], "SD1": [540, 1174], "SF1": [540, 1957], "SF3": [540, 1319], "SK1": [540, 1174], "SK2": [540, 1232], "SK3": [540, 1181], "SK4": [540, 1174], "SK5": [540, 1174], "SK6": [540, 1174], "SOP0": [540, 1272], "SOP3": [540, 2161], "SOP4": [540, 1174], "SOP5": [540, 1244], "SOP6c": [540, 2442], "SOP7c": [540, 2683], "SOP8": [540, 2145], "SR1": [540, 1174], "ST1_Close": [540, 1174], "ST2_Close": [540, 1174], "ST3_Staff": [540, 1174], "ST4_Staff": [540, 1174], "ST5": [540, 1174], "SW10": [540, 1174], "SW3": [540, 1174], "SW4": [540, 1174], "SW5": [540, 1174], "SYS_CALENDAR_4": [540, 1174], "SYS_NOTIFICATIONS_1": [540, 1174], "SYS_NOTIFICATIONS_2": [540, 1174], "SYS_SETTINGS_1": [540, 1746], "SYS_STATES_3": [540, 1174], "SYS_TODO_1": [540, 1196], "SYS_TODO_2": [540, 1174], "T1": [540, 1174], "T2": [540, 1174], "TCN0": [540, 1174], "TCN1": [540, 1174], "TCN10": [540, 1174], "TCN11": [540, 1174], "TCN12": [540, 1174], "TCN13": [540, 1174], "TCN2": [540, 1174], "TCN3": [540, 1174], "TCN4": [540, 1174], "TCN5": [540, 1174], "TCN6": [540, 1174], "TCN7": [540, 1174], "TCN8": [540, 1174], "TCN9": [540, 1174], "TD1": [540, 1174], "TD2": [540, 1174], "TDC1": [540, 1427], "TO1": [540, 1174], "TO2": [540, 1187], "TP1": [540, 1174], "TPO1r": [540, 1408], "TPO2": [540, 1174], "TPO4": [540, 1174], "TPO6": [540, 1174], "TPO7": [540, 1174], "WB1": [540, 1174], "WB2": [540, 1174], "WB4": [540, 1174], "WB5": [540, 1174], "WIRE_Home_3_day": [540, 1217], "WIRE_Pinched_5_day": [540, 1217], "WIRE_Pinched_again": [540, 1174], "LGS0": [540, 1174], "LGS1": [540, 1174], "LGS2": [540, 1174], "LGS3": [540, 1174], "LGS4": [540, 1174], "LGS5": [540, 1174], "LGS6": [540, 1174], "LGS7": [540, 1174], "LGS8": [540, 1174], "LGS9": [540, 1174], "LGS10": [540, 1174], "F_ab_01_not_in_sops": [540, 1169], "F_ab_02_asked": [540, 1169], "F_ab_03_answered": [540, 1169], "F_ab_04_agenda_staff": [540, 1169], "F_ab_05_agenda_added": [540, 1169], "F_ab_06_agenda_manager": [540, 1212], "F_ab_10_close_barney": [540, 1169], "F_ck_01_staff": [540, 1169], "F_ck_02_sent": [540, 1169], "F_ck_03_owner_results": [540, 1169], "F_ir_01_hub": [540, 1169], "F_ir_02_holidays": [540, 1169], "F_ir_03_holidays_full": [540, 2783], "F_ir_04_shipwreck": [540, 1169], "F_ir_05_festas": [540, 1169], "F_ir_06_carnival": [540, 1169], "F_ir_07_ask": [540, 1169], "F_ir_08_answer": [540, 1169], "F_ir_09_not_in_sops": [540, 1169], "F_ir_10_drunk": [540, 1169], "F_ir_11_sop_open": [540, 1169], "F_kg_01_level": [540, 1169], "F_kg_02_dragged": [540, 1169], "F_kg_03_pad": [540, 1169], "F_kg_04_spirit_unchanged": [540, 1169], "F_lc_01_december": [540, 1198], "F_lc_02_january": [540, 1169], "F_lc_03_approved": [540, 1169], "F_mt_01_setup": [540, 1169], "F_mt_02_recording": [540, 1169], "F_mt_03_processing": [540, 1169], "F_mt_04_review": [540, 1379], "F_mt_05_published_owner": [540, 1169], "F_mt_06_staff_nepali": [540, 1169], "F_mt_07_staff_filipino": [540, 1169], "F_mt_08_show_original": [540, 1169], "F_nr_01_close_hub": [540, 1169], "F_nr_02_three_done": [540, 1169], "F_nr_03_voice_ready": [540, 1169], "F_nr_04_recording": [540, 1169], "F_nr_05_ready_to_sign": [540, 1169], "F_nr_06_report_staff": [540, 1169], "F_nr_07_report_manager": [540, 1169], "F_nr_08_report_full": [540, 2254], "F_nr_09_approved": [540, 2602], "F_od_01_dashboard": [540, 1846], "F_par_01_feed_below_par": [540, 1169], "F_par_02_pad_par": [540, 1169], "F_par_03_order_topped_to_par": [540, 3748], "F_ro_01_blank": [540, 1450], "F_ro_02_predicted": [540, 1538], "F_ro_05_edited_saved": [540, 1426], "F_ro_06_copied_last_week": [540, 1567], "F_ro_07_template_applied": [540, 1506], "F_sb_00_apps_tile": [540, 1169], "F_sb_01_feed": [540, 1169], "F_sb_02_feed_full": [540, 3500], "F_sb_03_credit_note": [540, 1169], "F_sb_04_add": [540, 1169], "F_sb_05_add_bad_tag": [540, 1184], "F_sb_06_added": [540, 1169], "F_sb_07_credits_marketing": [540, 1169], "F_sb_08_storage": [540, 1169], "F_sb_09_drive_linked": [540, 1169], "F_sb_10_credited_filter": [540, 1169], "F_sos_00_apps_tile": [540, 1169], "F_sos_01_start": [540, 1169], "F_sos_02_holding": [540, 1169], "F_sos_03_slide_to_send": [540, 1169], "F_sos_04_live_call_now": [540, 1169], "F_sos_05_called": [540, 1169], "F_sos_06_responders": [540, 1169], "F_sos_07_all_clear": [540, 1169], "F_sos_08_incoming": [540, 1169], "F_sos_09_on_my_way": [540, 1169], "F_sos_10_manager_settings": [540, 1253], "F_wn_01_level": [540, 1169], "F_wn_02_dragged": [540, 1169], "F_wn_03_pad": [540, 1169], "MR3": [540, 1174], "CC1_Live_stacked": [540, 1886], "CC2_Edit_feed_order": [540, 1174], "CC5_Playback_from_SD_card": [540, 1174], "CC6_Save_a_clip": [540, 1174], "LC1b_Map_2_Bar": [540, 1174], "LC1c_Map_3_DJ_dance_floor": [540, 1174], "LC2_Light_pop_up": [540, 1174], "LC3_Scenes": [540, 1174], "LC4_Dimming_schedule": [540, 1174], "LC5_LED_panels": [540, 1174], "LC6_Music_sync": [540, 1174], "LC7_LUCHE": [540, 1174], "R2_al_card": [540, 1169], "R2_al_list": [540, 1169], "R2_ax": [540, 1169], "R2_cm_alerts": [540, 1169], "R2_cm_busy": [540, 1169], "R2_cm_buy": [540, 1169], "R2_cm_lic": [540, 1169], "R2_cm_lost": [540, 1169], "R2_cm_shared": [540, 1169], "R2_cm_whatson": [540, 1169], "R2_dk_privev_p": [540, 1174], "R2_dk_workspace_p": [540, 1174], "R2_ht_report": [540, 1169], "R2_ht_survey": [540, 1169], "R2_ht_week": [540, 1169], "R2_mk_plan": [540, 1169], "R2_pe_crew": [540, 1169], "R2_pe_deposit": [540, 1169], "R2_pe_form": [540, 1169], "R2_pe_inbox": [540, 1169], "R2_pe_invoice": [540, 1169], "R2_pe_pnl": [540, 1169], "R2_pe_quote": [540, 1169], "R2_pe_run": [540, 1169], "R2_pf_acts": [540, 1169], "R2_pf_cal": [540, 1169], "R2_pf_dir": [540, 1169], "R2_pf_file": [540, 1169], "R2_pf_invv": [540, 1169], "R2_pf_offerv": [540, 1169], "R2_pf_runv": [540, 1169], "R2_pf_settlev": [540, 1169], "R2_sm_count": [540, 1169], "R2_sm_list": [540, 1169], "R2_sn_angela": [540, 1169], "R2_sn_help": [540, 1169], "R2_sn_hub": [540, 1169], "R2_sn_log": [540, 1169], "R2_sn_refused": [540, 1169], "R2_sn_walk": [540, 1169], "DK_jake_acct": [1440, 900], "DK_jake_dash": [1440, 900], "DK_jake_leavecal": [1440, 900], "DK_jake_music": [1440, 900], "DK_jake_musiccal": [1440, 900], "DK_jake_payslips": [1440, 900], "DK_jake_privev": [1440, 900], "DK_jake_privq": [1440, 900], "DK_jake_roster": [1440, 900], "DK_jake_safelog": [1440, 900], "DK_jake_tips": [1440, 900], "DK_jake_tonight": [1440, 900], "DK_jake_ws": [1440, 900], "DK_mgr_allerg": [1440, 900], "DK_mgr_del": [1440, 900], "DK_mgr_inv": [1440, 900], "DK_mgr_lost": [1440, 900], "DK_mgr_open": [1440, 900], "DK_mgr_roster": [1440, 900], "DK_mgr_safe": [1440, 900], "DK_mgr_stock": [1440, 900], "DK_mgr_ws": [1440, 900], "DK_staff_allerg": [1440, 900], "DK_staff_my": [1440, 900], "DK_staff_open": [1440, 900], "DK_staff_safe": [1440, 900], "DK_staff_timeoff": [1440, 900], "DK_staff_tips": [1440, 900], "DK_staff_ws": [1440, 900], "DK_jake_reports": [1440, 900], "DK_jake_reports2": [1440, 900], "F_bl_01_board_blasts": [540, 1169], "F_bl_03_safety_blurred": [540, 1169], "F_bl_04_private_reply": [540, 1331], "F_bl_06_new_warning": [540, 1169], "F_bl_10_shitpost_feed": [540, 2307], "F_bl_13_tonight_list": [540, 1169], "F_bl_16_banner_tapped_opens": [540, 1169], "F_bl_00_apps_tile": [540, 1169], "appb_sick_cam": [540, 1174], "day_cal_event": [540, 1174], "ex_signin": [540, 1174], "ex_wb2": [540, 1174], "l2_apps0": [540, 1169], "l2_apps1": [540, 1169], "l2_bl0": [540, 1199], "l2_bl1": [540, 1169], "l2_cal0": [540, 1169], "l2_cal1": [540, 1169], "l2_cal2": [540, 1169], "l2_dir0": [540, 1169], "l2_dir1": [540, 1318], "l2_dl0": [540, 1169], "l2_dl1": [540, 1169], "l2_gigs0": [540, 1169], "l2_gigs1": [540, 1169], "l2_inv0": [540, 1169], "l2_inv1": [540, 1275], "l2_learn0": [540, 1169], "l2_learn1": [540, 1169], "l2_legal0": [540, 1529], "l2_legal1": [540, 1169], "l2_msg0": [540, 1169], "l2_msg1": [540, 1169], "l2_pay0": [540, 1338], "l2_pay1": [540, 1274], "l2_permit0": [540, 1169], "l2_permit1": [540, 1169], "l2_pool0": [540, 1169], "l2_pool1": [540, 1169], "l2_roster0": [540, 1405], "l2_roster1": [540, 1405], "l2_safe0": [540, 1169], "l2_safe1": [540, 1169], "l2_safe2": [540, 1169], "l2_sos0": [540, 1169], "l2_sos1": [540, 1169], "l2_todo0": [540, 1169], "l2_todo1": [540, 1169], "l2_wo0": [540, 1340], "l2_wo1": [540, 1911], "l2_wo2": [540, 1169], "lap_jake_reports": [1440, 1665], "lite_act": [540, 1184], "lite_addevent": [540, 1174], "lite_bm_breathe": [540, 1169], "lite_bm_breathe2": [540, 1169], "lite_bm_cope1": [540, 1169], "lite_bm_cope2": [540, 1169], "lite_bm_cope3": [540, 1169], "lite_bm_gcost": [540, 1169], "lite_bm_hub": [540, 1202], "lite_bm_numbers": [540, 1169], "lite_bm_support": [540, 1178], "lite_bm_tank0": [540, 1169], "lite_bm_tank1": [540, 1169], "lite_dir": [540, 1169], "lite_event": [540, 1169], "lite_gh_after": [540, 1169], "lite_gh_cab": [540, 1169], "lite_gh_home": [540, 1322], "lite_gigs": [540, 1169], "lite_gigs2": [540, 1169], "lite_home": [540, 1169], "lite_invmake": [540, 1169], "lite_invoice": [540, 1169], "lite_offer": [540, 1169], "lite_promote": [540, 1169], "lite_tp_picked": [540, 1169], "lite_tp_post": [540, 1169], "lite_tp_replies": [540, 1169], "lite_tp_search": [540, 1169], "lite_whatson": [540, 1315], "lite_whatson2": [540, 1315], "lsc_h": [700, 141], "lsc_stack": [802, 900], "lv_hl1": [540, 1174], "lv_lv1": [540, 1389], "lv_sw5": [540, 1174], "manager_fix": [540, 1174], "manager_lap_hours": [1440, 900], "manager_lap_leave": [1440, 900], "manager_lap_music": [1440, 900], "manager_lap_open": [1440, 900], "manager_lap_order": [1440, 900], "manager_lap_privev": [1440, 900], "manager_lap_privq": [1440, 900], "manager_music_ask": [540, 1174], "manager_oks": [540, 1174], "manager_self": [540, 1174], "manager_social_night": [540, 1174], "manager_social_post": [540, 1174], "manager_tipsblock": [540, 1174], "menu_M2": [540, 1174], "menu_si1": [540, 1174], "menu_si2": [540, 1174], "menu_tab": [540, 1376], "menu_tp1": [540, 1174], "net_bk1": [540, 1286], "net_bk2": [540, 1365], "net_bk_add": [540, 1169], "net_bk_answers": [540, 1169], "net_bk_door": [540, 1169], "net_bk_guest": [540, 1396], "net_bk_inbox": [540, 1169], "net_bk_inc": [540, 1169], "net_bk_lists": [540, 1169], "net_bk_page": [540, 1864], "net_bk_reviews": [540, 1169], "net_br1": [540, 1169], "net_brhome": [540, 2053], "net_bz1": [540, 1169], "net_bz2": [540, 1197], "net_bz3": [540, 1169], "net_bz5": [540, 1169], "net_cp1": [540, 1169], "net_cp2": [540, 1169], "net_cp3": [540, 1169], "net_kt": [540, 1169], "net_kt_label": [540, 1169], "net_kt_temp": [540, 1169], "net_kt_temp2": [540, 1169], "net_kt_temp3": [540, 1169], "net_kt_temps": [540, 1169], "net_kt_temps2": [540, 1169], "net_kt_waste": [540, 1169], "net_mk_day": [540, 1169], "net_promo": [540, 1169], "og_logo_blue": [565, 800], "onb_cs1": [540, 1174], "onb_cs3": [540, 1174], "onb_cs4": [540, 1174], "onb_o2": [540, 1174], "onb_o5": [540, 1174], "onb_o8": [540, 1174], "onb_o9": [540, 1174], "onb_s1": [540, 1174], "onb_s2": [540, 1174], "onb_s4": [540, 1174], "portal_ipad": [3000, 4194], "portal_thumbs": [4200, 2611]};
@@ -1699,13 +1893,81 @@ document.addEventListener('pointerover', e => { const tk = e.target.closest && e
   if (l) { l.textContent = tk.dataset.s || ''; l.style.left = `clamp(${l.offsetWidth / 2 + 8}px, ${tk.style.left}, calc(100% - ${l.offsetWidth / 2 + 8}px))`; } b.classList.add('hov'); });
 document.addEventListener('pointerout', e => { const tk = e.target.closest && e.target.closest('.vprog .vtick'); if (tk) { const b = $('.vprog'); b && b.classList.remove('hov'); } });
 
-// film-grain overlay, top layer over everything (Chef 29 Nov: Lighten, 50% since 29 Nov 09:31)
-(function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const v = document.createElement('video'); v.className = 'grainov'; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
-  v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
-  v.innerHTML = '<source src="img/grain.webm" type="video/webm"><source src="img/grain.mp4" type="video/mp4">';
-  const add = () => { document.body.appendChild(v); const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-  if (document.body) add(); else document.addEventListener('DOMContentLoaded', add); })();
+
+// contour-line overlay (Chef 29 Nov): soft-focus topo lines, Screen 35%, quarter speed, looping; film grain Lighten 35% with vignette.
+// Only the lines zoom and pan. On mouse devices the lines blur the page where they cross it,
+// and the link/button under the pointer is lifted clear (no lines, no blur) until the pointer leaves.
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const v = document.createElement('video');
+  v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+  v.innerHTML = '<source src="img/topo_loop.webm" type="video/webm"><source src="img/topo_loop.mp4" type="video/mp4">';
+  const cv = document.createElement('canvas'); cv.className = 'topoov'; cv.setAttribute('aria-hidden', 'true');
+  // film grain under the lines: Lighten 35%, vignette so the edges sit near 10%
+  const gv = document.createElement('video'); gv.muted = true; gv.loop = true; gv.autoplay = true; gv.playsInline = true; gv.setAttribute('playsinline', '');
+  gv.innerHTML = '<source src="img/grain.webm" type="video/webm"><source src="img/grain.mp4" type="video/mp4">';
+  const gc = document.createElement('canvas'); gc.className = 'grainov'; gc.setAttribute('aria-hidden', 'true'); const gx = gc.getContext('2d');
+  const ctx = cv.getContext('2d');
+  let bl = null, mk = null, mctx = null, tainted = false;
+  if (fine) { bl = document.createElement('div'); bl.className = 'topobl'; mk = document.createElement('canvas'); mk.width = 640; mk.height = 400; mctx = mk.getContext('2d', { willReadFrequently: true }); }
+  let hot = null;
+  const SEL = 'a,button,[role=button],summary,label,input,select,textarea,.bt';
+  document.addEventListener('mouseover', e => { hot = e.target.closest ? e.target.closest(SEL) : null; }, true);
+  document.addEventListener('mouseout', e => { if (!e.relatedTarget) hot = null; }, true);
+  const T = (Math.random() * 100);
+  function place(c, W, H, t){
+    // cover-fit the 16:9 clip, then a slow zoom (1.05 to 1.45) and a wandering pan that never shows an edge
+    const vr = 16 / 9, base = Math.max(W / (H * vr), 1) , bw = Math.max(W, H * vr), bh = bw / vr;
+    const s = 1.25 + 0.2 * Math.sin(t * 2 * Math.PI / 47);
+    const w = bw * s, h = bh * s, mx = (w - W) / 2, my = (h - H) / 2;
+    const x = -mx + mx * Math.sin(t * 2 * Math.PI / 61), y = -my + my * Math.sin(t * 2 * Math.PI / 53 + 1);
+    c.drawImage(v, x, y, w, h); return base;
+  }
+  // soft-edged cut-out so the lifted item has no hard box around it
+  function hole(c, x, y, w, h, f){ c.save(); c.globalCompositeOperation = 'destination-out'; c.filter = 'blur(' + f + 'px)'; c.fillStyle = '#000'; c.fillRect(x, y, w, h); c.restore(); }
+  let n = 0, on = true, shots = [], shotsAt = 0;
+  function frame(){
+    requestAnimationFrame(frame);
+    if (v.readyState < 2) return;
+    // trim only: the overlay lives on the landing and menu pages, never over a tutorial, its captions or screenshots
+    if (!document.body.classList.contains('portal') || document.body.classList.contains('pwhyv')) { if (on) { on = false; document.body.classList.add('ov-off'); } return; }
+    if (!on) { on = true; document.body.classList.remove('ov-off'); }
+    const W = innerWidth, H = innerHeight;
+    const now = performance.now(); if (now - shotsAt > 800) { shotsAt = now; shots = [...document.querySelectorAll('img,video:not([aria-hidden]),picture,.pmfb')].filter(e => e.offsetParent || e.getClientRects().length); }
+    const keep = shots.map(e => e.getBoundingClientRect()).filter(q => q.width > 8 && q.bottom > 0 && q.top < H);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const t = performance.now() / 1000 + T;
+    ctx.clearRect(0, 0, W, H); place(ctx, W, H, t);
+    const r = hot && hot.isConnected ? hot.getBoundingClientRect() : null;
+    if (r) hole(ctx, r.left - 10, r.top - 10, r.width + 20, r.height + 20, 8);
+    keep.forEach(q => hole(ctx, q.left - 4, q.top - 4, q.width + 8, q.height + 8, 3));
+    if (gv.readyState >= 2) {
+      if (gc.width !== W || gc.height !== H) { gc.width = W; gc.height = H; }
+      const vr = 16 / 9, bw = Math.max(W, H * vr), bh = bw / vr;
+      gx.globalCompositeOperation = 'source-over'; gx.clearRect(0, 0, W, H); gx.drawImage(gv, (W - bw) / 2, (H - bh) / 2, bw, bh);
+      const g = gx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .25, W / 2, H / 2, Math.hypot(W, H) / 2);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,.29)');
+      gx.globalCompositeOperation = 'destination-in'; gx.fillStyle = g; gx.fillRect(0, 0, W, H); gx.globalCompositeOperation = 'source-over';
+      if (r) hole(gx, r.left - 10, r.top - 10, r.width + 20, r.height + 20, 8);
+      keep.forEach(q => hole(gx, q.left - 4, q.top - 4, q.width + 8, q.height + 8, 3));
+    }
+    if (!bl || tainted || (n++ % 3)) return;
+    // blur mask: where the lines are, at low resolution
+    const mw = mk.width, mh = mk.height;
+    mctx.save(); mctx.clearRect(0, 0, mw, mh); mctx.filter = 'blur(1.5px)'; mctx.scale(mw / W, mh / H); place(mctx, W, H, t); mctx.restore();
+    try {
+      const d = mctx.getImageData(0, 0, mw, mh), p = d.data;
+      for (let i = 0; i < p.length; i += 4) { const a = (p[i] - 12) * 6; p[i] = p[i + 1] = p[i + 2] = 0; p[i + 3] = a > 255 ? 255 : a < 0 ? 0 : a; }
+      mctx.putImageData(d, 0, 0);
+    } catch (e) { tainted = true; bl.remove(); return; }
+    if (r) hole(mctx, (r.left - 10) * mw / W, (r.top - 10) * mh / H, (r.width + 20) * mw / W, (r.height + 20) * mh / H, 4);
+    keep.forEach(q => hole(mctx, (q.left - 4) * mw / W, (q.top - 4) * mh / H, (q.width + 8) * mw / W, (q.height + 8) * mh / H, 2));
+    const u = 'url(' + mk.toDataURL() + ')'; bl.style.webkitMaskImage = u; bl.style.maskImage = u;
+  }
+  const add = () => { if (bl) document.body.appendChild(bl); document.body.appendChild(gc); document.body.appendChild(cv); [v, gv].forEach(x => { const p = x.play(); if (p && p.catch) p.catch(() => {}); }); requestAnimationFrame(frame); };
+  if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+})();
 
 const SECTIONS = {};
 
@@ -9865,6 +10127,101 @@ function roleHtml(c){
     `<div class="pcell"><span class="psec">${i ? '' : g}</span><button type="button" class="pcard${isSoon(id) ? ' soon' : ''}" data-f="${id}"><b class="pctt">${TICK}${t}</b><span class="pcm">${meta(id)}</span>${thumb(id)}<span class="pct"><span>${d}</span></span></button></div>`)).join('')}</div>`;
 }
 const TOPBAR = back => `<header class="pmtop"><button type="button" class="pmlogo" data-a="home" aria-label="Back to the start">${LOGO(false)}</button></header>`;
+
+const WHY = !window.LEAD_MORE;
+const WHY_STACK = [['Inventory management (WISK, one venue)', 230, 'about €230'], ['Reservations (Tableo)', [100, 150], '€100 to €150'], ['HR and staff files (Factorial, 15 staff)', 110, 'about €110'],
+  ['Rostering and timekeeping (7shifts Pro)', 65, 'about €65'], ['Bookkeeping, receipts and expenses (Dext)', 29, 'about €29'], ['E-signatures for contracts (DocuSign Standard)', 28, 'about €28'],
+  ['AI assistant (ChatGPT Plus, one seat)', 19, 'about €19'], ['Social media scheduling (Later Starter)', 18, 'about €18'], ['Staff training and SOPs (Trainual)', 0, 'quote only']];
+const WHY_PTS = [['Bartenders trust bartenders.', 'It\'s founded, built, led, serviced and promoted by working bartenders. No software company can fake that, and no owner hears it from a salesperson. They hear it from us.'],
+  ['The plan feeds the community. The community feeds the plan.', 'Every bar that pays funds tools, support and paid work for people in the trade. Everyone those tools help brings the next bar in.'],
+  ['It\'s proven here first.', 'Café Society has run on these systems for years, and they gave us back the time we put into the bar, the team and our guests. Owners won\'t be buying a promise. They\'ll be buying what already works here.'],
+  ['Every bar has the problem.', 'Rosters, hours, tips, stock and permits run by hand and on WhatsApp, in every bar, in every city. Time back for the bar is something every owner wants.'],
+  ['It helps fix low pay.', 'It creates paid side work for people in the trade: translating, onboarding new bars, tech support, referrals and a network of gig shifts. The more bars join, the more work there is.'],
+  ['It\'s free for everyone else in the trade.', 'STAFF ROOM™ LITE costs nothing for anyone in hospitality. The more people use it, the more of them ask their boss for the paid app.'],
+  ['It plays by the rules.', 'Built to Maltese and EU law. It makes red tape easier and never goes around it, so owners can trust it.'],
+  ['It\'s ours, and it\'s independent.', 'Made in Valletta by the people who run the bar, and open to every bar, whoever they buy their drinks from.']];
+const WHY_CTA = [['Learn the app inside and out.', '', 'Start with the tutorial page, then try every part of the app in the sandbox from 24 December. Go beyond your own role: the manager and owner sides, the features we don\'t use (reservations, door counter, promoters) and the LITE tools (check your payslip, track your permit, link your roster, add your bar to the locals price directory). When other bars join, you\'ll be the one who can explain it all.'],
+  ['Help recruit the pilot bars.', 'REWARD', 'We need about 10 bars to join from March. Know an owner or manager who\'d be a good fit? Introduce them to Jake. There will be a reward for every pilot bar that joins through you, and another if that bar stays on as a paying bar after the pilot.'],
+  ['Promote STAFF ROOM™ LITE.', 'REWARD IN THE WORKS', 'The free app for everyone in hospitality opens in beta in February. Get your friends and colleagues across the scene on it. Every LITE user is someone who can ask their boss about the paid app. A reward for LITE referrals is in the works.'],
+  ['Refer paying bars, again and again.', 'ONGOING REWARD', 'After the pilot, every bar you bring in that signs up and pays earns you a reward. It keeps going, with no limit on how many bars you can refer.'],
+  ['Paid team roles, coming soon.', 'PAID', 'Paid work around your shifts, open to our team first:']];
+const WHY_ROLES = [['Translation', 'Check the app in a language you speak. Paid per batch, about €6.'], ['Onboarding', 'Set up new bars on the iPad and train their team. Paid per job. Training is provided, and required before you can claim paid jobs.'], ['Tech support', 'Help bars when something goes wrong, including late nights. Paid per callout. Training is provided, and required before you can claim paid jobs.']];
+
+const WHY_TL = [['24 Dec', 'The app opens as a sandbox. Try everything, nothing counts.', 1, 'Play with every part of it, not just your own role: the manager and owner sides, the features we don\'t use and the LITE tools. Anything that breaks or reads wrong, tell us, so it\'s fixed before it counts. The better you know it, the more you can earn onboarding and supporting other bars later.'],
+  ['27 Dec', 'Staff meeting: we onboard together, still in the sandbox.', 1, 'Bring your phone, your ID and your bank details. Signing up takes about fifteen minutes, and we do it side by side so nobody gets stuck. It\'s also the moment to say which of the side work you\'re up for.'],
+  ['1 Jan, 10:00', 'Sandbox closes, test data wiped. Café Society goes live.', 2, 'From here your roster, clock-ins, tips and pay run in STAFF ROOM™. Every shift we run on it is the proof we show the pilot bars in March, so using it properly is the biggest help there is.'],
+  ['February', 'STAFF ROOM™ LITE beta released.', 0, 'The free app for everyone in hospitality. Get your friends and colleagues across the scene on it: every LITE user is someone who can ask their boss about the paid app. A reward for LITE referrals is in the works.'],
+  ['March', 'Pilot bars join, two or three a week.', 0, 'Know an owner or manager who\'d be a good fit? Introduce them to Jake. There\'s a reward for every pilot bar that joins through you, and another if it stays on as a paying bar. Onboarding their teams on the iPad is paid per job.'],
+  ['April', 'All pilot bars live.', 0, 'More bars on the app means more paid side work: tech support callouts, including late nights, paid per callout, and translation batches, paid about €6 each.'],
+  ['Summer', 'Open to every bar.', 0, 'Every bar you bring in that signs up and pays earns you a reward, with no limit on how many. The more bars join, the more work there is for people in the trade.']];
+function whyHtml(){
+  const max = 230, pc = v => (v / max * 100).toFixed(1) + '%';
+  const bar = ([t, v, l]) => `<li class="wbr${v ? '' : ' q'}"><span class="wbl">${t}</span><span class="wbt">${Array.isArray(v) ? `<i style="width:${pc(v[0])}"></i><i class="rg" style="width:${pc(v[1] - v[0])}"></i>` : v ? `<i style="width:${pc(v)}"></i>` : '<i class="qs"></i>'}</span><b>${l}</b></li>`;
+  const loop = ['Every bar that pays', 'funds tools, support and paid work', 'for people in the trade', 'Everyone those tools help brings the next bar in'];
+  return `<div class="pview pwhy"><header class="pmtop"><button type="button" class="pmlogo" data-a="more" aria-label="Back">${LOGO(false)}</button></header>
+  <section class="wh wr"><p class="wk">For the Café Society + Oyster Grotto team · Nov 2026</p><h2>Made by bartenders.<br><b>Built to change how bars work.</b></h2>
+    <p class="wl">STAFF ROOM™ starts with us on 1 January 2027. Then it goes to other bars in Valletta, then Malta, then other cities. Here's why we think it will work, and how you can be part of it from the start.</p>
+    <div class="wpath" aria-hidden="true"><span>Café Society</span><span>Valletta</span><span>Malta</span><span>other cities</span></div></section>
+  <section class="wnums wr">
+    <div class="wn"><b>+31%</b><span>more than Malta’s hospitality’s average earned per hour by our staff members this year</span>
+      <div class="wcmp"><div><i style="--w:76.3%"></i><em>Malta’s hospitality’s average</em></div><div class="us"><i style="--w:100%"></i><em>our staff members</em></div></div></div>
+    <div class="wn"><b>1 Jan</b><span>Café Society runs on STAFF ROOM™.<br>LITE beta in February</span></div>
+    <div class="wn"><b>March</b><span>the first pilot bars outside Café Society join. You can help bring them in</span></div></section>
+  <section class="wsec wr"><p class="wkh">Why it will work</p><div class="wpts">${WHY_PTS.map(([b, t], i) => `<div class="wpt${i === 1 ? ' wide' : ''}"><em>${String(i + 1).padStart(2, '0')}</em><b>${b}</b><span>${t}</span>${i === 1 ? `<ol class="wloop" aria-hidden="true">${loop.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}</div>`).join('')}</div></section>
+  <section class="wsec wr"><p class="wkh">One app instead of a stack of subscriptions</p>
+    <div class="wstack"><div><ul class="wbars">${WHY_STACK.map(bar).join('')}</ul><div class="wtot"><span>A bar can pay up to, every month</span><b>€650+</b></div>
+      <p class="wsm">Public list prices for one venue, checked 28 Nov 2026, converted roughly to euro, before VAT. "+" = training priced on request.</p></div>
+    <div class="wvs"><b>STAFF ROOM™ does all of that, in one app,<br>for a shit ton less.</b><span>Final prices are being set now.</span></div></div></section>
+  <section class="wsec wr"><h2 class="wh2">Get in early. Here's how.</h2><div class="wctas">${WHY_CTA.map(([b, tag, t], i) => `<div class="wcta${i === 4 ? ' wide' : ''}"><em>${String(i + 1).padStart(2, '0')}</em><div><b>${b}</b>${tag ? `<i class="wtag">${tag}</i>` : ''}<span>${t}</span>${i === 4 ? `<div class="wroles">${WHY_ROLES.map(([r, d]) => `<div><strong>${r}</strong>${r === 'Translation' ? '<i class="wtag">STARTING THIS WEEK</i>' : ''}<small>${d}</small></div>`).join('')}</div>` : ''}</div></div>`).join('')}</div></section>
+  <section class="wsec wr"><p class="wkh">The timeline</p><ol class="wtl">${WHY_TL.map(([d, t, k, x]) => `<li tabindex="0" class="${k === 1 ? 'sb' : k === 2 ? 'go' : ''}"><b>${d}</b><span>${t}</span><p class="wtx">${x}</p></li>`).join('')}</ol></section>
+  <section class="wgo wr"><button type="button" class="pb" data-a="join">GET IN ON IT</button></section>
+  <p class="wmotto">The wrong place for the Right people</p>
+  <div class="pend">${LSC_LINE}</div></div>
+  <div class="pview pjoin"><header class="pmtop"><button type="button" class="pmlogo" data-a="why" aria-label="Back">${LOGO(false)}</button></header>
+  <form class="jf" novalidate><h2 class="wh2">Get in on it.</h2>
+    <label class="jn"><span>Your name</span><input name="name" autocomplete="name" maxlength="80" required></label>
+    <input class="jhp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="jo"><label class="jc"><input type="checkbox" name="translation"><i></i><span><b>Translation programme</b><i class="wtag">STARTING THIS WEEK</i><small>Preliminary batches start this week, as we get our own SOPs and product and other info translated. Paid per batch.</small></span></label>
+      <div class="jl"><p>Which language would you do translation checks in?</p><div class="jchips"></div>
+        <div class="jadd"><input name="lang_in" maxlength="40" placeholder="Type a language" aria-label="Language"><button type="button" class="pb jab">ADD</button></div></div></div>
+    <div class="jo"><label class="jc"><input type="checkbox" name="onboarding"><i></i><span><b>Onboarding</b><small>In the future: set up new bars on the iPad and train their team. Paid per job. Training is provided, and required before you can claim paid jobs.</small></span></label></div>
+    <div class="jo"><label class="jc"><input type="checkbox" name="support"><i></i><span><b>Customer support</b><small>In the future: help bars when something goes wrong, including late nights. Paid per callout. Training is provided, and required before you can claim paid jobs.</small></span></label></div>
+    <div class="jtip"><p>In the meantime, get to know every feature of the app in the tutorials, even the roles and features you won't use yourself. It will make your training for onboarding and customer support much quicker.</p><button type="button" class="pb" data-a="more">GO TO THE TUTORIALS</button></div>
+    <label class="jn"><span>Phone or email (optional)</span><input name="contact" maxlength="120"></label>
+    <label class="jn"><span>Anything else (optional)</span><textarea name="note" rows="3" maxlength="1000"></textarea></label>
+    <p class="jmsg" role="status"></p>
+    <div class="jbtns"><button type="submit" class="pb">SEND</button></div>
+    <div class="jsoon"><button type="button" class="pb" disabled>REFER A BAR<i class="psoon">COMING SOON</i></button><button type="button" class="pb" disabled>REFER A FRIEND<i class="psoon">COMING SOON</i></button></div>
+  </form>
+  <div class="pend">${LSC_LINE}</div></div>`;
+}
+const JOIN_URL = /cafesocietyvalletta\.(com|netlify\.app)$|^localhost$/.test(location.hostname) ? '/.netlify/functions/interest' : 'https://cafesocietyvalletta.com/.netlify/functions/interest';
+function joinWire(){
+  const f = $('.jf', PORTAL); if (!f || f.dataset.w) return; f.dataset.w = 1;
+  const msg = $('.jmsg', f), tr = f.elements.translation, sync = () => f.classList.toggle('jtr', tr.checked);
+  tr.addEventListener('change', sync); sync();
+  const chips = $('.jchips', f), li = f.elements.lang_in, langs = [];
+  const draw = () => { chips.innerHTML = ''; langs.forEach((l, i) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'jchip'; c.textContent = l; c.setAttribute('aria-label', 'Remove ' + l); c.onclick = () => { langs.splice(i, 1); draw(); }; chips.appendChild(c); }); };
+  const add = () => { const v = li.value.trim().replace(/\s+/g, ' '); if (!v) return; v.split(/\s*[,;\/]\s*/).forEach(x => { x = x.slice(0, 40); if (x && langs.length < 12 && !langs.some(y => y.toLowerCase() === x.toLowerCase())) langs.push(x); }); li.value = ''; draw(); li.focus(); };
+  $('.jab', f).onclick = add; li.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+  f._langs = () => { if (li.value.trim()) add(); return langs.slice(); };
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); const E = f.elements, btn = $('[type=submit]', f);
+    const body = { name: E.name.value, website: E.website.value, translation: tr.checked, languages: f._langs(), onboarding: E.onboarding.checked, support: E.support.checked, contact: E.contact.value, note: E.note.value };
+    if (body.name.trim().length < 2) { msg.textContent = 'Add your name.'; E.name.focus(); return; }
+    if (!body.translation && !body.onboarding && !body.support && !body.note.trim()) { msg.textContent = 'Tick at least one.'; return; }
+    btn.disabled = true; msg.textContent = 'Sending…';
+    try { const r = await fetch(JOIN_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error(r.status);
+      f.classList.add('jdone'); msg.textContent = 'Got it. Thanks, ' + body.name.trim().split(/\s+/)[0] + '.';
+    } catch (err) { btn.disabled = false; msg.textContent = 'That didn’t send. Try again, or tell Jake.'; }
+  });
+}
+function whyIn(){
+  const els = $$('.pwhy .wr', PORTAL); if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: PORTAL, threshold: .15 });
+  els.forEach(e => io.observe(e));
+}
 function portal(view){
   document.body.classList.add('portal', 'nosb');
   if (!PORTAL) {
@@ -9875,8 +10232,8 @@ function portal(view){
       <div class="pview pmore">${TOPBAR('home')}
         <div class="pmf"><button type="button" class="pmfb" data-a="manifesto"><span class="pmt"><span class="pm1">MANIFESTO</span><span class="pm2">FROM BEHIND THE BAR</span></span><span class="pmp">${ICON_PLAY}PLAY</span></button></div>
         ${menuHtml()}${LEAD()}
-        <div class="pend"><button type="button" class="pb w" data-a="onboard">SEE THE ONBOARDING PROCESS</button>${LSC_LINE}</div></div>
-      <div class="pview prolev">${TOPBAR('more')}<div class="prbody"></div><div class="pend">${LSC_LINE}</div></div>`;
+        <div class="pend"><div class="pbst">${WHY ? '<button type="button" class="pb" data-a="why">WHAT\'S IN IT FOR YOU</button>' : ''}<button type="button" class="pb w" data-a="onboard">${WHY ? 'SEE HOW THE ONBOARDING PROCESS WORKS' : 'SEE THE ONBOARDING PROCESS'}</button></div>${LSC_LINE}</div></div>
+      <div class="pview prolev">${TOPBAR('more')}<div class="prbody"></div><div class="pend">${LSC_LINE}</div></div>${WHY ? whyHtml() : ''}`;
     document.body.appendChild(PORTAL);
     PORTAL.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
@@ -9893,6 +10250,8 @@ function portal(view){
       else if (a === 'home') pShow('home');
       else if (a === 'manifesto') { PSCROLL = PORTAL.scrollTop; PFROM = 'more'; leavePortal(); playManifesto(); }
       else if (a === 'onboard') playList(['onboard']);
+      else if (a === 'why') { pShow('why'); PORTAL.scrollTop = 0; whyIn(); }
+      else if (a === 'join') { pShow('join'); PORTAL.scrollTop = 0; joinWire(); }
     });
   }
   pShow(view || 'home');
@@ -9900,8 +10259,8 @@ function portal(view){
 function openRole(c){ PROLE = c; $('.prbody', PORTAL).innerHTML = roleHtml(c); pShow('role'); PORTAL.scrollTop = 0; }
 function pShow(v){
   if (v === 'role' && !PROLE) v = 'more';
-  PORTAL.dataset.v = v; PORTAL.hidden = false; document.body.classList.add('portal'); markSeen();
-  history.replaceState(null, '', v === 'more' ? '#more' : v === 'role' ? '#role-' + PROLE.toLowerCase() : location.pathname + location.search);
+  PORTAL.dataset.v = v; PORTAL.hidden = false; document.body.classList.add('portal'); document.body.classList.toggle('pwhyv', v === 'why' || v === 'join'); markSeen();
+  history.replaceState(null, '', v === 'join' ? '#join' : v === 'why' ? '#why' : v === 'more' ? '#more' : v === 'role' ? '#role-' + PROLE.toLowerCase() : location.pathname + location.search);
 }
 function leavePortal(){ if (PORTAL) PORTAL.hidden = true; document.body.classList.remove('portal'); }
 
@@ -9943,7 +10302,7 @@ function playManifesto(){
 }
 window.playManifesto = playManifesto;
 
-home = function(){ const m = /^#role-(\w+)/.exec(location.hash); if (m && PCOLS.includes(m[1].toUpperCase())) { portal('more'); openRole(m[1].toUpperCase()); } else portal(location.hash === '#more' ? 'more' : 'home'); };
+home = function(){ const m = /^#role-(\w+)/.exec(location.hash); if (m && PCOLS.includes(m[1].toUpperCase())) { portal('more'); openRole(m[1].toUpperCase()); } else if (WHY && location.hash === '#why') { portal('why'); whyIn(); } else if (WHY && location.hash === '#join') { portal('join'); joinWire(); } else portal(location.hash === '#more' ? 'more' : 'home'); };
 {
   const _nf = nextFeature;
   nextFeature = function(dir = 1){

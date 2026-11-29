@@ -37,6 +37,8 @@ meetme.html       Meet Me at Society — UNLISTED (noindex, not in nav), served 
 csstaffroom/      STAFF ROOM show (Café Society edition) — UNLISTED (noindex, not in nav), served at /csstaffroom. Built elsewhere
                   (cs_best_case/v3 build.py + strip_pub.py) and copied in as one index.html + img/; <base href="/csstaffroom/">
                   added so img/ paths work with or without the trailing slash. Don't hand-edit; rebuild and replace.
+                  #why = WHAT'S IN IT FOR YOU (staff infographic), #join = 'Get in on it' survey → netlify/functions/interest.mjs →
+                  Coda "Society Nightly Reports" → Staff Interest (same CODA_API_TOKEN as comment.mjs).
 staffroom/        STAFF ROOM show, generic bar edition (sample bar The Copper Fox, owner shown as "Boss") — UNLISTED (noindex),
                   served at /staffroom. Built by cs_best_case/v3/build_sr.py; same copy-in rules as csstaffroom/.
 tip.html          Tip Jar — UNLISTED (noindex, not in nav), served at /tip, for QR codes. Chef's Paper design: frosted pill (€ amount + round TIP), payment marks + Stripe line, "100% goes to the staff"; no box.
