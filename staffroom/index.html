@@ -413,7 +413,7 @@ body.vid .vprog.hov .vlab{opacity:1}
   .slist button.on{color:#fff;font-weight:400}
   .slist button.on i{color:#fff}
 }
-.grainov{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;pointer-events:none;z-index:2147483647;mix-blend-mode:lighten;opacity:.75}
+.grainov{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;pointer-events:none;z-index:2147483647;mix-blend-mode:lighten;opacity:.5}
 @media (prefers-reduced-motion:reduce){.grainov{display:none}}
 
 
@@ -1699,7 +1699,7 @@ document.addEventListener('pointerover', e => { const tk = e.target.closest && e
   if (l) { l.textContent = tk.dataset.s || ''; l.style.left = `clamp(${l.offsetWidth / 2 + 8}px, ${tk.style.left}, calc(100% - ${l.offsetWidth / 2 + 8}px))`; } b.classList.add('hov'); });
 document.addEventListener('pointerout', e => { const tk = e.target.closest && e.target.closest('.vprog .vtick'); if (tk) { const b = $('.vprog'); b && b.classList.remove('hov'); } });
 
-// film-grain overlay, top layer over everything (Chef 29 Nov: Lighten, 75%)
+// film-grain overlay, top layer over everything (Chef 29 Nov: Lighten, 50% since 29 Nov 09:31)
 (function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const v = document.createElement('video'); v.className = 'grainov'; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
   v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
