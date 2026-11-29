@@ -5649,10 +5649,10 @@ FEATURE({ group: 'staff', id: 'st-signup', name: 'Signing up', section: 'First d
   stR('onboard', 1, { step: 'About you', kick: stK('Signing up'), sub: 'Sign in with your Google account.' }, {
     2: ['Type your full name, then your preferred name. Geoffery goes by Geoff.'], 4: ['Pick your pronouns. Birthday and nationality are next.', stW(600)], 5: ['Tap Continue to move on.'], end: [stW(400)] }),
   stR('onboard', 2, { step: 'Contact and ID', kick: stK('Signing up'), sub: 'Your contact details are already filled in. Check them and continue.' }, {
-    1: ['Hold your passport under the camera. It captures itself when it lines up.'], 3: [stW(700)], 4: ['No Maltese ID yet? Say why. Geoff is from outside the EU, so he picks TCN: third-country national, from outside the EU.'],
-    6: [stW(500)], 8: ['Last, a photo of you. It is only kept in your staff file.'], end: [stW(500)] }),
-  stR('onboard', 3, { step: 'Bank', kick: stK('Signing up'), sub: 'Type your IBAN. The app checks it as you go.' }, {
-    2: ['Valid. The bank fills itself in.'], 4: [stW(700)], 5: ['The checklist shows what is done so far.'], end: [stW(600)] }),
+    1: ['Hold your passport under the camera. It captures itself when it lines up.'], 3: [stW(700)], 5: ['No Maltese ID yet? Say why. Geoff is from outside the EU, so he picks TCN: third-country national, from outside the EU.'],
+    6: [stW(5600)], 7: ['Last, a photo of you. It is only kept in your staff file.'], end: [stW(500)] }),
+  stR('onboard', 3, { step: 'Bank', start: 'onb_o8', kick: stK('Signing up'), sub: 'Type your IBAN. The app checks it as you go.' }, {
+    2: ['Valid. The bank fills itself in.'], 4: [stW(700)], 5: ['The checklist shows what is done so far.'], end: [stW(600)]  }, [1, 99]),
   stR('onboard', 4, { step: 'Questions', kick: stK('Signing up'), sub: 'A few honest questions, so we get to know you. There are no wrong answers.' }, {
     1: ['Tap the answer that fits you.'], 2: [stW(500)], 4: [stW(500)], end: [stW(400)] }),
   REST({ step: 'Contract', kick: 'Signing up', title: 'Now your contract', lead: 'You sign on the phone, the same way you would on paper.',
