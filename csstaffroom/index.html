@@ -1032,6 +1032,158 @@ body.pwhyv .topoov,body.pwhyv .grainov,body.pwhyv .topobl{opacity:0!important}
 .pmv .pmi svg{width:11px;height:11px;flex:0 0 11px;fill:currentColor}
 .pmv:hover .pmi,.pmv:focus-visible .pmi{width:11px;opacity:1;margin-right:10px}
 @media (hover:none){.pmv .pmi{width:11px;opacity:1;margin-right:10px}}
+
+
+.ptut{margin:clamp(28px,5svh,56px) 0 clamp(18px,3svh,32px);text-align:center;font-weight:300;font-size:clamp(34px,4.2vw,56px);letter-spacing:.24em;padding-left:.24em;color:#fff}
+
+@media (max-width:700px){
+  .pbtns.pstk{bottom:clamp(96px,14svh,150px);gap:12px}
+  .pbtns.pstk .pb{width:270px;font-size:11px;letter-spacing:.12em;padding:10px 0;white-space:nowrap}
+}
+
+
+.pflash{position:fixed;inset:0;z-index:10050;background:#000;pointer-events:none;transition:opacity .4s ease}
+.pflash.out{opacity:0}
+.pflash b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Outfit,sans-serif;font-weight:160;color:#fff;line-height:1;
+  font-size:min(118svh,150vw);opacity:0;transform:translateX(14vw) scale(1.06)}
+.pflash b.on{opacity:1;transform:translateX(-14vw) scale(1);transition:transform .2s linear}
+.phome .phin>h1,.phome .plsc,.phome .ptag span,.phome .pbtns{transition:filter .7s ease,opacity .7s ease}
+.phome.pi0 .phin>h1,.phome.pi0 .plsc,.phome.pi0 .ptag span,.phome.pi0 .pbtns{filter:blur(14px);opacity:0}
+.phome.pi1 .phin>h1,.phome.pi1 .plsc,.phome.pi2 .ptag .pt1,.phome.pi3 .ptag .pt2,.phome.pi4 .pbtns{filter:none;opacity:1}
+
+@media (max-width:700px){.pcs .ptag span{display:block}}
+
+@media (min-width:701px){.pbtns.pstk .pb{min-width:0;width:400px}}
+.wnums{grid-template-columns:1fr}
+
+.wpay{border-top:1px solid #fff;margin-top:clamp(48px,8svh,90px)!important;padding-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:44px 56px}
+.wpay1{grid-column:1/-1;display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.wbig{font-size:clamp(84px,10vw,150px);font-weight:200;line-height:.85;letter-spacing:-.02em}
+.wpl{max-width:430px;font-size:20px;font-weight:300;line-height:1.35;padding-bottom:8px}
+.wrates{grid-column:1/-1;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.wrate{flex:1 1 220px;border:1px solid #555;padding:22px 24px;display:flex;flex-direction:column;gap:6px;color:#bdbdbd}
+.wrate b{font-size:clamp(48px,5vw,72px);font-weight:200;line-height:1;color:#bdbdbd}
+.wrate em{font-style:normal;font-size:14px;letter-spacing:.06em}
+.wrate small{font-size:15px}
+.wrate.us{border-color:#fff;background:#fff;color:#000}.wrate.us b{color:#000}
+.warr{font-style:normal;font-size:40px;font-weight:200}
+.wsb{display:flex;height:46px;margin-top:14px;border:1px solid #fff}
+.wsb i{display:flex;align-items:center;width:0;overflow:hidden;white-space:nowrap;font-style:normal;font-size:15px;transition:width 1.2s cubic-bezier(.2,.7,.2,1) .3s}
+.wr.in .wsb i{width:var(--w)}
+.wsb i span{padding:0 12px}
+.wsb .r{background:#fff;color:#000}.wsb .bo{background:repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 7px);color:#fff}
+.wsb .bo span{background:#000;padding:2px 6px;margin-left:6px}
+.wsbl{display:flex;justify-content:space-between;gap:16px;margin-top:8px;font-size:14px;color:#bdbdbd}.wsbl span:last-child{text-align:right;max-width:60%}
+.wtips{margin:14px 0 0;font-size:16px;font-weight:300}
+.wch{position:relative;height:220px;margin-top:18px;display:grid;grid-template-columns:repeat(10,1fr);gap:8px;align-items:end;border-bottom:1px solid #fff;padding-bottom:0}
+.wcol{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.wcol i{display:block;height:0;background:#fff;position:relative;transition:height 1.1s cubic-bezier(.2,.7,.2,1) .4s}
+.wr.in .wcol i{height:var(--h)}
+.wcol i b{position:absolute;left:50%;top:-20px;transform:translateX(-50%) rotate(0);font-size:11px;font-weight:400;white-space:nowrap}
+.wcol span{position:absolute;bottom:-24px;left:0;right:0;text-align:center;font-size:13px;color:#bdbdbd}
+.wline{position:absolute;left:-4px;right:-4px;bottom:var(--y);border-top:2px dashed #888;z-index:2;pointer-events:none}
+.wline span{position:absolute;right:0;top:-24px;font-size:13px;color:#bdbdbd;background:#000;padding:0 4px}
+.wmon{padding-bottom:26px}
+.wwk{display:flex;align-items:center;gap:20px;border:1px solid #fff;padding:22px 24px;align-self:start}
+.wwk b{font-size:clamp(48px,5vw,72px);font-weight:200;line-height:1}
+.wwk span{font-size:18px;font-weight:300;line-height:1.35}
+.wpn{font-size:19px;font-weight:300;line-height:1.5;margin:0;align-self:start}
+.wpay .wsm{grid-column:1/-1;margin:0}
+@media (max-width:900px){.wpay{grid-template-columns:1fr;gap:34px}.wpl{font-size:17px}.warr{transform:rotate(90deg);margin:0 auto}.wrates{flex-direction:column;align-items:stretch;gap:12px}.wrate{flex:none}.wcol i b{font-size:9px;top:-16px}.wcol span{font-size:11px}.wch{gap:4px}}
+@media (prefers-reduced-motion:reduce){.wsb i,.wcol i{transition:none}}
+.wlg{display:flex;align-items:center;gap:10px;margin:12px 0 30px;font-size:14px;color:#bdbdbd}.wlg i{width:34px;border-top:2px dashed #888}
+.wline{border-top-color:#777}
+.wcol i b{font-size:13px;top:-21px}
+@media (max-width:900px){.wcol i b{font-size:10px;top:-16px}}
+@media (max-width:700px){.wsb .bo span{display:none}}
+
+.wcmp2{grid-column:1/-1;margin-top:0;gap:16px}.wcmp2 i{height:22px}.wcmp2 em{font-size:16px}
+.wpay .wwk{grid-column:1/-1;justify-self:start}
+.wpay .wpn{grid-column:1/-1;max-width:760px}.wpn p{margin:0 0 16px}
+
+.wbeats{grid-column:1/-1;display:flex;flex-direction:column;gap:clamp(34px,6svh,64px);margin-top:10px}
+.wbeat{max-width:720px;font-size:clamp(19px,1.6vw,23px);font-weight:300;line-height:1.5}
+.wbeat p{margin:0}
+.wbeat.r{align-self:flex-end;text-align:right}
+.pwhy .wbeat.wr.l{transform:translateX(-60px)}.pwhy .wbeat.wr.r{transform:translateX(60px)}
+.pwhy .wbeat.wr.in{transform:none}
+.wbig2{font-weight:500;font-size:1.5em;white-space:nowrap}
+.whalf{margin-top:18px;height:22px;border:1px solid #fff;max-width:520px}
+.whalf i{display:block;height:100%;width:0;background:#fff;transition:width 1.4s cubic-bezier(.2,.7,.2,1) .5s}
+.wr.in .whalf i{width:48%}
+.wpie{margin:14px 0;font-size:clamp(34px,4.4vw,64px);font-weight:200;line-height:1.1;letter-spacing:-.01em}
+.wchip{display:inline-block;border:1px solid #fff;padding:0 10px;margin:3px 0;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.wr.in .wchip{opacity:1;transform:none}
+.wr.in .wchip:nth-of-type(1){transition-delay:.5s}.wr.in .wchip:nth-of-type(2){transition-delay:.8s}.wr.in .wchip:nth-of-type(3){transition-delay:1.1s}
+.wask b{font-weight:500;font-size:1.4em;display:block}
+@media (max-width:700px){.wbeat.r{text-align:left;align-self:stretch}.pwhy .wbeat.wr.l,.pwhy .wbeat.wr.r{transform:translateY(26px)}}
+@media (prefers-reduced-motion:reduce){.whalf i,.wchip{transition:none;opacity:1;transform:none}}
+
+.wchip{opacity:1;transform:none;transition:none}
+.whalf i{width:48%;transition:none}
+
+.whalf{position:relative;margin-bottom:40px}
+.wtgt{position:absolute;top:-8px;bottom:-8px;left:var(--x);border-left:2px dashed #888}
+.wtgt em{position:absolute;top:calc(100% + 6px);left:-1px;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:15px;color:#bdbdbd}
+.whalf i{background:#fff;mix-blend-mode:normal}
+.wtgt{z-index:1}
+.wtgt{border-left:2px solid #fff;mix-blend-mode:difference}.wtgt em{mix-blend-mode:normal}
+.wtgt{mix-blend-mode:normal}.wtgt::before{content:"";position:absolute;left:-2px;top:9px;bottom:9px;border-left:2px solid #000}
+
+.whelp b{display:block;font-weight:200;font-size:clamp(40px,5vw,72px);line-height:1.05;letter-spacing:-.01em;margin-bottom:10px}
+.wh2s{max-width:900px}
+
+.pflash .pfs{position:absolute;top:50%;left:0;white-space:nowrap;font-family:Outfit,sans-serif;font-weight:160;color:#fff;line-height:1;font-size:min(92svh,120vw);
+  transform:translate(100vw,-50%);will-change:transform}
+.pflash.go .pfs{transform:translate(-100%,-50%);transition:transform 1s cubic-bezier(.55,.05,.45,.95)}
+@media (max-width:700px){.pbtns.pstk{bottom:calc(clamp(22px,4svh,40px) + 100px)}}
+
+.wgaps{margin:12px 0 12px;padding:0 0 0 4px;list-style:none;font-size:1.25em;line-height:1.5}
+.wgaps li::before{content:"–";margin-right:14px;color:#bdbdbd}
+
+.wbeat p+p{margin-top:12px}
+.w48l{margin-top:12px!important}
+.w48{display:block;font-weight:200;font-size:clamp(84px,10vw,150px);line-height:.95;margin:4px 0 16px}
+.wbeat .whalf+p{margin-top:0}
+.wbeat .whalf{margin-bottom:48px}
+
+@media (min-width:1000px){.wbeat{max-width:none}.w1l p{white-space:nowrap}}
+@media (min-width:1000px){.wpie{white-space:nowrap;font-size:min(3.6vw,52px)}.wbeat p{white-space:nowrap}}
+@media (min-width:1000px){.wlast p{white-space:normal;max-width:none}}
+
+.wsplit{margin:18px 0 26px;max-width:900px}
+.wsb2{position:relative;display:flex;height:46px;border:1px solid #fff}
+.wsb2>i{display:flex;align-items:center;width:var(--w);font-style:normal;font-size:15px;white-space:nowrap;overflow:hidden}
+.wsb2>i span{padding:0 12px}
+.wsb2 .s1,.wsk .s1{background:#fff;color:#000}
+.wsb2 .s2,.wsk .s2{background:repeating-linear-gradient(45deg,#fff 0 2px,#000 2px 8px);color:#fff}
+.wsb2 .s2 span{background:#000;margin-left:8px;padding:2px 8px}
+.wsb2 .s3,.wsk .s3{background:#555}
+.wsb2 .s4,.wsk .s4{background:#000;box-shadow:inset 0 0 0 2px #fff}
+.wsb2 .wtgt{top:-8px;bottom:-8px}
+.wsk{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:16px;white-space:normal}
+.wsk li{display:flex;align-items:center;gap:10px}
+.wsk li i{display:inline-block;width:18px;height:18px;border:1px solid #fff}
+.w48+p{margin-top:0!important}
+@media (max-width:700px){.wsb2>i span{display:none}}
+.wsk{margin-top:52px}
+.wsb2 .s5,.wsk .s5{background:#999;color:#000}
+.phome .phin>h1,.phome .plsc,.phome .ptag span,.phome .pbtns{transition:filter 1.1s ease,opacity 1.1s ease}
+@media (max-width:700px){.pbtns.pstk{bottom:calc(clamp(22px,4svh,40px) + 140px)}}
+.phome .phin>h1,.phome .plsc,.phome .ptag span,.phome .pbtns{transition:filter .85s ease,opacity .85s ease}
+
+.pmv .pmi svg path[stroke]{fill:none}
+@media (min-width:701px){.pbtns.pstk{margin-top:clamp(70px,13svh,150px);gap:16px}.pbtns.pstk .pb{width:320px;font-size:11px;letter-spacing:.16em;padding:11px 0}}
+.pfr{font-size:.72em;letter-spacing:.14em;margin-left:.2em}
+
+.pmv .pmi{order:2}
+.pmv:hover .pmi,.pmv:focus-visible .pmi{margin-right:0;margin-left:10px}
+@media (hover:none){.pmv .pmi{margin-right:0;margin-left:9px}}
+@media (max-width:700px){.pbtns.pstk .pb{width:236px;font-size:10px;letter-spacing:.12em;padding:9px 0}.pbtns.pstk{gap:10px}.pmv .pmi svg{width:9px;height:9px;flex-basis:9px}}
+@media (max-width:700px){.pcs .phome .phin{padding-top:21svh}}
+
+.pfr{font-size:.72em;letter-spacing:.14em;margin:0 .1em}
+@media (hover:none){.pmv .pmi{width:0;opacity:0;margin:0}}
 </style></head><body>
 <script>
 const SIZES = {"1_Feed": [540, 1174], "1b_Add": [540, 1174], "2_Count": [540, 1174], "3_Part": [540, 1174], "4_Count": [540, 1174], "5a_End": [540, 1174], "5b_All": [540, 1174], "6a_Order": [540, 2435], "6b_Order": [540, 1174], "7_Order": [540, 1165], "A4_Invoice_Caf": [540, 1131], "AC1": [540, 1733], "AC2": [540, 1359], "AC4": [540, 1174], "AC6": [540, 1713], "AC9": [540, 1475], "AG1_Staff": [540, 1214], "AG3": [540, 1178], "AP1_Jake_approvals_table_all": [540, 1551], "Accordion_MESSAGES_open": [540, 1292], "Accordion_TO_DO_open": [540, 1275], "CS10": [540, 1174], "CS1_Your": [540, 1174], "CS2": [540, 1174], "CS3": [540, 1174], "CS4": [540, 1174], "CS5": [540, 1174], "CS6": [540, 1174], "CS7": [540, 1174], "CS8": [540, 1174], "CS9": [540, 1174], "Colour_picker_DARK": [540, 1217], "Colour_picker_LIGHT": [540, 1217], "D1a": [540, 1174], "D1b": [540, 1174], "D1c": [540, 1174], "D2": [540, 1174], "D3": [540, 1174], "D4": [540, 1174], "DO1": [540, 2697], "DO2": [540, 1174], "DW1": [540, 1351], "DW2": [540, 1174], "DW3": [540, 1174], "DW4": [540, 1174], "E1": [540, 1174], "E1b": [540, 1174], "E2": [540, 1436], "E3": [540, 1745], "E4": [540, 1174], "E5": [540, 1174], "HC1": [540, 1191], "HC2": [540, 1174], "HL1": [540, 1174], "IN1_Install": [540, 1174], "IN1_Invoices": [540, 1174], "IN2": [540, 1174], "IN3": [540, 1174], "IN6": [540, 1174], "IN7": [540, 1174], "IR0_Info": [540, 1174], "IR1": [540, 2578], "IR3": [540, 1174], "IR5": [540, 1174], "IR7": [540, 1547], "JA1": [540, 1443], "JA10": [540, 1174], "JA2": [540, 1650], "JA4": [540, 2015], "JA5": [540, 1174], "JA8": [540, 1174], "JA9": [540, 1174], "K1": [540, 1263], "K3": [540, 1174], "K4": [540, 1484], "K5": [540, 1394], "K6": [540, 1436], "LAB0": [540, 1174], "LAB1": [540, 2122], "LAB2": [540, 1599], "LAB3": [540, 1953], "LAB6": [540, 1821], "LG1_Ledger": [540, 1174], "LG2_Ledger": [540, 1174], "LS10": [540, 1174], "LS12": [540, 1174], "LS1_Calendar": [540, 1174], "LS5": [540, 1174], "LS6": [540, 1174], "LS7": [540, 1174], "LU1": [540, 1174], "LV1": [540, 1389], "M1": [540, 1174], "M3": [540, 1174], "M4": [540, 1174], "MM1_Meetings": [540, 1174], "MM1_My": [540, 1174], "MM2": [540, 1455], "MM3": [540, 1346], "MR1": [540, 1174], "MR2": [540, 1174], "MR4": [540, 1174], "MS1": [540, 1174], "MS2": [540, 1174], "MS5": [540, 1174], "MS7": [540, 1174], "MT1": [540, 1174], "MT2": [540, 1174], "MT5": [540, 1174], "NP1": [540, 1174], "O1": [540, 1174], "O2": [540, 1174], "O3": [540, 1174], "O4": [540, 1174], "O5": [540, 1174], "O6": [540, 1174], "O7": [540, 1174], "O8": [540, 1174], "O9": [540, 1174], "OF1": [540, 1174], "OF2": [540, 1174], "P1": [540, 1174], "P2": [540, 1284], "Pop_up_After_YES": [540, 1174], "Pop_up_Announcement": [540, 1174], "Pop_up_Apps_grid": [540, 1424], "Pop_up_IN4": [540, 1174], "Pop_up_Staff_menu": [540, 1217], "R1_Daily": [540, 3240], "R2_Month": [540, 1009], "RM1": [540, 1174], "RM2": [540, 1174], "RM3": [540, 1174], "RM4": [540, 1478], "RO1": [540, 1174], "RO11": [540, 1174], "RO13": [540, 1174], "RO14": [540, 1174], "RO15": [540, 1174], "RO16": [540, 1174], "RO17": [540, 1174], "RO18": [540, 1174], "RO1o": [540, 1174], "RO1w": [540, 1295], "RO2": [540, 1174], "RO20": [540, 1174], "RO2c": [540, 1174], "RO3": [540, 1174], "RO4r": [540, 1174], "RO6r": [540, 1174], "RO7r": [1174, 1116], "RO8": [540, 1174], "RO9r": [540, 1174], "RP1": [540, 1174], "RP2": [540, 1363], "S1_Education": [540, 1174], "S1_SHOP": [540, 1174], "S2_Malta": [540, 1174], "S3_Hospitality": [540, 1165], "S3_Order": [540, 1174], "S4_5": [540, 1174], "S4_Pack": [540, 1174], "S5_Ship": [540, 1174], "S5_What": [540, 2028], "S6_How": [540, 1174], "S7_Concerns": [540, 1174], "S7_Stock": [540, 1174], "S8_Done": [540, 1174], "S9a": [540, 1174], "SC0": [540, 1174], "SC1": [540, 1174], "SC13": [540, 1174], "SC2": [540, 1174], "SC3": [540, 1397], "SC4": [540, 1174], "SC6": [540, 1174], "SC7": [540, 1229], "SC9": [540, 1174], "SD1": [540, 1174], "SF1": [540, 1957], "SF3": [540, 1319], "SK1": [540, 1174], "SK2": [540, 1232], "SK3": [540, 1181], "SK4": [540, 1174], "SK5": [540, 1174], "SK6": [540, 1174], "SOP0": [540, 1272], "SOP3": [540, 2161], "SOP4": [540, 1174], "SOP5": [540, 1244], "SOP6c": [540, 2442], "SOP7c": [540, 2683], "SOP8": [540, 2145], "SR1": [540, 1174], "ST1_Close": [540, 1174], "ST2_Close": [540, 1174], "ST3_Staff": [540, 1174], "ST4_Staff": [540, 1174], "ST5": [540, 1174], "SW10": [540, 1174], "SW3": [540, 1174], "SW4": [540, 1174], "SW5": [540, 1174], "SYS_CALENDAR_4": [540, 1174], "SYS_NOTIFICATIONS_1": [540, 1174], "SYS_NOTIFICATIONS_2": [540, 1174], "SYS_SETTINGS_1": [540, 1746], "SYS_STATES_3": [540, 1174], "SYS_TODO_1": [540, 1196], "SYS_TODO_2": [540, 1174], "T1": [540, 1174], "T2": [540, 1174], "TCN0": [540, 1174], "TCN1": [540, 1174], "TCN10": [540, 1174], "TCN11": [540, 1174], "TCN12": [540, 1174], "TCN13": [540, 1174], "TCN2": [540, 1174], "TCN3": [540, 1174], "TCN4": [540, 1174], "TCN5": [540, 1174], "TCN6": [540, 1174], "TCN7": [540, 1174], "TCN8": [540, 1174], "TCN9": [540, 1174], "TD1": [540, 1174], "TD2": [540, 1174], "TDC1": [540, 1427], "TO1": [540, 1174], "TO2": [540, 1187], "TP1": [540, 1174], "TPO1r": [540, 1408], "TPO2": [540, 1174], "TPO4": [540, 1174], "TPO6": [540, 1174], "TPO7": [540, 1174], "WB1": [540, 1174], "WB2": [540, 1174], "WB4": [540, 1174], "WB5": [540, 1174], "WIRE_Home_3_day": [540, 1217], "WIRE_Pinched_5_day": [540, 1217], "WIRE_Pinched_again": [540, 1174], "LGS0": [540, 1174], "LGS1": [540, 1174], "LGS2": [540, 1174], "LGS3": [540, 1174], "LGS4": [540, 1174], "LGS5": [540, 1174], "LGS6": [540, 1174], "LGS7": [540, 1174], "LGS8": [540, 1174], "LGS9": [540, 1174], "LGS10": [540, 1174], "F_ab_01_not_in_sops": [540, 1169], "F_ab_02_asked": [540, 1169], "F_ab_03_answered": [540, 1169], "F_ab_04_agenda_staff": [540, 1169], "F_ab_05_agenda_added": [540, 1169], "F_ab_06_agenda_manager": [540, 1212], "F_ab_10_close_barney": [540, 1169], "F_ck_01_staff": [540, 1169], "F_ck_02_sent": [540, 1169], "F_ck_03_owner_results": [540, 1169], "F_ir_01_hub": [540, 1169], "F_ir_02_holidays": [540, 1169], "F_ir_03_holidays_full": [540, 2783], "F_ir_04_shipwreck": [540, 1169], "F_ir_05_festas": [540, 1169], "F_ir_06_carnival": [540, 1169], "F_ir_07_ask": [540, 1169], "F_ir_08_answer": [540, 1169], "F_ir_09_not_in_sops": [540, 1169], "F_ir_10_drunk": [540, 1169], "F_ir_11_sop_open": [540, 1169], "F_kg_01_level": [540, 1169], "F_kg_02_dragged": [540, 1169], "F_kg_03_pad": [540, 1169], "F_kg_04_spirit_unchanged": [540, 1169], "F_lc_01_december": [540, 1198], "F_lc_02_january": [540, 1169], "F_lc_03_approved": [540, 1169], "F_mt_01_setup": [540, 1169], "F_mt_02_recording": [540, 1169], "F_mt_03_processing": [540, 1169], "F_mt_04_review": [540, 1379], "F_mt_05_published_owner": [540, 1169], "F_mt_06_staff_nepali": [540, 1169], "F_mt_07_staff_filipino": [540, 1169], "F_mt_08_show_original": [540, 1169], "F_nr_01_close_hub": [540, 1169], "F_nr_02_three_done": [540, 1169], "F_nr_03_voice_ready": [540, 1169], "F_nr_04_recording": [540, 1169], "F_nr_05_ready_to_sign": [540, 1169], "F_nr_06_report_staff": [540, 1169], "F_nr_07_report_manager": [540, 1169], "F_nr_08_report_full": [540, 2254], "F_nr_09_approved": [540, 2602], "F_od_01_dashboard": [540, 1846], "F_par_01_feed_below_par": [540, 1169], "F_par_02_pad_par": [540, 1169], "F_par_03_order_topped_to_par": [540, 3748], "F_ro_01_blank": [540, 1450], "F_ro_02_predicted": [540, 1538], "F_ro_05_edited_saved": [540, 1426], "F_ro_06_copied_last_week": [540, 1567], "F_ro_07_template_applied": [540, 1506], "F_sb_00_apps_tile": [540, 1169], "F_sb_01_feed": [540, 1169], "F_sb_02_feed_full": [540, 3500], "F_sb_03_credit_note": [540, 1169], "F_sb_04_add": [540, 1169], "F_sb_05_add_bad_tag": [540, 1184], "F_sb_06_added": [540, 1169], "F_sb_07_credits_marketing": [540, 1169], "F_sb_08_storage": [540, 1169], "F_sb_09_drive_linked": [540, 1169], "F_sb_10_credited_filter": [540, 1169], "F_sos_00_apps_tile": [540, 1169], "F_sos_01_start": [540, 1169], "F_sos_02_holding": [540, 1169], "F_sos_03_slide_to_send": [540, 1169], "F_sos_04_live_call_now": [540, 1169], "F_sos_05_called": [540, 1169], "F_sos_06_responders": [540, 1169], "F_sos_07_all_clear": [540, 1169], "F_sos_08_incoming": [540, 1169], "F_sos_09_on_my_way": [540, 1169], "F_sos_10_manager_settings": [540, 1253], "F_wn_01_level": [540, 1169], "F_wn_02_dragged": [540, 1169], "F_wn_03_pad": [540, 1169], "MR3": [540, 1174], "CC1_Live_stacked": [540, 1886], "CC2_Edit_feed_order": [540, 1174], "CC5_Playback_from_SD_card": [540, 1174], "CC6_Save_a_clip": [540, 1174], "LC1b_Map_2_Bar": [540, 1174], "LC1c_Map_3_DJ_dance_floor": [540, 1174], "LC2_Light_pop_up": [540, 1174], "LC3_Scenes": [540, 1174], "LC4_Dimming_schedule": [540, 1174], "LC5_LED_panels": [540, 1174], "LC6_Music_sync": [540, 1174], "LC7_LUCHE": [540, 1174], "R2_al_card": [540, 1169], "R2_al_list": [540, 1169], "R2_ax": [540, 1169], "R2_cm_alerts": [540, 1169], "R2_cm_busy": [540, 1169], "R2_cm_buy": [540, 1169], "R2_cm_lic": [540, 1169], "R2_cm_lost": [540, 1169], "R2_cm_shared": [540, 1169], "R2_cm_whatson": [540, 1169], "R2_dk_privev_p": [540, 1174], "R2_dk_workspace_p": [540, 1174], "R2_ht_report": [540, 1169], "R2_ht_survey": [540, 1169], "R2_ht_week": [540, 1169], "R2_mk_plan": [540, 1169], "R2_pe_crew": [540, 1169], "R2_pe_deposit": [540, 1169], "R2_pe_form": [540, 1169], "R2_pe_inbox": [540, 1169], "R2_pe_invoice": [540, 1169], "R2_pe_pnl": [540, 1169], "R2_pe_quote": [540, 1169], "R2_pe_run": [540, 1169], "R2_pf_acts": [540, 1169], "R2_pf_cal": [540, 1169], "R2_pf_dir": [540, 1169], "R2_pf_file": [540, 1169], "R2_pf_invv": [540, 1169], "R2_pf_offerv": [540, 1169], "R2_pf_runv": [540, 1169], "R2_pf_settlev": [540, 1169], "R2_sm_count": [540, 1169], "R2_sm_list": [540, 1169], "R2_sn_angela": [540, 1169], "R2_sn_help": [540, 1169], "R2_sn_hub": [540, 1169], "R2_sn_log": [540, 1169], "R2_sn_refused": [540, 1169], "R2_sn_walk": [540, 1169], "DK_jake_acct": [1440, 900], "DK_jake_dash": [1440, 900], "DK_jake_leavecal": [1440, 900], "DK_jake_music": [1440, 900], "DK_jake_musiccal": [1440, 900], "DK_jake_payslips": [1440, 900], "DK_jake_privev": [1440, 900], "DK_jake_privq": [1440, 900], "DK_jake_roster": [1440, 900], "DK_jake_safelog": [1440, 900], "DK_jake_tips": [1440, 900], "DK_jake_tonight": [1440, 900], "DK_jake_ws": [1440, 900], "DK_mgr_allerg": [1440, 900], "DK_mgr_del": [1440, 900], "DK_mgr_inv": [1440, 900], "DK_mgr_lost": [1440, 900], "DK_mgr_open": [1440, 900], "DK_mgr_roster": [1440, 900], "DK_mgr_safe": [1440, 900], "DK_mgr_stock": [1440, 900], "DK_mgr_ws": [1440, 900], "DK_staff_allerg": [1440, 900], "DK_staff_my": [1440, 900], "DK_staff_open": [1440, 900], "DK_staff_safe": [1440, 900], "DK_staff_timeoff": [1440, 900], "DK_staff_tips": [1440, 900], "DK_staff_ws": [1440, 900], "DK_jake_reports": [1440, 900], "DK_jake_reports2": [1440, 900], "F_bl_01_board_blasts": [540, 1169], "F_bl_03_safety_blurred": [540, 1169], "F_bl_04_private_reply": [540, 1331], "F_bl_06_new_warning": [540, 1169], "F_bl_10_shitpost_feed": [540, 2307], "F_bl_13_tonight_list": [540, 1169], "F_bl_16_banner_tapped_opens": [540, 1169], "F_bl_00_apps_tile": [540, 1169], "appb_sick_cam": [540, 1174], "day_cal_event": [540, 1174], "ex_signin": [540, 1174], "ex_wb2": [540, 1174], "l2_apps0": [540, 1169], "l2_apps1": [540, 1169], "l2_bl0": [540, 1199], "l2_bl1": [540, 1169], "l2_cal0": [540, 1169], "l2_cal1": [540, 1169], "l2_cal2": [540, 1169], "l2_dir0": [540, 1169], "l2_dir1": [540, 1318], "l2_dl0": [540, 1169], "l2_dl1": [540, 1169], "l2_gigs0": [540, 1169], "l2_gigs1": [540, 1169], "l2_inv0": [540, 1169], "l2_inv1": [540, 1275], "l2_learn0": [540, 1169], "l2_learn1": [540, 1169], "l2_legal0": [540, 1529], "l2_legal1": [540, 1169], "l2_msg0": [540, 1169], "l2_msg1": [540, 1169], "l2_pay0": [540, 1338], "l2_pay1": [540, 1274], "l2_permit0": [540, 1169], "l2_permit1": [540, 1169], "l2_pool0": [540, 1169], "l2_pool1": [540, 1169], "l2_roster0": [540, 1405], "l2_roster1": [540, 1405], "l2_safe0": [540, 1169], "l2_safe1": [540, 1169], "l2_safe2": [540, 1169], "l2_sos0": [540, 1169], "l2_sos1": [540, 1169], "l2_todo0": [540, 1169], "l2_todo1": [540, 1169], "l2_wo0": [540, 1340], "l2_wo1": [540, 1911], "l2_wo2": [540, 1169], "lap_jake_reports": [1440, 1665], "lite_act": [540, 1184], "lite_addevent": [540, 1174], "lite_bm_breathe": [540, 1169], "lite_bm_breathe2": [540, 1169], "lite_bm_cope1": [540, 1169], "lite_bm_cope2": [540, 1169], "lite_bm_cope3": [540, 1169], "lite_bm_gcost": [540, 1169], "lite_bm_hub": [540, 1202], "lite_bm_numbers": [540, 1169], "lite_bm_support": [540, 1178], "lite_bm_tank0": [540, 1169], "lite_bm_tank1": [540, 1169], "lite_dir": [540, 1169], "lite_event": [540, 1169], "lite_gh_after": [540, 1169], "lite_gh_cab": [540, 1169], "lite_gh_home": [540, 1322], "lite_gigs": [540, 1169], "lite_gigs2": [540, 1169], "lite_home": [540, 1169], "lite_invmake": [540, 1169], "lite_invoice": [540, 1169], "lite_offer": [540, 1169], "lite_promote": [540, 1169], "lite_tp_picked": [540, 1169], "lite_tp_post": [540, 1169], "lite_tp_replies": [540, 1169], "lite_tp_search": [540, 1169], "lite_whatson": [540, 1315], "lite_whatson2": [540, 1315], "lsc_h": [700, 141], "lsc_stack": [802, 900], "lv_hl1": [540, 1174], "lv_lv1": [540, 1389], "lv_sw5": [540, 1174], "manager_fix": [540, 1174], "manager_lap_hours": [1440, 900], "manager_lap_leave": [1440, 900], "manager_lap_music": [1440, 900], "manager_lap_open": [1440, 900], "manager_lap_order": [1440, 900], "manager_lap_privev": [1440, 900], "manager_lap_privq": [1440, 900], "manager_music_ask": [540, 1174], "manager_oks": [540, 1174], "manager_self": [540, 1174], "manager_social_night": [540, 1174], "manager_social_post": [540, 1174], "manager_tipsblock": [540, 1174], "menu_M2": [540, 1174], "menu_si1": [540, 1174], "menu_si2": [540, 1174], "menu_tab": [540, 1376], "menu_tp1": [540, 1174], "net_bk1": [540, 1286], "net_bk2": [540, 1365], "net_bk_add": [540, 1169], "net_bk_answers": [540, 1169], "net_bk_door": [540, 1169], "net_bk_guest": [540, 1396], "net_bk_inbox": [540, 1169], "net_bk_inc": [540, 1169], "net_bk_lists": [540, 1169], "net_bk_page": [540, 1864], "net_bk_reviews": [540, 1169], "net_br1": [540, 1169], "net_brhome": [540, 2053], "net_bz1": [540, 1169], "net_bz2": [540, 1197], "net_bz3": [540, 1169], "net_bz5": [540, 1169], "net_cp1": [540, 1169], "net_cp2": [540, 1169], "net_cp3": [540, 1169], "net_kt": [540, 1169], "net_kt_label": [540, 1169], "net_kt_temp": [540, 1169], "net_kt_temp2": [540, 1169], "net_kt_temp3": [540, 1169], "net_kt_temps": [540, 1169], "net_kt_temps2": [540, 1169], "net_kt_waste": [540, 1169], "net_mk_day": [540, 1169], "net_promo": [540, 1169], "og_logo_blue": [565, 800], "onb_cs1": [540, 1174], "onb_cs3": [540, 1174], "onb_cs4": [540, 1174], "onb_o2": [540, 1174], "onb_o5": [540, 1174], "onb_o8": [540, 1174], "onb_o9": [540, 1174], "onb_s1": [540, 1174], "onb_s2": [540, 1174], "onb_s4": [540, 1174], "portal_ipad": [3000, 4194], "portal_thumbs": [4200, 2611]};
@@ -1942,9 +2094,10 @@ document.addEventListener('pointerout', e => { const tk = e.target.closest && e.
   function place(c, W, H, t){
     // cover-fit the 16:9 clip, then a slow zoom (1.05 to 1.45) and a wandering pan that never shows an edge
     const vr = 16 / 9, base = Math.max(W / (H * vr), 1) , bw = Math.max(W, H * vr), bh = bw / vr;
-    const s = 1.25 + 0.2 * Math.sin(t * 2 * Math.PI / 47);
+    
+    const s = 1.18 + 0.07 * Math.sin(t * 2 * Math.PI / 90);
     const w = bw * s, h = bh * s, mx = (w - W) / 2, my = (h - H) / 2;
-    const x = -mx + mx * Math.sin(t * 2 * Math.PI / 61), y = -my + my * Math.sin(t * 2 * Math.PI / 53 + 1);
+    const x = -mx + mx * 0.08 * Math.sin(t * 2 * Math.PI / 131), y = -my + my * 0.08 * Math.sin(t * 2 * Math.PI / 113 + 1);
     c.drawImage(v, x, y, w, h); return base;
   }
   // soft-edged cut-out so the lifted item has no hard box around it
@@ -10137,7 +10290,7 @@ const mSec = (key, name, groups, extra) => { const ids = groups.flatMap(([, cs])
 function menuHtml(){
   const nh = START.map(cardOf).filter(Boolean);
   return `<div class="pmenu">${nh.length ? mSec('new', 'NEW HIRE', [['', nh]], '') : ''}${
-    PCOLS.map(c => mSec(c, c, groupsOf(c), '')).join('')}</div>`;
+    PCOLS.map(c => mSec(c, c, groupsOf(c), '')).join('')}${WHY && FEATURES.some(f => f.id === 'onboard') ? mSec('onboard', 'NEW BAR ONBOARDING', [['', [['onboard', 'Onboarding a new bar', 'The ambassador sits down with a new bar on an iPad and sets it up, using only settings already checked against the law.']]]], '') : ''}</div>`;
 }
 const LEAD = () => window.LEAD_MORE ? `<div class="plead"><h3>Want STAFF ROOM™ at your bar?</h3>${PILOT_OFFER}${tmmBtn('pilot-more', 'w')}</div>` : '';
 let SEEN = new Set();
@@ -10164,41 +10317,49 @@ const WHY_PTS = [['Bartenders trust bartenders.', 'It\'s founded, built, led, se
   ['It plays by the rules.', 'Built to Maltese and EU law. It makes red tape easier and never goes around it, so owners can trust it.'],
   ['It\'s ours, and it\'s independent.', 'Made in Valletta by the people who run the bar, and open to every bar, whoever they buy their drinks from.']];
 const WHY_CTA = [['Learn the app inside and out.', '', 'Start with the tutorial page, then try every part of the app in the sandbox from 24 December. Go beyond your own role: the manager and owner sides, the features we don\'t use (reservations, door counter, promoters) and the LITE tools (check your payslip, track your permit, link your roster, add your bar to the locals price directory). When other bars join, you\'ll be the one who can explain it all.'],
-  ['Help recruit the pilot bars.', 'REWARD', 'We need about 10 bars to join from March. Know an owner or manager who\'d be a good fit? Introduce them to Jake. There will be a reward for every pilot bar that joins through you, and another if that bar stays on as a paying bar after the pilot.'],
-  ['Promote STAFF ROOM™ LITE.', 'REWARD IN THE WORKS', 'The free app for everyone in hospitality opens in beta in February. Get your friends and colleagues across the scene on it. Every LITE user is someone who can ask their boss about the paid app. A reward for LITE referrals is in the works.'],
-  ['Refer paying bars, again and again.', 'ONGOING REWARD', 'After the pilot, every bar you bring in that signs up and pays earns you a reward. It keeps going, with no limit on how many bars you can refer.'],
+  ['Help recruit the pilot bars.', 'COMMISSION', 'We need about 10 bars to join from March. Know an owner or manager who\'d be a good fit? Introduce them to Jake. There will be a commission for every pilot bar that joins through you, and another if that bar stays on as a paying bar after the pilot.'],
+  ['Promote STAFF ROOM™ LITE.', 'INCENTIVE', 'The free app for everyone in hospitality opens in beta in February. Get your friends and colleagues across the scene on it. Every LITE user is someone who can ask their boss about the paid app. A commission for LITE referrals is in the works.'],
+  ['Refer paying bars, again and again.', 'COMMISSION', 'After the pilot, every bar you bring in that signs up and pays earns you a commission. It keeps going, with no limit on how many bars you can refer.'],
   ['Paid team roles, coming soon.', 'PAID', 'Paid work around your shifts, open to our team first:']];
 const WHY_ROLES = [['Translation', 'Check the app in a language you speak. Paid per batch, about €6.'], ['Onboarding', 'Set up new bars on the iPad and train their team. Paid per job. Training is provided, and required before you can claim paid jobs.'], ['Tech support', 'Help bars when something goes wrong, including late nights. Paid per callout. Training is provided, and required before you can claim paid jobs.']];
 
-const WHY_TL = [['24 Dec', 'The app opens as a sandbox. Try everything, nothing counts.', 1, 'Play with every part of it, not just your own role: the manager and owner sides, the features we don\'t use and the LITE tools. Anything that breaks or reads wrong, tell us, so it\'s fixed before it counts. The better you know it, the more you can earn onboarding and supporting other bars later.'],
+const WHY_TL = [['This week', 'Translation of the core app interface begins.', 0, 'We need our own SOPs, product details, event and landmark information, and venue details, as well as the infrastructure of the app translated as soon as possible, so we will be starting translation batches this week. Fill out the survey below to sign up.'],
+  ['24 Dec', 'The app opens as a sandbox. Try everything, nothing counts.', 1, 'Play with every part of it, not just your own role: the manager and owner sides, the features we don\'t use and the LITE tools. Anything that breaks or reads wrong, tell us, so it\'s fixed before it counts. The better you know it, the more you can earn onboarding and supporting other bars later.'],
   ['27 Dec', 'Staff meeting: we onboard together, still in the sandbox.', 1, 'Bring your phone, your ID and your bank details. Signing up takes about fifteen minutes, and we do it side by side so nobody gets stuck. It\'s also the moment to say which of the side work you\'re up for.'],
   ['1 Jan, 10:00', 'Sandbox closes, test data wiped. Café Society goes live.', 2, 'From here your roster, clock-ins, tips and pay run in STAFF ROOM™. Every shift we run on it is the proof we show the pilot bars in March, so using it properly is the biggest help there is.'],
-  ['February', 'STAFF ROOM™ LITE beta released.', 0, 'The free app for everyone in hospitality. Get your friends and colleagues across the scene on it: every LITE user is someone who can ask their boss about the paid app. A reward for LITE referrals is in the works.'],
-  ['March', 'Pilot bars join, two or three a week.', 0, 'Know an owner or manager who\'d be a good fit? Introduce them to Jake. There\'s a reward for every pilot bar that joins through you, and another if it stays on as a paying bar. Onboarding their teams on the iPad is paid per job.'],
+  ['February', 'STAFF ROOM™ LITE beta released.', 0, 'The free app for everyone in hospitality. Get your friends and colleagues across the scene on it: every LITE user is someone who can ask their boss about the paid app. A commission for LITE referrals is in the works.'],
+  ['March', 'Pilot bars join, two or three a week.', 0, 'Know an owner or manager who\'d be a good fit? Introduce them to Jake. There\'s a commission for every pilot bar that joins through you, and another if it stays on as a paying bar. Onboarding their teams on the iPad is paid per job.'],
   ['April', 'All pilot bars live.', 0, 'More bars on the app means more paid side work: tech support callouts, including late nights, paid per callout, and translation batches, paid about €6 each.'],
-  ['Summer', 'Open to every bar.', 0, 'Every bar you bring in that signs up and pays earns you a reward, with no limit on how many. The more bars join, the more work there is for people in the trade.']];
+  ['Summer', 'Open to every bar.', 0, 'Every bar you bring in that signs up and pays earns you a commission, with no limit on how many. The more bars join, the more work there is for people in the trade.']];
 function whyHtml(){
   const max = 230, pc = v => (v / max * 100).toFixed(1) + '%';
   const bar = ([t, v, l]) => `<li class="wbr${v ? '' : ' q'}"><span class="wbl">${t}</span><span class="wbt">${Array.isArray(v) ? `<i style="width:${pc(v[0])}"></i><i class="rg" style="width:${pc(v[1] - v[0])}"></i>` : v ? `<i style="width:${pc(v)}"></i>` : '<i class="qs"></i>'}</span><b>${l}</b></li>`;
-  const loop = ['Every bar that pays', 'funds tools, support and paid work', 'for people in the trade', 'Everyone those tools help brings the next bar in'];
+  const loop = ['Every bar that pays', 'funds tools, support and paid work', 'for people in the trade', 'Free users make the whole network stronger, and that brings in more paying bars'];
   return `<div class="pview pwhy"><header class="pmtop"><button type="button" class="pmlogo" data-a="home" aria-label="Back to the start">${LOGO(false)}</button></header>
-  <section class="wh wr"><p class="wk">For the Café Society + Oyster Grotto team · Nov 2026</p><h2>Made by bartenders.<br><b>Built to change how bars work.</b></h2>
-    <p class="wl">STAFF ROOM™ starts with us on 1 January 2027. Then it goes to other bars in Valletta, then Malta, then other cities. Here's why we think it will work, and how you can be part of it from the start.</p>
-    <div class="wpath" aria-hidden="true"><span>Café Society</span><span>Valletta</span><span>Malta</span><span>other cities</span></div></section>
-  <section class="wnums wr">
-    <div class="wn"><b>+31%</b><span>more than Malta’s hospitality’s average earned per hour by our staff members this year</span>
-      <div class="wcmp"><div><i style="--w:76.3%"></i><em>Malta’s hospitality’s average</em></div><div class="us"><i style="--w:100%"></i><em>our staff members</em></div></div></div>
-    <div class="wn"><b>1 Jan</b><span>Café Society runs on STAFF ROOM™.<br>LITE beta in February</span></div>
-    <div class="wn"><b>March</b><span>the first pilot bars outside Café Society join. You can help bring them in</span></div></section>
-  <section class="wsec wr"><p class="wkh">Why it will work</p><div class="wpts">${WHY_PTS.map(([b, t], i) => `<div class="wpt${i === 1 ? ' wide' : ''}"><em>${String(i + 1).padStart(2, '0')}</em><b>${b}</b><span>${t}</span>${i === 1 ? `<ol class="wloop" aria-hidden="true">${loop.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}</div>`).join('')}</div></section>
-  <section class="wsec wr"><p class="wkh">One app instead of a stack of subscriptions</p>
+  <section class="wh wr"><h2>Made by bartenders.<br><b>Built to change how bars work.</b></h2>
+    <p class="wl">STAFF ROOM™ is one app that runs the whole bar: rosters, hours, tips, stock, contracts, training and more, for owners, managers and staff. It grew out of the systems we've been building at Café Society since January 2025, when we started turning spreadsheets and scattered SOPs into our own. We go live on it first. Then it opens to other bars in Valletta, across Malta, and in other cities.</p></section>
+  <section class="wpay wr">
+    <div class="wpay1"><b class="wbig">+31%</b><span class="wpl">more than Malta’s hospitality’s average earned per hour by our staff members this year</span></div>
+    <div class="wcmp wcmp2"><div><i style="--w:76.3%"></i><em>Malta’s hospitality average</em></div><div class="us"><i style="--w:100%"></i><em>our staff members, on average</em></div></div>
+    <div class="wwk"><b>€109</b><span>more on a 40-hour week than the average, before tips.</span></div>
+    <div class="wbeats">
+      <div class="wbeat l w1l"><p>We practice what we preach in advocating for higher pay for hospitality staff,</p><p class="w48l">However, our labour costs so far in 2026 have been</p><b class="w48">48%</b><p>of sales excluding VAT</p><div class="wsplit"><div class="wsb2"><i class="s1" style="--w:48%"><span>labour 48%</span></i><i class="s2" style="--w:33%"><span>stock 33%</span></i><i class="s3" style="--w:16%"></i><i class="s4" style="--w:3%"></i><span class="wtgt" style="--x:30%"><em>usual labour target, about 30%</em></span></div>
+<ul class="wsk"><li><i class="s1"></i>labour, 48%</li><li><i class="s2"></i>stock, 33%</li><li><i class="s3"></i>rent and overheads, about 16%</li><li><i class="s4"></i>profit, about 3%</li></ul></div><p>It's something a director or manager of a different company would be fired for,</p><p>and our record sales this year are the only thing that kept us above water</p></div>
+      <div class="wbeat r"><p>But the mantra of this business since the founders has been</p><blockquote class="wpie">"the bigger the pie, the bigger the pieces",</blockquote><p>so we wear it like a badge of honour.</p></div>
+      <div class="wbeat l"><p>So instead of driving that labour number down to where it should be, instead we aim to tighten up the</p><ul class="wgaps"><li>gaps in communication,</li><li>disorganisation,</li><li>and accounting,</li></ul><p>where too much of the pie is getting thrown away.</p></div>
+      <div class="wbeat r whelp"><p><b>We need your help, though,</b> and this app contains all the tools you need to do your part.</p></div>
+      <div class="wbeat l wlast"><p>STAFF ROOM is how all these various tools we have been testing come together to run a tight ship. And we've built this in a way that it can be taken to any other bar to solve the same problems for them that we have faced ourselves, give an immediate support network for new bar owners, and build the hospitality community at the same time.</p></div>
+    </div>
+  </section>
+  <section class="wsec wr"><h2 class="wh2">Why it will work</h2><div class="wpts">${WHY_PTS.map(([b, t], i) => `<div class="wpt${i === 1 ? ' wide' : ''}"><em>${String(i + 1).padStart(2, '0')}</em><b>${b}</b><span>${t}</span>${i === 1 ? `<ol class="wloop" aria-hidden="true">${loop.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}</div>`).join('')}</div></section>
+  <section class="wsec wr"><h2 class="wh2 wh2s">The tech stack it feels like you need these days to run a bar:</h2>
     <div class="wstack"><div><ul class="wbars">${WHY_STACK.map(bar).join('')}</ul><div class="wtot"><span>A bar can pay up to, every month</span><b>€650+</b></div>
       <p class="wsm">Public list prices for one venue, checked 28 Nov 2026, converted roughly to euro, before VAT. "+" = training priced on request.</p></div>
     <div class="wvs"><b>STAFF ROOM™ does all of that, in one app,<br>for a shit ton less.</b><span>Final prices are being set now.</span></div></div></section>
   <section class="wsec wr"><h2 class="wh2">Get in early. Here's how.</h2><div class="wctas">${WHY_CTA.map(([b, tag, t], i) => `<div class="wcta${i === 4 ? ' wide' : ''}"><em>${String(i + 1).padStart(2, '0')}</em><div><b>${b}</b>${tag ? `<i class="wtag">${tag}</i>` : ''}<span>${t}</span>${i === 4 ? `<div class="wroles">${WHY_ROLES.map(([r, d]) => `<div><strong>${r}</strong>${r === 'Translation' ? '<i class="wtag">STARTING THIS WEEK</i>' : ''}<small>${d}</small></div>`).join('')}</div>` : ''}</div></div>`).join('')}</div></section>
   <section class="wsec wr"><p class="wkh">The timeline</p><ol class="wtl">${WHY_TL.map(([d, t, k, x]) => `<li tabindex="0" class="${k === 1 ? 'sb' : k === 2 ? 'go' : ''}"><b>${d}</b><span>${t}</span><p class="wtx">${x}</p></li>`).join('')}</ol></section>
   <section class="wgo wr"><button type="button" class="pb" data-a="join">GET IN ON IT</button></section>
-  <p class="wmotto">The wrong place for the Right people</p>
+  <p class="wmotto">The app for the wrong place for the Right people</p>
   <div class="pend">${LSC_LINE}</div></div>
   <div class="pview pjoin"><header class="pmtop"><button type="button" class="pmlogo" data-a="why" aria-label="Back">${LOGO(false)}</button></header>
   <form class="jf" novalidate><h2 class="wh2">Get in on it.</h2>
@@ -10248,14 +10409,14 @@ function whyIn(){
 function portal(view){
   document.body.classList.add('portal', 'nosb');
   if (!PORTAL) {
-    PORTAL = document.createElement('div'); PORTAL.className = 'prtl';
+    PORTAL = document.createElement('div'); PORTAL.className = WHY ? 'prtl pcs' : 'prtl';
     PORTAL.innerHTML = `
-      <div class="pview phome"><div class="phin"><h1>${LOGO(false)}</h1><p class="ptag">out of the group chat. into the community.</p>
-        ${WHY ? `<div class="pbtns pstk"><button type="button" class="pb" data-a="why">WHAT'S IN IT FOR YOU</button><button type="button" class="pb pmv" data-a="manifesto" aria-label="Manifesto, play the video"><i class="pmi">${ICON_PLAY}</i><span>MANIFESTO</span></button><button type="button" class="pb" data-a="more">TUTORIALS</button></div>` : `<div class="pbtns"><button type="button" class="pb w" data-a="intro">${ICON_PLAY}<span>PLAY INTRO</span></button><button type="button" class="pb" data-a="more">SHOW ME MORE</button></div>`}</div>${LSC_LINE}</div>
+      <div class="pview phome"><div class="phin"><h1>${LOGO(false)}</h1><p class="ptag"><span class="pt1">out of the group chat.</span> <span class="pt2">into the community.</span></p>
+        ${WHY ? `<div class="pbtns pstk"><button type="button" class="pb pmv" data-a="why"><i class="pmi"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i><span>WHAT'S IN IT FOR YOU</span></button><button type="button" class="pb pmv" data-a="manifesto" aria-label="Manifesto from behind the bar, play the video"><i class="pmi">${ICON_PLAY}</i><span>MANIFESTO <small class="pfr">FROM</small> BEHIND THE BAR</span></button><button type="button" class="pb pmv" data-a="more"><i class="pmi"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i><span>FEATURE TUTORIALS</span></button></div>` : `<div class="pbtns"><button type="button" class="pb w" data-a="intro">${ICON_PLAY}<span>PLAY INTRO</span></button><button type="button" class="pb" data-a="more">SHOW ME MORE</button></div>`}</div>${LSC_LINE}</div>
       <div class="pview pmore">${TOPBAR('home')}
-        ${WHY ? '<div class="pmf0"></div>' : `<div class="pmf"><button type="button" class="pmfb" data-a="manifesto"><span class="pmt"><span class="pm1">MANIFESTO</span><span class="pm2">FROM BEHIND THE BAR</span></span><span class="pmp">${ICON_PLAY}PLAY</span></button></div>`}
+        ${WHY ? '<h1 class="ptut">FEATURE TUTORIALS</h1>' : `<div class="pmf"><button type="button" class="pmfb" data-a="manifesto"><span class="pmt"><span class="pm1">MANIFESTO</span><span class="pm2">FROM BEHIND THE BAR</span></span><span class="pmp">${ICON_PLAY}PLAY</span></button></div>`}
         ${menuHtml()}${LEAD()}
-        <div class="pend"><div class="pbst"><button type="button" class="pb w" data-a="onboard">${WHY ? 'SEE HOW THE ONBOARDING PROCESS WORKS' : 'SEE THE ONBOARDING PROCESS'}</button></div>${LSC_LINE}</div></div>
+        <div class="pend">${WHY ? '' : '<div class="pbst"><button type="button" class="pb w" data-a="onboard">SEE THE ONBOARDING PROCESS</button></div>'}${LSC_LINE}</div></div>
       <div class="pview prolev">${TOPBAR('more')}<div class="prbody"></div><div class="pend">${LSC_LINE}</div></div>${WHY ? whyHtml() : ''}`;
     document.body.appendChild(PORTAL);
     PORTAL.addEventListener('click', e => {
@@ -10325,7 +10486,7 @@ function playManifesto(){
 }
 window.playManifesto = playManifesto;
 
-home = function(){ const m = /^#role-(\w+)/.exec(location.hash); if (m && PCOLS.includes(m[1].toUpperCase())) { portal('more'); openRole(m[1].toUpperCase()); } else if (WHY && location.hash === '#why') { portal('why'); whyIn(); } else if (WHY && location.hash === '#join') { portal('join'); joinWire(); } else portal(location.hash === '#more' ? 'more' : 'home'); };
+home = function(){ const m = /^#role-(\w+)/.exec(location.hash); if (m && PCOLS.includes(m[1].toUpperCase())) { portal('more'); openRole(m[1].toUpperCase()); } else if (WHY && location.hash === '#why') { portal('why'); whyIn(); } else if (WHY && location.hash === '#join') { portal('join'); joinWire(); } else { const h = location.hash === '#more' ? 'more' : 'home'; portal(h); if (h === 'home') pIntro(); } };
 {
   const _nf = nextFeature;
   nextFeature = function(dir = 1){
@@ -10405,6 +10566,25 @@ function nextName(){
 
 
 { const _g4 = goTo; goTo = function(){ document.querySelectorAll('.kb').forEach(k => k.parentNode && k.parentNode.removeChild(k)); return _g4.apply(this, arguments); }; }
+
+
+let PINTRO_DONE = false;
+function pIntro(){
+  if (!WHY || PINTRO_DONE || !PORTAL) return; PINTRO_DONE = true;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const H = $('.phome', PORTAL); H.classList.add('pi0');
+  
+  const T = [], at = (ms, fn) => T.push(setTimeout(fn, ms));
+  at(200, () => H.classList.add('pi1'));
+  at(1100, () => H.classList.add('pi2'));
+  at(1850, () => H.classList.add('pi3'));
+  at(2650, () => H.classList.add('pi4'));
+  at(3700, () => H.classList.remove('pi0', 'pi1', 'pi2', 'pi3', 'pi4'));
+  
+  const skip = () => { T.forEach(clearTimeout); H.classList.remove('pi0', 'pi1', 'pi2', 'pi3', 'pi4'); removeEventListener('pointerdown', skip, true); removeEventListener('keydown', skip, true); };
+  addEventListener('pointerdown', skip, true); addEventListener('keydown', skip, true);
+  at(3700, () => { removeEventListener('pointerdown', skip, true); removeEventListener('keydown', skip, true); });
+}
 
 boot();
 </script></body></html>
