@@ -424,6 +424,7 @@ body.ov-off .topoov,body.ov-off .grainov,body.ov-off .topobl{opacity:0!important
 .topobl{opacity:.23}
 
 
+
 body.nosb{--sbw:0px}
 body.nosb .side,body.nosb .scrim,body.nosb .menu,body.nosb .mct{display:none!important}
 .prtl{position:fixed;inset:0;z-index:90;background:#000;color:#fff;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
@@ -920,7 +921,7 @@ body:not(.playing) .pallb,body.vid .pallb{display:none}
 .wask b{font-weight:500;font-size:clamp(26px,3vw,38px);white-space:nowrap}
 .wask span{font-weight:400;font-size:17px;line-height:1.45;max-width:520px}
 .wmotto{text-align:center;margin:60px 0 0;font-weight:200;font-size:22px;letter-spacing:.04em;color:#e6e6e6}
-body.pwhyv .topoov,body.pwhyv .grainov,body.pwhyv .topobl{opacity:0!important}
+
 @media (max-width:1000px){
   .wpts{grid-template-columns:1fr 1fr}
   .wstack{grid-template-columns:1fr}
@@ -2230,7 +2231,7 @@ document.addEventListener('pointerout', e => { const tk = e.target.closest && e.
     requestAnimationFrame(frame);
     if (v.readyState < 2) return;
     // trim only: the overlay lives on the landing and menu pages, never over a tutorial, its captions or screenshots
-    if (!document.body.classList.contains('portal') || document.body.classList.contains('pwhyv')) { if (on) { on = false; document.body.classList.add('ov-off'); } return; }
+    if (!document.body.classList.contains('portal') && !document.querySelector('.slide.on:not(.out) .intro')) {     if (on) { on = false; document.body.classList.add('ov-off'); } return; }
     if (!on) { on = true; document.body.classList.remove('ov-off'); }
     const W = innerWidth, H = innerHeight;
     const now = performance.now(); if (now - shotsAt > 800) { shotsAt = now; shots = [...document.querySelectorAll('img,video:not([aria-hidden]),picture')].filter(e => e.offsetParent || e.getClientRects().length); }
