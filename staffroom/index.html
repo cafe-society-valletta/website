@@ -869,6 +869,7 @@ body:not(.playing) .pallb,body.vid .pallb{display:none}
 .wpt b{font-weight:500;font-size:20px;line-height:1.25}
 .wpt span{font-weight:300;font-size:16px;line-height:1.5;color:#d6d6d6}
 .wpt.wide{grid-column:span 2}
+.pgen .wpts .wpt.wide:nth-child(7){grid-column:1/-1}
 .wloop{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:34px 54px;position:relative;counter-reset:l}
 .wloop li{position:relative;border:1px solid #fff;padding:16px 16px;min-height:86px;display:flex;align-items:center;font-size:16px;line-height:1.35;font-weight:300}
 .wloop li:nth-child(1){grid-area:1/1}.wloop li:nth-child(2){grid-area:1/2}.wloop li:nth-child(3){grid-area:2/2}.wloop li:nth-child(4){grid-area:2/1}
@@ -10490,9 +10491,10 @@ function joinWire(){
 const GEN_CARDS = [['It\'s proven here first.', 'We\'ve been coding and testing each of these tools at Café Society by hand for almost two years, and they are based off of systems honed for over a decade. So the methods are proven and results speak for themselves.'],
   ['It plays by the rules. It KNOWS the rules.', 'Built to Maltese and EU law. It makes red tape easier, and doesn\'t go around it. Track deadlines, collect documents, and provide the transparency your staff deserve.'],
   ['It\'s ours, and it\'s independent.', 'Built in Valletta by the very same bartenders who have been serving you for years, soon to be open to every bar, every bartender, every hospitality professional in Malta.'],
-  ['Tech support, at all hours.', 'Subcontracted to working bartenders. No overhead, and help at all hours of the night from someone who knows what a 3 am close looks like.'],
-  ['Onboarding, by bartenders.', 'Working bartenders set your bar up and train your team, freelance. Every one of them goes through our training course first, legal side included. No overhead.'],
-  ['STAFF ROOM™ in your language, translated by your peers', 'Working bartenders translate the app, paid per batch, so it\'s extra side income for them and your whole team can use it in their own language.']];
+  ['Tech support, at all hours.', 'Paid per callout to working bartenders. No overhead, and help at all hours of the night from someone who knows what a 3 am close looks like.'],
+  ['Onboarding, by bartenders.', 'Working bartenders get paid to set your bar up and train your team. Every one of them goes through our training course first, legal side included. No overhead.'],
+  ['STAFF ROOM™ in your language, translated by your peers', 'Working bartenders get paid per batch to translate the app, so your whole team can use it in their own language.'],
+  ['Extra income for the industry. No out of touch corporate team.', 'All three are paid side work for people who already work behind a bar. The money stays in the industry, and the help comes from people who know the job.']];
 const GEN_PTS = [WHY_PTS[0], WHY_PTS[1], WHY_PTS[4], ['Every bar has the problem.', 'Rosters, hours, tips, stock and permits run by hand and on WhatsApp or in crumpled paper envelopes, in every bar, in every city.']];
 
 const GEN_TL = [['1 Jan', 'Café Society goes live.', 2, 'From here, Café Society\'s roster, clock-ins, tips and pay run in STAFF ROOM™. Every shift we run on it is the proof you\'ll see before your bar joins.'],
@@ -10526,7 +10528,7 @@ function genHtml(){
       <div class="gfw3 wr"><p>that cost any business</p><b class="gbig">real money.</b></div></div>
   </section>
   ${carHtml()}
-  <section class="wsec wr"><div class="wpts">${GEN_CARDS.map((c, i) => card(c, i, false, true)).join('')}</div></section>
+  <section class="wsec wr"><div class="wpts">${GEN_CARDS.map((c, i) => card(c, i, i === 6, true)).join('')}</div></section>
   <section class="wsec wr glite"><div class="glogo">${LOGO(true)}</div><h2 class="wh2">It's free for everyone else in the trade.</h2><p class="wl">STAFF ROOM™ LITE costs nothing for anyone in hospitality.</p>
     <ul class="glt"><li>Check your payslip, track your permit, link your roster, add your bar to the locals price directory.</li><li>See what's on in Valletta, after-shift bus and ferry updates, mental health resources, app in your own language — translated (paid work) by your colleagues, calendar and roster-synced to-do lists, community messaging and support, education resources, Maltese knowledge database, and more</li>
       <li>The directory, a resource for operators to find and connect with DJs and performers, to book, invoice, and co-promote events and for artists to offer their freelance skills.</li>
