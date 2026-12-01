@@ -10613,6 +10613,7 @@ function portal(view){
       if (a === 'intro') { PFROM = 'home'; leavePortal(); window.playShort && playShort(); }
       else if (a === 'more') { pShow('more'); PORTAL.scrollTop = 0; }
       else if (a === 'home') pShow('home');
+      else if (a === 'manifesto' && /^\/staffroom(\/|$)/.test(location.pathname)) { location.href = '/staffroom/manifesto/'; }
       else if (a === 'manifesto') { PSCROLL = PORTAL.scrollTop; PFROM = PORTAL.dataset.v === 'home' ? 'home' : 'more'; leavePortal(); playManifesto(); }
       else if (a === 'onboard') playList(['onboard']);
       else if (a === 'why') { pShow('why'); PORTAL.scrollTop = 0; whyIn(); carWire(); }
