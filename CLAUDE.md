@@ -41,6 +41,9 @@ csstaffroom/      STAFF ROOM show (Café Society edition) — UNLISTED (noindex,
                   Coda "Society Nightly Reports" → Staff Interest (same CODA_API_TOKEN as comment.mjs).
 staffroom/        STAFF ROOM show, generic bar edition (sample bar The Copper Fox, owner shown as "Boss") — UNLISTED (noindex),
                   served at /staffroom. Built by cs_best_case/v3/build_sr.py; same copy-in rules as csstaffroom/.
+staffroom/manifesto/  "A Manifesto From Behind the Bar" scroll page — UNLISTED (noindex), served at /staffroom/manifesto. Built elsewhere
+                  (manifesto_page/manifesto.html, also a claude.ai artifact) + img/; <base href="/staffroom/manifesto/">. Keep this folder
+                  when replacing staffroom/ on a rebuild.
 tip.html          Tip Jar — UNLISTED (noindex, not in nav), served at /tip, for QR codes. Chef's Paper design: frosted pill (€ amount + round TIP), payment marks + Stripe line, "100% goes to the staff"; no box.
                   assets/js/tip.js posts the amount to netlify/functions/tip.mjs, which makes a Stripe Checkout Session for exactly
                   that amount (Netlify env STRIPE_SECRET_KEY = Stripe restricted key, Checkout Sessions: Write — set by Chef, never in
