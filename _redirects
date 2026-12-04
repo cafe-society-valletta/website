@@ -11,3 +11,8 @@
 /csstaffroom   /csstaffroom/index.html  200
 /staffroom     /staffroom/index.html    200
 /staffroom/manifesto   /staffroom/manifesto/index.html  200
+# Translation programme page (Chef 4 Dec 2026): one copy lives on the STAFF ROOM sandbox (Firebase); served here by proxy.
+# /__/* = Firebase's reserved paths (init.js, auth handler) so the page's sign-in works on this domain too.
+/translate     /translate/  301
+/translate/*   https://society-staff-sandbox.web.app/translate/:splat  200
+/__/*          https://society-staff-sandbox.web.app/__/:splat  200

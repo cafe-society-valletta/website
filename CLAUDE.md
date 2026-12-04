@@ -44,6 +44,8 @@ staffroom/        STAFF ROOM show, generic bar edition (sample bar The Copper Fo
 staffroom/manifesto/  "A Manifesto From Behind the Bar" scroll page — UNLISTED (noindex), served at /staffroom/manifesto. Built elsewhere
                   (manifesto_page/manifesto.html, also a claude.ai artifact) + img/; <base href="/staffroom/manifesto/">. Keep this folder
                   when replacing staffroom/ on a rebuild.
+translate/        NOT IN THIS REPO: /translate/* (and Firebase's /__/*) are proxied in _redirects to society-staff-sandbox.web.app/translate/,
+                  the translation programme page (Chef, Dec 2026). Edit it in the STAFF ROOM sandbox, not here.
 tip.html          Tip Jar — UNLISTED (noindex, not in nav), served at /tip, for QR codes. Chef's Paper design: frosted pill (€ amount + round TIP), payment marks + Stripe line, "100% goes to the staff"; no box.
                   assets/js/tip.js posts the amount to netlify/functions/tip.mjs, which makes a Stripe Checkout Session for exactly
                   that amount (Netlify env STRIPE_SECRET_KEY = Stripe restricted key, Checkout Sessions: Write — set by Chef, never in
