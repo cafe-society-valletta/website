@@ -707,7 +707,13 @@ window.SCR = (() => { const RMx = matchMedia('(prefers-reduced-motion: reduce)')
       c.tws.slice().forEach(x => x()); c.w = c.w.filter(([at, res]) => { if (done() || c.t >= at) { res(); return false; } return true; }); };
     if (RMx) { c.t = T; } else { subs.add(up); requestAnimationFrame(up); }
     return c; };
-  return { RM: RMx, prog, clock, on: f => { subs.add(f); requestAnimationFrame(f); } }; })();
+  
+  const beat = (box, ws) => { if (RMx) return; const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - x, 3), n = ws.length;
+    ws.forEach(w => { w.style.transition = 'none'; w.style.display = 'inline-block'; });
+    const up = () => { const vh = innerHeight, p = cl((vh * .62 - box.getBoundingClientRect().top) / (vh * Math.min(.5, .1 + .06 * n)));
+      ws.forEach((w, k) => { const q = eo(cl((p * n - k) / .75)); w.style.opacity = q; w.style.transform = `translateY(${(1 - q) * .3}em)`; w.style.filter = q >= 1 ? 'none' : `blur(${(1 - q) * 10}px)`; }); };
+    subs.add(up); requestAnimationFrame(up); };
+  return { RM: RMx, prog, clock, beat, on: f => { subs.add(f); requestAnimationFrame(f); } }; })();
 {
 const AVAL = ['Malta Business Registry','Lands Authority permits','Jobsplus submission deadlines','Identità applications & fees','Payroll and Employment Policy','HR Policies','Sick Leave','Permits','Contracts','Staff welfare','Neighbours acting like competition, not community','Staff and customer safety','Group chats and group chats and group chats','High turnover and difficult hiring','High season & low season woes','Trash collection & BCRS','VAT submission & returns','FS3s and FS7s and FFS','“Go back to your country”'];
 const FIVE = [['Aware','who is working, and who might need a hand.'],['Community','made by the team, shared with the street, open to the neighbours.'],['Creative','a stage for artists of every kind, and for bartenders as artists too.'],['Safe','for guests and for the people serving them, from the door to the walk home.'],['Sustainable','for the people, the bars and the city, season after season.']];
@@ -867,7 +873,7 @@ const splitWords = el => { let j = 0; const base = (parseFloat(getComputedStyle(
       c.replaceWith(f); }
     else if (c.nodeType === 1 && !c.matches('.wd,.tm,.gloss,img,svg,canvas')) walk(c); }); };
   walk(el); el.classList.add('wl'); };
-document.querySelectorAll('.big.xl .ln, .seg.key, .quote, .blk .h2, .stack li, .first, .tag>span:not(#isr *)').forEach(splitWords);
+document.querySelectorAll('.big.xl:not(.mcs) .ln, .seg.key, .quote, .blk .h2, .stack li, .first, .tag>span:not(#isr *)').forEach(splitWords);
 
 document.querySelectorAll('[data-b=b09] .stack li, [data-b=b04] .big.xl .ln').forEach((li, i) => li.classList.add(i % 2 ? 'slide-r' : 'slide-l'));
 
@@ -1081,7 +1087,12 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   fin.querySelectorAll('.fl').forEach(l => { const host = l.querySelector('b') || l; const parts = host.textContent.trim().split(/\s+/);
     host.textContent = ''; parts.forEach((w, k) => { const sp = document.createElement('span'); sp.className = 'fw'; sp.textContent = w; host.appendChild(sp); ws.push(sp); if (k < parts.length - 1) host.appendChild(document.createTextNode(' ')); }); });
   if (RM) { ws.forEach(w => w.classList.add('on')); return; }
-  const FC = SCR.clock(fin, ws.length * 200 + 700, 0.75, 0.56); ws.forEach((w, k) => FC.wait(k * 200 + (k >= 6 ? 350 : 0) + 100).then(() => w.classList.add('on'))); })();
+  SCR.beat(fin, ws); })();
+
+(() => { const el = document.querySelector('.mcs .ln'); if (!el) return; el.classList.add('in'); el.style.cssText += ';opacity:1;transform:none;filter:none;transition:none;animation:none';
+  const host = el.querySelector('b') || el, parts = host.textContent.trim().split(/\s+/), ws = []; host.textContent = '';
+  parts.forEach((w, k) => { const sp = document.createElement('span'); sp.className = 'fw'; sp.textContent = w; host.appendChild(sp); ws.push(sp); if (k < parts.length - 1) host.appendChild(document.createTextNode(' ')); });
+  if (SCR.RM) return; SCR.beat(el.closest('p'), ws); })();
 </script>
 <script>
 (() => { const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1112,17 +1123,17 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 (() => { if (SCR.RM || !document.getAnimations) return;
   const sel = '.rv,.aval,.tl,.duo,.hl,.grid,.blk,.th,#kn3,.five div,.wl,.big.xl .ln,.seg.key,.quote,.blk .h2,.stack li,.first,.tag>span';
-  const own = [...document.querySelectorAll(sel)].filter(el => !el.closest('#isr,.mapsec,.crs') && !el.querySelector('#isr'));
+  const own = [...document.querySelectorAll(sel)].filter(el => !el.closest('#isr,.mapsec,.crs,.mcs,#fin') && !el.querySelector('#isr'));
   const set = new Set(own); own.forEach(el => el.classList.add('in'));
   const groups = new Map(), loops = [], RATE = { drift: 20, crossTurn: 12, glow: 5 };
   document.getAnimations().forEach(a => { const ef = a.effect; if (!ef || !ef.target) return; const tm = ef.getComputedTiming();
     if (tm.endTime === Infinity) { a.pause(); a._k = RATE[a.animationName] || 6; loops.push(a); return; }
     let n = ef.target; while (n && !set.has(n)) n = n.parentElement; if (!n) return;
-    a.pause(); a.currentTime = 0; let g = groups.get(n); if (!g) groups.set(n, g = { a: [], T: 0, p: -1 }); g.a.push(a); g.T = Math.max(g.T, tm.endTime); });
+    a.pause(); a.currentTime = 0; let g = groups.get(n); if (!g) groups.set(n, g = { a: [], T: 0, d: Infinity, p: -1 }); g.a.push(a); g.T = Math.max(g.T, tm.endTime); g.d = Math.min(g.d, tm.delay || 0); });
   const up = () => { const vh = innerHeight;
     groups.forEach((g, el) => { if (!g.T) return; const r = el.getBoundingClientRect(), sp = Math.min(vh * .6, Math.max(vh * .28, r.height * .45));
       const p = Math.max(0, Math.min(1, (vh * .75 - r.top) / sp));    if (p === g.p) return; g.p = p;
-      const t = Math.min(p * g.T, g.T - .5); g.a.forEach(a => { try { a.currentTime = t; } catch (e) {} }); });
+      const t = Math.min(g.d + p * (g.T - g.d), g.T - .5);    g.a.forEach(a => { try { a.currentTime = t; } catch (e) {} }); });
     loops.forEach(a => { try { a.currentTime = scrollY * a._k; } catch (e) {} }); };
   SCR.on(up); up(); })();
 </script>
