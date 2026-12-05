@@ -13,6 +13,7 @@
 /staffroom/manifesto   /staffroom/manifesto/index.html  200
 # Translation programme page (Chef 4 Dec 2026): one copy lives on the STAFF ROOM sandbox (Firebase); served here by proxy.
 # /__/* = Firebase's reserved paths (init.js, auth handler) so the page's sign-in works on this domain too.
-/translate     /translate/  301
+# Netlify matches /translate and /translate/ as the same path, so no slash redirect here (it looped): both go straight to the page.
+/translate     https://society-staff-sandbox.web.app/translate/  200
 /translate/*   https://society-staff-sandbox.web.app/translate/:splat  200
 /__/*          https://society-staff-sandbox.web.app/__/:splat  200
