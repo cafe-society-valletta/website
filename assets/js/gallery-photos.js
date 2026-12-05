@@ -17,4 +17,8 @@ window.GALLERY_SETS = {
   /* Photo Lab rolls — dl: base URL of the full-resolution originals (<dir>-NN.jpg), shown as a download button */
   "ROLL 01": { dir: "roll-01", count: 92, dl: "" },
   "ROLL 02": { dir: "roll-02", count: 32, dl: "" },
+  "ROLL 03": { dir: "roll-03", count: 13, dl: "" },
+  "ROLL 04": { dir: "roll-04", count: 27, dl: "" },
+  "ROLL 05": { dir: "roll-05", count: 28, dl: "" },
+  "ROLL 06": { dir: "roll-06", count: 26, dl: "" },
 };
