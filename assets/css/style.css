@@ -608,6 +608,7 @@ body.gallery-body{ background:var(--black); }
 .rolls{ display:flex; flex-direction:column; align-items:center; gap:25px; padding:10px 20px 56px; }
 .roll{ position:relative; width:208px; height:66px; background:url('../img/p-film-roll.png') 50%/100% 100% no-repeat; }
 .roll span{ position:absolute; left:41px; top:27px; width:135px; font-size:12px; font-weight:600; letter-spacing:-.02em; line-height:11px; color:var(--black); }   /* Chef's roll label: as typed, tight tracking */
+.roll span small{ font-size:.85em; white-space:nowrap; }                 /* longer second line stays on the strip */
 
 /* =========================================================
    LOST SOULS CLUB  (artboard "05 Lost Souls Club")
