@@ -318,6 +318,7 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:24px;b
 .rack{display:grid;font-weight:200;font-size:clamp(40px,6.4vw,116px);line-height:1.05}
 .rack span{grid-area:1/1;opacity:0;filter:blur(8px)}
 .rack .la{font-style:italic}
+@media(prefers-reduced-motion:no-preference){.blk.rk{height:150vh;height:150svh}.blk.rk .bt{position:sticky;top:34vh;top:34svh}}
 @media(prefers-reduced-motion:reduce){.rack .la{display:none}.rack .en{opacity:1;filter:none}}
 .bond{padding-block:clamp(70px,16vh,160px);margin:0}
 .beat{padding-block:clamp(70px,16vh,160px);margin:0}
@@ -952,13 +953,12 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 (() => { const r = document.getElementById('rack'); if (!r) return; const la = r.querySelector('.la'), en = r.querySelector('.en');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { en.style.opacity = 1; en.style.filter = 'none'; la.style.display = 'none'; return; }
   const out5 = t => 1 - Math.pow(1 - t, 5), io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const C = SCR.clock(r, 4900, 0.75, 0.49), tw = C.tw, wait = C.wait;
-  const fz = (m, b, o) => { m.style.filter = `blur(${b.toFixed(2)}px)`; m.style.opacity = o; };
-  const play = async () => { 
-    await tw(1000, e => fz(la, (1 - e) * 8, e), out5); await wait(1500);
-    tw(1000, e => fz(la, e * 8, 1 - e), io); await wait(400);
-    await tw(1000, e => fz(en, (1 - e) * 8, e), out5); };
-  play(); })();
+  
+  const blk = r.closest('.blk'); blk.classList.add('rk'); const cl = x => Math.max(0, Math.min(1, x));
+  const fz = (m, b, o) => { m.style.filter = b < .05 ? 'none' : `blur(${b.toFixed(2)}px)`; m.style.opacity = o; };
+  SCR.on(() => { const vh = innerHeight, b = blk.getBoundingClientRect(), p = cl((vh * .7 - b.top) / Math.max(1, b.height - vh * .25));
+    const a1 = out5(cl(p / .22)), x = io(cl((p - .32) / .42)), e2 = io(cl((p - .44) / .42));
+    fz(la, (1 - a1) * 8 + x * 8, a1 * (1 - x)); fz(en, (1 - e2) * 8, e2); }); })();
 </script>
 <script>
 (() => { const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
