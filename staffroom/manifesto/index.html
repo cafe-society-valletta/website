@@ -425,9 +425,10 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:24px;b
 [data-b=b34]{padding-block:clamp(120px,26vh,280px)!important}
 .intro-sr .wm img{width:min(86vw,560px)!important}
 .intro-sr .tag{font-size:clamp(19px,2vw,28px)!important;margin-top:clamp(26px,4.5vh,48px)!important}
-#isr.pi0 .k,#isr.pi0 .wm,#isr.pi0 .tag>span{filter:blur(14px);opacity:0}
-#isr .k,#isr .wm,#isr .tag>span{transition:filter .7s ease,opacity .7s ease!important}
-#isr.pi1 .wm,#isr.pi1 .k,#isr.pi2 .tag>span:nth-child(1),#isr.pi3 .tag>span:nth-child(2){filter:none;opacity:1}
+
+#isr .k,#isr .wm,#isr .tag>span,#isr .ip{transition:none!important;animation:none!important}
+#isr .ip{display:inline-block;will-change:opacity,transform,filter}
+#isr .wm img{will-change:clip-path,filter}
 
 
 .bl{margin:1em 0 1.2em!important;line-height:1.5}
@@ -510,6 +511,7 @@ h1,h2,h3,.h2,.big,.nsb,.fin p,.end .big{text-wrap:balance}
 <style>html,body{margin:0;background:#000;color:#fff}</style>
 </head>
 <body>
+
 <video aria-hidden="true" autoplay="" class="tex topo" loop="" muted="" playsinline="" src="img/topo_loop.mp4"></video>
 <video aria-hidden="true" autoplay="" class="tex grain" loop="" muted="" playsinline="" src="img/grain.mp4"></video>
 <div aria-hidden="true" class="vig"></div>
@@ -696,7 +698,7 @@ window.SCR = (() => { const RMx = matchMedia('(prefers-reduced-motion: reduce)')
   const run = () => { tk = false; subs.forEach(f => f()); };
   addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true }); addEventListener('resize', () => requestAnimationFrame(run));
   const prog = (el, a, sp) => { const r = el.getBoundingClientRect(), vh = innerHeight; return Math.max(0, Math.min(1, (a * vh - r.top) / (sp * vh))); };
-  const clock = (el, T, a = .9, sp = .6) => { const c = { t: 0, T, w: [], tws: [] };
+  const clock = (el, T, a = .75, sp = .45) => { const c = { t: 0, T, w: [], tws: [] };
     const done = () => c.t >= T;
     c.wait = ms => new Promise(res => { if (done()) return res(); const at = c.t + ms; c.w.push([at, res]); });
     c.tw = (ms, f, ez) => new Promise(res => { if (done()) { f(ez(1)); return res(); } const st = c.t;
@@ -828,7 +830,7 @@ if ('IntersectionObserver' in window && !reduce) {
   document.documentElement.classList.add('js');
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
   document.querySelectorAll('.rv,.aval,.tl,.duo,.hl').forEach(el => io.observe(el));
-  { let T = 150 + 450 + 700 + 350 + 560; for (let i = 0; i < AVAL.length - 1; i++) T += Math.max(60, 180 - i * 8); avPlay(SCR.clock(avBox, T, .9, .85)); }
+  { let T = 150 + 450 + 700 + 350 + 560; for (let i = 0; i < AVAL.length - 1; i++) T += Math.max(60, 180 - i * 8); avPlay(SCR.clock(avBox, T, 0.75, 0.59)); }
   
   requestAnimationFrame(() => document.querySelectorAll('.rv,.aval,.tl,.duo,.hl').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('in'); }));
 } else {
@@ -944,7 +946,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 (() => { const r = document.getElementById('rack'); if (!r) return; const la = r.querySelector('.la'), en = r.querySelector('.en');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { en.style.opacity = 1; en.style.filter = 'none'; la.style.display = 'none'; return; }
   const out5 = t => 1 - Math.pow(1 - t, 5), io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const C = SCR.clock(r, 4900, .88, .7), tw = C.tw, wait = C.wait;
+  const C = SCR.clock(r, 4900, 0.75, 0.49), tw = C.tw, wait = C.wait;
   const fz = (m, b, o) => { m.style.filter = `blur(${b.toFixed(2)}px)`; m.style.opacity = o; };
   const play = async () => { 
     await tw(1000, e => fz(la, (1 - e) * 8, e), out5); await wait(1500);
@@ -982,8 +984,11 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 <script>
 (() => { const fk = document.getElementById('fk'); if (!fk) return; const a = fk.querySelector('.a'), b = fk.querySelector('.b');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { a.classList.add('on', 'dm'); b.classList.add('on'); return; }
-  const C = SCR.clock(fk, 2400, .85, .6);
-  (async () => { await C.wait(150); a.classList.add('on'); await C.wait(2000); a.classList.add('dm'); b.classList.add('on'); })(); })();
+  
+  [a, b].forEach(n => n.style.transition = 'none'); const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - x, 3);
+  const put = (n, q) => { n.style.opacity = q; n.style.transform = `translateY(${(1 - q) * 24}px)`; n.style.filter = q >= 1 ? 'none' : `blur(${(1 - q) * 6}px)`; };
+  SCR.on(() => { const vh = innerHeight, p = cl((vh * .75 - fk.getBoundingClientRect().top) / (vh * .45));
+    const qa = eo(cl(p / .35)), qb = eo(cl((p - .5) / .45)); put(a, qa); put(b, qb); const g = Math.round(255 - (255 - 95) * qb); a.style.color = `rgb(${g},${g},${g})`; }); })();
 </script>
 <script>
 
@@ -991,7 +996,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ns = [...ring.querySelectorAll('.cn')], gs = [...ring.querySelectorAll('.ca')], dot = ring.querySelector('.dot'), N = ns.length;
   const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out5 = t => 1 - Math.pow(1 - t, 5);
-  const C = SCR.clock(ring, 4 * (480 + 500 + 700) + 500 + 2400, .88, 1.1), tw = C.tw, wait = C.wait;
+  const C = SCR.clock(ring, 4 * (480 + 500 + 700) + 500 + 2400, 0.75, 0.77), tw = C.tw, wait = C.wait;
   let span = [];
   const fitArcs = () => { const rb = ring.getBoundingClientRect(), u = rb.width / 100, PAD = Math.max(12, rb.width * .028);
     const boxes = ns.map(n => { const r = n.firstElementChild.getBoundingClientRect(); return [r.left - rb.left - PAD, r.top - rb.top - PAD, r.right - rb.left + PAD, r.bottom - rb.top + PAD]; });
@@ -1068,7 +1073,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
       pp.style.setProperty('--ax', (-dx) + 'px'); const X = `calc(-50% + ${dx}px)`; if (RM) { pp.style.opacity = 1; pp.style.transform = `translate(${X},0)`; return; }
       const back = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
       PC.tw(520, e => { pp.style.opacity = Math.min(1, e * 1.5); pp.style.transform = `translate(${X},${(1 - e) * -12}px) scale(${.7 + .3 * back(e)})`; }, x => x); };
-    const PC = SCR.clock(pk, 2200, .75, .5); PC.wait(1600).then(show);
+    const PC = SCR.clock(pk, 2200, 0.75, 0.35); PC.wait(1600).then(show);
     addEventListener('scroll', () => { pp.style.visibility = pk.getBoundingClientRect().top < 110 ? 'hidden' : ''; }, { passive: true }); }
   
   const fin = document.getElementById('fin'); if (!fin) return;
@@ -1076,26 +1081,38 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   fin.querySelectorAll('.fl').forEach(l => { const host = l.querySelector('b') || l; const parts = host.textContent.trim().split(/\s+/);
     host.textContent = ''; parts.forEach((w, k) => { const sp = document.createElement('span'); sp.className = 'fw'; sp.textContent = w; host.appendChild(sp); ws.push(sp); if (k < parts.length - 1) host.appendChild(document.createTextNode(' ')); }); });
   if (RM) { ws.forEach(w => w.classList.add('on')); return; }
-  const FC = SCR.clock(fin, ws.length * 200 + 700, .85, .8); ws.forEach((w, k) => FC.wait(k * 200 + (k >= 6 ? 350 : 0) + 100).then(() => w.classList.add('on'))); })();
+  const FC = SCR.clock(fin, ws.length * 200 + 700, 0.75, 0.56); ws.forEach((w, k) => FC.wait(k * 200 + (k >= 6 ? 350 : 0) + 100).then(() => w.classList.add('on'))); })();
 </script>
 <script>
 (() => { const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.wbw').forEach(el => { const host = el.querySelector('b') || el, parts = host.textContent.trim().split(/\s+/), ws = [];
     host.textContent = ''; parts.forEach((w, k) => { const sp = document.createElement('span'); sp.className = 'fw'; sp.textContent = w; host.appendChild(sp); ws.push(sp); if (k < parts.length - 1) host.appendChild(document.createTextNode(' ')); });
     if (RM || !('IntersectionObserver' in window)) { ws.forEach(w => w.classList.add('on')); return; }
-    const WC = SCR.clock(el, ws.length * 420 + 500, .85, .7); ws.forEach((w, k) => WC.wait(k * 420 + 100).then(() => w.classList.add('on'))); }); })();
+    const WC = SCR.clock(el, ws.length * 420 + 500, 0.75, 0.49); ws.forEach((w, k) => WC.wait(k * 420 + 100).then(() => w.classList.add('on'))); }); })();
 </script>
 <script>
-(() => { const el = document.getElementById('isr'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  el.classList.add('pi0');
-  const C = SCR.clock(el, 2400, .8, .55);
-  C.wait(200).then(() => el.classList.add('pi1')); C.wait(1100).then(() => el.classList.add('pi2')); C.wait(1850).then(() => el.classList.add('pi3')); })();
+(() => { const el = document.getElementById('isr'); if (!el || SCR.RM) return;
+  const wrap = (host, unit) => { const s = host.textContent; host.textContent = ''; const out = [];
+    (unit === 'ch' ? [...s] : s.trim().split(/\s+/)).forEach((x, k, all) => { const sp = document.createElement('span'); sp.className = 'ip'; sp.textContent = x === ' ' ? ' ' : x; host.appendChild(sp); out.push(sp);
+      if (unit !== 'ch' && k < all.length - 1) host.appendChild(document.createTextNode(' ')); }); return out; };
+  const K = wrap(el.querySelector('.k'), 'ch'), img = el.querySelector('.wm img'), tm = el.querySelector('.wm .tm'), T1 = [], T2 = [];
+  const tg = el.querySelectorAll('.tag>span'); T1.push(...wrap(tg[0], 'w')); T2.push(...wrap(tg[1], 'w'));
+  tm.classList.add('ip');
+  const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - x, 3);
+  const piece = (n, q, dy = .5, bl = 10) => { n.style.opacity = q; n.style.transform = `translateY(${(1 - q) * dy}em)`; n.style.filter = q >= 1 ? 'none' : `blur(${(1 - q) * bl}px)`; };
+  const run = (arr, a, b, dy, bl, p) => arr.forEach((n, k) => { const w = (b - a) / arr.length, st = a + k * w * .8; piece(n, eo(cl((p - st) / (w * 2.2))), dy, bl); });
+  const up = () => { const vh = innerHeight, r = el.getBoundingClientRect(), p = cl((vh * .8 - r.top) / (vh * .62));
+    run(K, 0, .16, .6, 8, p);
+    const w = eo(cl((p - .14) / .3)); img.style.clipPath = `inset(0 ${(1 - w) * 100}% 0 0)`; img.style.filter = w >= 1 ? 'none' : `blur(${(1 - w) * 6}px)`; img.style.opacity = cl(w * 3);
+    piece(tm, eo(cl((p - .44) / .08)), -.6, 4);
+    run(T1, .5, .74, .5, 8, p); run(T2, .74, .98, .5, 8, p); };
+  SCR.on(up); up(); })();
 </script>
 <script>
 
 (() => { if (SCR.RM || !document.getAnimations) return;
   const sel = '.rv,.aval,.tl,.duo,.hl,.grid,.blk,.th,#kn3,.five div,.wl,.big.xl .ln,.seg.key,.quote,.blk .h2,.stack li,.first,.tag>span';
-  const own = [...document.querySelectorAll(sel)].filter(el => !el.closest('#isr,.mapsec,.crs'));
+  const own = [...document.querySelectorAll(sel)].filter(el => !el.closest('#isr,.mapsec,.crs') && !el.querySelector('#isr'));
   const set = new Set(own); own.forEach(el => el.classList.add('in'));
   const groups = new Map(), loops = [], RATE = { drift: 20, crossTurn: 12, glow: 5 };
   document.getAnimations().forEach(a => { const ef = a.effect; if (!ef || !ef.target) return; const tm = ef.getComputedTiming();
@@ -1103,12 +1120,11 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let n = ef.target; while (n && !set.has(n)) n = n.parentElement; if (!n) return;
     a.pause(); a.currentTime = 0; let g = groups.get(n); if (!g) groups.set(n, g = { a: [], T: 0, p: -1 }); g.a.push(a); g.T = Math.max(g.T, tm.endTime); });
   const up = () => { const vh = innerHeight;
-    groups.forEach((g, el) => { if (!g.T) return; const r = el.getBoundingClientRect(), sp = Math.min(vh * .85, Math.max(vh * .36, r.height * .55));
-      const p = Math.max(0, Math.min(1, (vh * .92 - r.top) / sp)); if (p === g.p) return; g.p = p;
+    groups.forEach((g, el) => { if (!g.T) return; const r = el.getBoundingClientRect(), sp = Math.min(vh * .6, Math.max(vh * .28, r.height * .45));
+      const p = Math.max(0, Math.min(1, (vh * .75 - r.top) / sp));    if (p === g.p) return; g.p = p;
       const t = Math.min(p * g.T, g.T - .5); g.a.forEach(a => { try { a.currentTime = t; } catch (e) {} }); });
     loops.forEach(a => { try { a.currentTime = scrollY * a._k; } catch (e) {} }); };
   SCR.on(up); up(); })();
 </script>
 
-</body>
-</html>
+</body></html>
