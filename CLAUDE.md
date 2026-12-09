@@ -54,7 +54,7 @@ tip.html          Tip Jar — UNLISTED (noindex, not in nav), served at /tip, fo
                   Background = Chef's tip jar photo: p-bg-tip-mobile2.jpg (phone) / p-bg-tip-desktop4.jpg (photo centred on black, no blur
                   ). Comment card tab (bottom corner) → netlify/functions/comment.mjs → Coda "Society Nightly Reports"
                   → Comment Cards (CODA_API_TOKEN needs write access to that doc); listed in the next morning's Daily Society Report.
-stevan.html       PRIVATE style worksheet "The Spec Book" for the bartender channel (Chef, Dec 2026) — UNLISTED (noindex, not in nav), served at /stevan.
+stevan.html       PRIVATE style worksheet "Steve's Moodboard" for the bartender channel (Chef, Dec 2026) — UNLISTED (noindex, not in nav), served at /stevan.
                   Password gate; the content is AES-GCM encrypted in the page with a key derived (PBKDF2) from the password,
                   which is NOT in this repo — never commit it. Built outside the repo (sbbuild/build.mjs + data.json + template.html,
                   copy in the project files); rebuild rather than hand-edit, and update EXPECT in the function after every rebuild (the salt changes).
