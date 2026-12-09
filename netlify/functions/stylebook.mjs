@@ -11,7 +11,7 @@
 import crypto from "node:crypto";
 import { getStore } from "@netlify/blobs";
 
-const EXPECT = "93754e93f01c009d4a383da3da95eda6c5e35b4cb16849cbf49c59b6d69f4140";
+const EXPECT = "4cda70a8da5108da3089b7a50d40c14bc5edacf1ccfe891f19e2a19fd58da703";
 const WHO = "Stevan", BLOB = "specbook";
 const DOC = "knXFjeUQG_", TABLE = "grid-RJHlxB4izi";   // Society Nightly Reports → Bartender Channel Worksheet
 const COL = { name: "c-tKOBo8DOqA", updated: "c-WHOLNBr8_e", status: "c-nqViggOSV-", videos: "c-sWcCXcFCXM", answers: "c-SZ-BIRLm03" };
