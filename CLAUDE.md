@@ -56,7 +56,7 @@ tip.html          Tip Jar — UNLISTED (noindex, not in nav), served at /tip, fo
                   → Comment Cards (CODA_API_TOKEN needs write access to that doc); listed in the next morning's Daily Society Report.
 stevan.html       PRIVATE style worksheet "Steve's Moodboard" for the bartender channel (Chef, Dec 2026) — UNLISTED (noindex, not in nav), served at /stevan.
                   Password gate; the content is AES-GCM encrypted in the page with a key derived (PBKDF2) from the password,
-                  which is NOT in this repo — never commit it. Built outside the repo (sbbuild/build.mjs + data.json + template.html,
+                  which is NOT in this repo — never commit it. Styled like the site (CS Neutra, About paper, white logo; all inlined). Built outside the repo (sbbuild: society.mjs → template-6-society.html, then build.mjs <pw> template-6-society.html stevan; data.json,
                   copy in the project files); rebuild rather than hand-edit, and update EXPECT in the function after every rebuild (the salt changes).
                   Autosaves (as he types and when he leaves the page) to netlify/functions/stylebook.mjs → Netlify Blobs store
                   "stylebook" key "specbook", and copies the answers as JSON to Coda "Society Nightly Reports" → Bartender Channel Worksheet.
