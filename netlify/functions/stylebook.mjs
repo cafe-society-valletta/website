@@ -1,7 +1,7 @@
 /* =========================================================
    /.netlify/functions/stylebook — saves the private style worksheet on /stevan (Chef, Dec 2026).
 
-   Header x-sb-key = key the page derives from the person's name + password (never in this repo; only its SHA-256 is).
+   Header x-sb-key = key the page derives from the password (never in this repo; only its SHA-256 is).
    GET  → { state } (last saved answers, or null)
    POST { state } → saves to Netlify Blobs (store "stylebook", key "stevan"), then copies the answers to Coda
         "Society Nightly Reports" → Bartender Channel Worksheet (one row per person, upserted on Name) so Claude can
@@ -11,8 +11,8 @@
 import crypto from "node:crypto";
 import { getStore } from "@netlify/blobs";
 
-const EXPECT = "9a77a894e090bb3f10cbc7d7d58cd94d37675b17e71e9b3fd3c6fb5bb1661a75";
-const WHO = "Stevan Bukur", BLOB = "stevan";
+const EXPECT = "7d4fe7a0f4523e08982a5cf9145384dc2506136a08aa473f12aced24d56aa52b";
+const WHO = "Stevan", BLOB = "specbook";
 const DOC = "knXFjeUQG_", TABLE = "grid-RJHlxB4izi";   // Society Nightly Reports → Bartender Channel Worksheet
 const COL = { name: "c-tKOBo8DOqA", updated: "c-WHOLNBr8_e", status: "c-nqViggOSV-", videos: "c-sWcCXcFCXM", answers: "c-SZ-BIRLm03" };
 const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
@@ -40,7 +40,7 @@ export default async (req) => {
   await store.setJSON(BLOB, s);
 
   if (process.env.CODA_API_TOKEN) {
-    const vids = Array.isArray(s.videos) ? s.videos.length : 0;
+    const vids = Array.isArray(s.videos) ? s.videos.filter(v => v && (v.title || v.link)).length : 0;
     const cells = [
       { column: COL.name, value: WHO }, { column: COL.updated, value: s.serverSavedAt },
       { column: COL.status, value: s.submittedAt ? "Submitted" : "In progress" }, { column: COL.videos, value: vids },
