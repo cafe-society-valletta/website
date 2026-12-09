@@ -54,6 +54,12 @@ tip.html          Tip Jar — UNLISTED (noindex, not in nav), served at /tip, fo
                   Background = Chef's tip jar photo: p-bg-tip-mobile2.jpg (phone) / p-bg-tip-desktop4.jpg (photo centred on black, no blur
                   ). Comment card tab (bottom corner) → netlify/functions/comment.mjs → Coda "Society Nightly Reports"
                   → Comment Cards (CODA_API_TOKEN needs write access to that doc); listed in the next morning's Daily Society Report.
+stevan.html       PRIVATE style worksheet for the bartender channel (Chef, Dec 2026) — UNLISTED (noindex, not in nav), served at /stevan.
+                  Name + password gate; the content is AES-GCM encrypted in the page with a key derived (PBKDF2) from name + password,
+                  which are NOT in this repo — never commit them. Built outside the repo (sb-build/build.mjs + data.json + template.html);
+                  rebuild rather than hand-edit, and update EXPECT in the function after every rebuild (the salt changes).
+                  Autosaves (as he types and when he leaves the page) to netlify/functions/stylebook.mjs → Netlify Blobs store
+                  "stylebook", and copies the answers as JSON to Coda "Society Nightly Reports" → Bartender Channel Worksheet.
 
 assets/css/style.css   Single stylesheet for all 7 pages. Pages 2–6: phone (<700px) = Paper phone
                         artboards; 700–899px = phone column zoomed; ≥900px = Paper "Desktop 1440"

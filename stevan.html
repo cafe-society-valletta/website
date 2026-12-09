@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<!-- PRIVATE worksheet (Chef, Dec 2026) — UNLISTED (noindex, not in nav), served at /stevan.
+     Everything specific to the person is AES-GCM encrypted below; the key comes from their name + password (PBKDF2),
+     which are NOT in this repo. Built outside the repo by sb-build/build.mjs — don't hand-edit the payload; rebuild.
+     Answers save to netlify/functions/stylebook.mjs (Netlify Blobs) and are copied to Coda "Society Nightly Reports" →
+     Bartender Channel Worksheet. -->
+<style>
+/* VOICE warm, unhurried, a bartender's notebook. IDEA a cocktail spec card / tasting sheet.
+   PICTURE the worksheet itself. COLOUR bottle-green ink band, cream card stock, oxblood accent.
+   TYPE Old Standard TT headings + CS Neutra (Jost) body. LAYOUT one calm 760px column. */
+@font-face{font-family:'Old Standard TT';font-weight:400;font-display:swap;src:url('/assets/fonts/old-standard-tt-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Old Standard TT';font-style:italic;font-weight:400;font-display:swap;src:url('/assets/fonts/old-standard-tt-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Old Standard TT';font-weight:700;font-display:swap;src:url('/assets/fonts/old-standard-tt-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-weight:300 700;font-display:swap;src:url('/assets/fonts/jost-latin-wght-normal.woff2') format('woff2')}
+:root{--ink:#14241d;--card:#f4ede0;--paper:#fbf7ef;--text:#1d1a16;--mute:#6b6257;--line:#d9cdb8;--ox:#8a2a2a;--ok:#2f6b47}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.55 'Jost',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Old Standard TT',Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ox);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+.gate{min-height:100svh;display:grid;place-items:center;padding:24px}
+.gate form{width:min(100%,380px);background:var(--card);border-radius:6px;padding:32px 28px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.gate h1{font-size:30px;margin-bottom:6px}
+.gate p{color:var(--mute);margin:0 0 20px;font-size:15px}
+.fld{display:block;margin-bottom:14px}
+.fld span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.fld input,.inp,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);font-size:16px}
+textarea{min-height:80px;resize:vertical}
+.btn{min-height:44px;padding:10px 20px;border:0;border-radius:4px;background:var(--ox);color:#fff;font-weight:600;letter-spacing:.02em;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ox);border:1px solid var(--ox)}
+.gate .btn{width:100%;margin-top:6px}
+.gerr{color:var(--ox);font-size:14px;min-height:20px;margin-top:10px}
+.rem{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+</style>
+<main class="gate" id="gate">
+  <form id="gform" autocomplete="on">
+    <h1>Private</h1>
+    <p>This page is for one person. Enter your name and password.</p>
+    <label class="fld"><span>Name</span><input id="gname" name="username" autocomplete="username" required></label>
+    <label class="fld"><span>Password</span><input id="gpass" name="password" type="password" autocomplete="current-password" required></label>
+    <label class="rem"><input type="checkbox" id="grem" checked> Keep me signed in on this device</label>
+    <button class="btn" id="gbtn">Open</button>
+    <div class="gerr" id="gerr" role="alert"></div>
+  </form>
+</main>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(20,36,29,.94);backdrop-filter:blur(6px);color:#efe6d4;padding:10px max(4vw,16px)}
+.top .row{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top b{font-family:'Old Standard TT',serif;font-size:18px}
+.meter{flex:1 1 160px;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#d8b27a;transition:width .4s}
+.saved{font-size:13px;opacity:.8;white-space:nowrap}
+.nav{max-width:760px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto}
+.nav a{flex:none;color:#efe6d4;text-decoration:none;font-size:14px;padding:4px 10px;border:1px solid rgba(255,255,255,.2);border-radius:20px}
+.wrap{max-width:760px;margin:0 auto;padding:28px max(4vw,16px) 80px}
+.hero{color:#efe6d4;padding:24px 0 12px}
+.hero h1{font-size:clamp(32px,6vw,48px)}
+.hero p{max-width:62ch;opacity:.9}
+.sec{background:var(--card);border-radius:6px;padding:clamp(20px,4vw,32px);margin-top:22px}
+.sec>h2{font-size:28px;margin-bottom:6px}
+.lede{color:var(--mute);margin:0 0 18px}
+.q{padding:16px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q h3{font-size:19px;margin-bottom:4px}
+.q .sub{color:var(--mute);font-size:15px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:22px;background:var(--paper);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:#f4ede0;border-color:var(--ink)}
+.grp{font-size:13px;color:var(--mute);margin:12px 0 6px}
+.lane{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:4px 12px;align-items:center;margin-bottom:12px}
+.lane small{grid-column:1/-1;color:var(--mute);font-size:14px;margin-top:-4px}
+.lane input{width:100%;accent-color:var(--ox)}
+.lane output{font-weight:600;text-align:right;white-space:nowrap}
+.spec{display:grid;gap:4px}
+.spec .val{background:var(--paper);border-left:3px solid #d8b27a;padding:8px 12px;font-size:15px;margin:4px 0 10px}
+.nums{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.nums label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.nums input{width:130px}
+.vid{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:16px}
+.vhead{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.vhead h3{font-size:20px}
+.frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;margin:12px 0}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.scale{display:grid;grid-template-columns:120px repeat(5,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px}
+.scale span{font-size:15px}
+.scale .chip{padding:6px 0;text-align:center;border-radius:4px;min-height:40px}
+.mo{display:grid;grid-template-columns:90px 130px minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
+.x{border:1px solid var(--line);background:transparent;border-radius:4px;cursor:pointer;min-height:44px}
+.done{display:flex;gap:8px;align-items:center;margin-top:14px;font-weight:600}
+.done input{width:22px;height:22px;accent-color:var(--ok)}
+.empty{color:var(--mute);font-style:italic}
+.subm{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.note{font-size:14px;color:var(--mute)}
+.ok{color:var(--ok);font-weight:600}
+.lnk{color:#efe6d4;opacity:.7;font-size:13px;background:none;border:0;cursor:pointer;text-decoration:underline}
+@media (max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.scale{grid-template-columns:minmax(0,1fr) repeat(5,40px)}.mo{grid-template-columns:80px minmax(0,1fr) 44px}.mo .note-in{grid-column:1/-1}}
+</style>
+<div id="app" hidden>
+  <header class="top">
+    <div class="row"><b id="tname">Style worksheet</b><div class="meter" aria-hidden="true"><i id="meter"></i></div><span class="saved" id="saved">Not saved yet</span><button class="lnk" id="signout">Sign out</button></div>
+    <nav class="nav"><a href="#you">1 · You</a><a href="#rules">2 · The rules</a><a href="#videos">3 · Videos</a><a href="#wrap">4 · Wrap up</a></nav>
+  </header>
+  <div class="wrap">
+    <div class="hero"><h1 id="hi"></h1><p id="intro"></p></div>
+    <section class="sec" id="you"><h2>1 · You and the show</h2><p class="lede">Who the channel is for and how it should feel.</p><div id="youBody"></div></section>
+    <section class="sec" id="rules"><h2>2 · The rules</h2><p class="lede">These are the starting rules the engine edits by. For each one, tell us if it's you. Change a number if it's off.</p><div id="rulesBody"></div></section>
+    <section class="sec" id="videos"><h2>3 · Reference videos</h2><p class="lede">Paste YouTube links to videos whose style you like (or hate). You can watch each one right here and answer as you go. Aim for <span id="tgt"></span>: two from each style you're drawn to, plus one wild card.</p><div id="vids"></div><div class="subm"><button class="btn ghost" id="addv">+ Add a video</button><span class="note" id="vcount"></span></div></section>
+    <section class="sec" id="wrap"><h2>4 · Wrap up</h2><div id="wrapBody"></div>
+      <div class="subm"><button class="btn" id="submit">Submit worksheet</button><span class="note" id="subnote">You can keep editing after you submit.</span></div></section>
+  </div>
+</div>
+
+<script>
+{
+const SALT="vaDBTMBg3F85kgiJKNdgdQ==",IV="xlZ0GFiQf/orb9nc",CT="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",ITER=400000;
+const API="/.netlify/functions/stylebook", LS="sb-key", LD="sb-draft";
+const $=s=>document.querySelector(s);
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ub64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+const hex=u=>[...new Uint8Array(u)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+let D,S,KEY,timer,rvT,dirty=false;
+
+async function derive(name,pass){
+  const secret=name.toLowerCase().replace(/\s+/g," ").trim()+"|"+pass;
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),"PBKDF2",false,["deriveBits"]);
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},base,256);
+}
+async function open(raw){
+  const k=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(IV)},k,b64(CT));
+  D=JSON.parse(new TextDecoder().decode(pt));
+  const tag=new TextEncoder().encode("stylebook-api"),buf=new Uint8Array(32+tag.length);buf.set(new Uint8Array(raw));buf.set(tag,32);
+  KEY=hex(await crypto.subtle.digest("SHA-256",buf));
+}
+$("#gform").addEventListener("submit",async e=>{
+  e.preventDefault();$("#gerr").textContent="";$("#gbtn").disabled=true;$("#gbtn").textContent="Opening…";
+  try{const raw=await derive($("#gname").value,$("#gpass").value);await open(raw);if($("#grem").checked)ls.set(LS,ub64(raw));start()}
+  catch{$("#gerr").textContent="That name and password don't match."}
+  $("#gbtn").disabled=false;$("#gbtn").textContent="Open";
+});
+$("#signout").addEventListener("click",async()=>{await save(true);ls.del(LS);location.reload()});
+
+/* ---------- state ---------- */
+const blank=()=>({v:1,startedAt:new Date().toISOString(),updatedAt:null,submittedAt:null,
+  you:{lanes:{cinematic:5,personality:5,education:5},voice:[],audience:[],sponsor:[],oneLine:"",younger:""},
+  spec:{},nums:{},videos:[],wrap:{fav:"",never:"",more:""}});
+const getP=p=>p.split(".").reduce((o,k)=>o==null?o:o[k],S);
+function setP(p,v){const ks=p.split(".");let o=S;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null)o[ks[i]]=/^\d+$/.test(ks[i+1])?[]:{};o=o[ks[i]]}o[ks.at(-1)]=v}
+const touch=()=>{S.updatedAt=new Date().toISOString();dirty=true;ls.set(LD,JSON.stringify(S));clearTimeout(timer);timer=setTimeout(()=>save(),1500);progress();$("#saved").textContent="Saving…"};
+
+/* ---------- render ---------- */
+const chips=(path,opts,multi)=>{const cur=getP(path);return `<div class="chips">${opts.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];const on=multi?(cur||[]).includes(v):cur===v;return `<button type="button" class="chip" data-k="${esc(path)}" data-v="${esc(v)}" ${multi?"data-m":""} aria-pressed="${on}">${esc(l)}</button>`}).join("")}</div>`};
+const ta=(path,ph)=>`<textarea data-k="${esc(path)}" placeholder="${esc(ph||"")}">${esc(getP(path)||"")}</textarea>`;
+const inp=(path,ph,type)=>`<input class="inp" type="${type||"text"}" data-k="${esc(path)}" value="${esc(getP(path)??"")}" placeholder="${esc(ph||"")}">`;
+
+function renderYou(){
+  const L=S.you.lanes,tot=D.lanes.reduce((a,[k])=>a+(+L[k]||0),0)||1;
+  $("#youBody").innerHTML=`
+  <div class="q"><h3>What mix of styles feels like your show?</h3><p class="sub">Slide each one. The percentages show the blend.</p>
+    ${D.lanes.map(([k,l,s])=>`<div class="lane"><label for="ln-${k}">${esc(l)}</label><output id="lo-${k}">${Math.round((+L[k]||0)/tot*100)}%</output><input id="ln-${k}" type="range" min="0" max="10" step="1" value="${+L[k]||0}" data-k="you.lanes.${k}" data-n><small>${esc(s)}</small></div>`).join("")}</div>
+  <div class="q"><h3>How should you come across? Pick all that fit.</h3>${chips("you.voice",D.voice,1)}</div>
+  <div class="q"><h3>Who are you making it for? Pick all that apply.</h3>${chips("you.audience",D.audience,1)}</div>
+  <div class="q"><h3>How do you feel about spirit-brand sponsors? Pick any you're OK with.</h3>${chips("you.sponsor",D.sponsor,1)}</div>
+  <div class="q"><h3>Your channel in one line</h3><p class="sub">However you'd say it at the bar.</p>${inp("you.oneLine","e.g. Everything I wish someone had told me at 19")}</div>
+  <div class="q"><h3>A story you already know you want to tell</h3><p class="sub">Optional. A sentence is plenty.</p>${ta("you.younger")}</div>`;
+}
+function renderRules(){
+  $("#rulesBody").innerHTML=D.spec.map(r=>`<div class="q spec"><h3>${esc(r.area)}: ${esc(r.plain)}</h3><div class="val">${esc(r.value)}</div>
+    ${chips(`spec.${r.k}.verdict`,D.verdicts)}
+    ${r.nums?`<div class="nums">${r.nums.map(([k,l,d])=>`<label>${esc(l)}<input class="inp" type="number" step="any" inputmode="decimal" data-k="nums.${k}" data-n value="${esc(S.nums[k]??d)}"></label>`).join("")}</div>`:""}
+    <div style="margin-top:10px">${ta(`spec.${r.k}.note`,"What would you change? (optional)")}</div></div>`).join("");
+}
+function ytId(u){u=String(u||"").trim();const m=u.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:"")}
+function vidHTML(v,i){
+  const p=`videos.${i}`,id=v.yt;
+  return `<article class="vid" data-i="${i}"><div class="vhead"><h3>Video ${i+1}${v.title?": "+esc(v.title):""}</h3><button type="button" class="x" data-del="${i}" aria-label="Remove video ${i+1}" style="padding:0 12px">Remove</button></div>
+  <div class="q" style="border:0;padding-top:8px"><input class="inp" data-k="${p}.url" data-url value="${esc(v.url||"")}" placeholder="Paste a YouTube link" inputmode="url">
+  ${id?`<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Video ${i+1}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:(v.url?`<p class="sub" style="color:var(--ox)">That doesn't look like a YouTube link.</p>`:"")}
+  <div class="two" style="margin-top:10px">${inp(p+".channel","Channel")}${inp(p+".title","Video title")}</div></div>
+  <div class="q"><h3>Which style is it?</h3>${chips(p+".lane",D.videoLanes)}</div>
+  <div class="q"><h3>Overall, how close is this to what you want your show to feel like?</h3><div class="scale"><span>1 far · 5 spot on</span>${[1,2,3,4,5].map(n=>`<button type="button" class="chip" data-k="${p}.overall" data-v="${n}" data-n aria-pressed="${v.overall===n}">${n}</button>`).join("")}</div></div>
+  <div class="q"><h3>Score each part (1 = not for me, 5 = steal it)</h3>${D.scores.map(([k,l])=>`<div class="scale"><span>${esc(l)}</span>${[1,2,3,4,5].map(n=>`<button type="button" class="chip" data-k="${p}.scores.${k}" data-v="${n}" data-n aria-pressed="${(v.scores||{})[k]===n}">${n}</button>`).join("")}</div>`).join("")}</div>
+  <div class="q"><h3>The pace feels…</h3>${chips(p+".paceFeel",D.paceFeel)}</div>
+  <div class="q"><h3>What do you like? Pick all that apply.</h3>${D.likes.map(([g,o])=>`<div class="grp">${esc(g)}</div>${chips(p+".likes",o,1)}`).join("")}</div>
+  <div class="q"><h3>What puts you off? Pick all that apply.</h3>${chips(p+".dislikes",D.dislikes,1)}</div>
+  <div class="q"><h3>Moments worth noting</h3><p class="sub">A timestamp and what you love or hate about that bit. These help the most.</p>
+    ${(v.moments||[]).map((m,j)=>`<div class="mo"><input class="inp" data-k="${p}.moments.${j}.t" value="${esc(m.t||"")}" placeholder="2:15" aria-label="Time"><select class="inp" data-k="${p}.moments.${j}.kind" aria-label="Love or hate"><option value="love"${m.kind!=="hate"?" selected":""}>Love it</option><option value="hate"${m.kind==="hate"?" selected":""}>Hate it</option></select><input class="inp note-in" data-k="${p}.moments.${j}.note" value="${esc(m.note||"")}" placeholder="What about it?" aria-label="Note"><button type="button" class="x" data-mdel="${i}.${j}" aria-label="Remove moment">✕</button></div>`).join("")||`<p class="empty">No moments yet.</p>`}
+    <button type="button" class="btn ghost" data-madd="${i}">+ Add a moment</button></div>
+  <div class="q"><h3>Steal this</h3>${ta(p+".steal","The thing you'd take for your show")}</div>
+  <div class="q"><h3>Avoid this</h3>${ta(p+".avoid","The thing you'd never do")}</div>
+  <div class="q"><h3>Would you want one of your episodes to feel like this?</h3>${chips(p+".want",D.want)}</div>
+  <label class="done"><input type="checkbox" data-k="${p}.done" data-b ${v.done?"checked":""}> Done with this one</label></article>`;
+}
+function renderVids(){$("#vids").innerHTML=S.videos.map(vidHTML).join("")||`<p class="empty">No videos yet. Add your first one below.</p>`;vcount();renderWrap()}
+function vcount(){const d=S.videos.filter(v=>v.done).length;$("#vcount").textContent=`${S.videos.length} added · ${d} done · goal ${D.target}`}
+function renderWrap(){
+  const opts=S.videos.filter(v=>v.yt).map((v,i)=>[v.id,v.title||v.channel||`Video ${S.videos.indexOf(v)+1}`]);
+  $("#wrapBody").innerHTML=`<div class="q"><h3>Which video is closest to the show you want?</h3>${opts.length?chips("wrap.fav",opts):`<p class="empty">Add some videos first.</p>`}</div>
+  <div class="q"><h3>The one thing the editor must never do</h3>${inp("wrap.never")}</div>
+  <div class="q"><h3>Anything else?</h3>${ta("wrap.more","Ideas, worries, references that aren't on YouTube…")}</div>`;
+  subnote();
+}
+function subnote(){$("#subnote").innerHTML=S.submittedAt?`<span class="ok">Submitted ${esc(new Date(S.submittedAt).toLocaleString())}.</span> You can still edit; changes save automatically.`:"You can keep editing after you submit."}
+function progress(){
+  const y=[S.you.voice.length,S.you.audience.length,S.you.oneLine].filter(Boolean).length/3;
+  const r=D.spec.filter(x=>(S.spec[x.k]||{}).verdict).length/D.spec.length;
+  const v=Math.min(1,S.videos.filter(x=>x.done).length/D.target);
+  $("#meter").style.width=Math.round((y*.15+r*.35+v*.5)*100)+"%";
+}
+function renderAll(){$("#tname").textContent=`${D.who}'s style worksheet`;$("#hi").textContent=`Hi ${D.who}.`;$("#intro").textContent=D.intro;$("#tgt").textContent=`${D.target} videos`;renderYou();renderRules();renderVids();progress()}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".chip[data-k]");
+  if(c){const k=c.dataset.k,v=c.dataset.n!==undefined?+c.dataset.v:c.dataset.v;
+    if(c.dataset.m!==undefined){const a=[...(getP(k)||[])],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);setP(k,a);c.setAttribute("aria-pressed",i<0)}
+    else{const on=getP(k)===v;setP(k,on?null:v);c.parentElement.querySelectorAll(`.chip`).forEach(b=>{if(b.dataset.k===k)b.setAttribute("aria-pressed",!on&&b===c)})}
+    touch();return}
+  const t=e.target;
+  if(t.id==="addv"){S.videos.push({id:Math.random().toString(36).slice(2,9),url:"",moments:[],scores:{},likes:[],dislikes:[]});renderVids();touch();setTimeout(()=>{const a=document.querySelectorAll(".vid");a[a.length-1]?.querySelector("input")?.focus()},50)}
+  else if(t.dataset.del!==undefined){S.videos.splice(+t.dataset.del,1);renderVids();touch()}
+  else if(t.dataset.madd!==undefined){const v=S.videos[+t.dataset.madd];(v.moments=v.moments||[]).push({t:"",kind:"love",note:""});renderVids();touch()}
+  else if(t.dataset.mdel!==undefined){const[i,j]=t.dataset.mdel.split(".").map(Number);S.videos[i].moments.splice(j,1);renderVids();touch()}
+  else if(t.id==="submit"){S.submittedAt=new Date().toISOString();touch();save(true).then(ok=>{subnote();if(ok)$("#subnote").insertAdjacentHTML("afterbegin","Thank you. ")})}
+});
+const onIn=e=>{
+  const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;
+  let v=t.dataset.b!==undefined?t.checked:t.value;if(t.dataset.n!==undefined&&v!==""&&!isNaN(+v))v=+v;setP(k,v);
+  if(k.startsWith("you.lanes.")){const L=S.you.lanes,tot=D.lanes.reduce((a,[x])=>a+(+L[x]||0),0)||1;D.lanes.forEach(([x])=>$("#lo-"+x).textContent=Math.round((+L[x]||0)/tot*100)+"%")}
+  if(t.dataset.url!==undefined){const i=+k.split(".")[1],vd=S.videos[i],y=ytId(v);if(e.type==="change"||(y&&y!==vd.yt)){vd.yt=y;if(y)oembed(vd);clearTimeout(rvT);rvT=setTimeout(renderVids,0)}}
+  if(k.endsWith(".done"))vcount();
+  touch();
+};
+document.addEventListener("input",onIn);document.addEventListener("change",onIn);
+async function oembed(v){if(v.title&&v.channel)return;try{const r=await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+v.yt));if(!r.ok)return;const j=await r.json();v.title=v.title||String(j.title||"").slice(0,200);v.channel=v.channel||String(j.author_name||"").slice(0,120);clearTimeout(rvT);rvT=setTimeout(renderVids,0);touch()}catch{}}
+
+/* ---------- save / load ---------- */
+async function save(now){
+  clearTimeout(timer);if(!dirty&&!now)return true;
+  const body=JSON.stringify({state:S});dirty=false;
+  try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","x-sb-key":KEY},body,keepalive:body.length<60000});
+    if(!r.ok)throw 0;$("#saved").textContent="Saved "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});return true}
+  catch{dirty=true;$("#saved").textContent="Saved on this device only, will retry";timer=setTimeout(()=>save(),15000);return false}
+}
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&dirty)save(true)});
+addEventListener("pagehide",()=>{if(dirty)save(true)});
+async function start(){
+  $("#gate").hidden=true;$("#app").hidden=false;document.title=`${D.who} · Style worksheet`;
+  let local=null;try{local=JSON.parse(ls.get(LD)||"null")}catch{}
+  let remote=null;try{const r=await fetch(API,{headers:{"x-sb-key":KEY}});if(r.ok)remote=(await r.json()).state||null}catch{}
+  S=[remote,local].filter(Boolean).sort((a,b)=>String(b.updatedAt||"").localeCompare(String(a.updatedAt||"")))[0]||blank();
+  const B=blank();S.you={...B.you,...S.you};S.wrap={...B.wrap,...S.wrap};S.spec=S.spec||{};S.nums=S.nums||{};S.videos=S.videos||[];
+  renderAll();
+  if(remote&&local&&local.updatedAt>(remote.updatedAt||"")){dirty=true;save(true)}else $("#saved").textContent=remote?"All saved":"Not saved yet";
+}
+(async()=>{const k=ls.get(LS);if(!k)return;try{await open(b64(k));start()}catch{ls.del(LS)}})();
+}
+</script>
+</body>
+</html>
