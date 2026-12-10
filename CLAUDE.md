@@ -64,7 +64,10 @@ stevan.html       PRIVATE style worksheet "Steve's Moodboard" for the bartender 
 pablo.html        PRIVATE moodboard + Society Collection shop toolkit for Pablo (marketing + online shop; Chef, Dec 2026) — UNLISTED (noindex, not in nav),
                   served at /pablo. Same look and password gate as stevan.html; content AES-GCM encrypted, key from a password (PBKDF2) that is NOT in
                   this repo. Built outside the repo (project files pablo_moodboard/: content.html + shell.html, `PABLO_PW=... node build.js`): rebuild
-                  and copy index.html here as pablo.html; don't hand-edit. No server side: picks, tracker and captions save in his browser only.
+                  and copy index.html here as pablo.html; don't hand-edit. Saves (browser + server) to netlify/functions/pablobook.mjs → Netlify Blobs
+                  store "stylebook" key "pablo", copied to Coda Bartender Channel Worksheet (row "Pablo"). PBKDF2 salt fixed (pablo_moodboard/salt.txt)
+                  so EXPECT in pablobook.mjs stays; build.js prints EXPECT if the salt or password changes. YOUR STYLE page reads his saves back
+                  (look, sliders, direction mix, liked/disliked references, words he repeats) and sets defaults; it never writes copy for him.
 assets/css/style.css   Single stylesheet for all 7 pages. Pages 2–6: phone (<700px) = Paper phone
                         artboards; 700–899px = phone column zoomed; ≥900px = Paper "Desktop 1440"
                         artboards (same layout, one centred 720px column). Rule: menu bar, body and
