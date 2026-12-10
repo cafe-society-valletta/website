@@ -61,13 +61,16 @@ stevan.html       PRIVATE style worksheet "Steve's Moodboard" for the bartender 
                   Autosaves (as he types and when he leaves the page) to netlify/functions/stylebook.mjs → Netlify Blobs store
                   "stylebook" key "specbook" (incl. likes/dislikes/rated suggestion videos; suggestions live encrypted in data.json "suggest", salt fixed in sbbuild/salt.txt so EXPECT stays), and copies the answers as JSON to Coda "Society Nightly Reports" → Bartender Channel Worksheet.
 
-pablo.html        PRIVATE moodboard + Society Collection shop toolkit for Pablo (marketing + online shop; Chef, Dec 2026) — UNLISTED (noindex, not in nav),
+pablo.html        PRIVATE dashboard for Pablo (Society Collection marketing + online shop; Chef, Dec 2026) — UNLISTED (noindex, not in nav),
                   served at /pablo. Same look and password gate as stevan.html; content AES-GCM encrypted, key from a password (PBKDF2) that is NOT in
                   this repo. Built outside the repo (project files pablo_moodboard/: content.html + shell.html, `PABLO_PW=... node build.js`): rebuild
-                  and copy index.html here as pablo.html; don't hand-edit. Saves (browser + server) to netlify/functions/pablobook.mjs → Netlify Blobs
-                  store "stylebook" key "pablo", copied to Coda Bartender Channel Worksheet (row "Pablo"). PBKDF2 salt fixed (pablo_moodboard/salt.txt)
-                  so EXPECT in pablobook.mjs stays; build.js prints EXPECT if the salt or password changes. YOUR STYLE page reads his saves back
-                  (look, sliders, direction mix, liked/disliked references, words he repeats) and sets defaults; it never writes copy for him.
+                  and copy index.html here as pablo.html; don't hand-edit. Pages: PRODUCT WORKSHEET (reads the live products from
+                  netlify/functions/shop.mjs; 1-5 photos + alt text each, READY to ship), BOARD (links, photo/video uploads, notes, tags,
+                  more like this / not for me, comments), INSTAGRAM moodboard (12-post grid, pillars, launch questions), then the look tools.
+                  Saves (browser + server) to netlify/functions/pablobook.mjs → Netlify Blobs store "stylebook" key "pablo" (+ uploads as
+                  "pablo-f/<id>/<part>", 4 MB parts), copied to Coda Bartender Channel Worksheet (row "Pablo"). PBKDF2 salt fixed
+                  (pablo_moodboard/salt.txt) so EXPECT in pablobook.mjs stays; build.js prints EXPECT if the salt or password changes.
+                  YOUR STYLE page reads his saves back and sets defaults; it never writes copy for him.
 assets/css/style.css   Single stylesheet for all 7 pages. Pages 2–6: phone (<700px) = Paper phone
                         artboards; 700–899px = phone column zoomed; ≥900px = Paper "Desktop 1440"
                         artboards (same layout, one centred 720px column). Rule: menu bar, body and

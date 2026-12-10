@@ -29,6 +29,31 @@ export default async (req) => {
   if (!ok(req.headers.get("x-sb-key"))) return out(401, { error: "auth" });
   const store = getStore({ name: "stylebook", consistency: "strong" });
 
+  const u = new URL(req.url), f = u.searchParams.get("f");
+  if (f !== null) {
+    const p = u.searchParams.get("p") || "0";
+    if (!/^[a-z0-9]{8,24}$/.test(f)) return out(400, { error: "id" });
+    if (req.method === "DELETE") {
+      const n = Math.min(80, Math.max(0, +u.searchParams.get("n") || 0));
+      for (let i = 0; i < n; i++) await store.delete(`pablo-f/${f}/${i}`);
+      await store.delete(`pablo-f/${f}/t`);
+      return out(200, { ok: true });
+    }
+    if (!/^(t|\d{1,2})$/.test(p)) return out(400, { error: "part" });
+    const key = `pablo-f/${f}/${p}`;
+    if (req.method === "GET") {
+      const r = await store.getWithMetadata(key, { type: "arrayBuffer" });
+      if (!r || !r.data) return out(404, { error: "none" });
+      return new Response(r.data, { status: 200, headers: { "Content-Type": (r.metadata && r.metadata.type) || "application/octet-stream", "Cache-Control": "private, max-age=31536000, immutable" } });
+    }
+    if (req.method !== "POST") return out(405, { error: "method" });
+    const buf = await req.arrayBuffer();
+    if (!buf.byteLength || buf.byteLength > 4.5 * 1024 * 1024) return out(413, { error: "size" });
+    const type = (req.headers.get("content-type") || "").slice(0, 80);
+    await store.set(key, buf, { metadata: { type: /^(image|video)\/[\w.+-]+$/.test(type) ? type : "application/octet-stream" } });
+    return out(200, { ok: true });
+  }
+
   if (req.method === "GET") return out(200, { state: (await store.get(BLOB, { type: "json" })) || null });
   if (req.method !== "POST") return out(405, { error: "method" });
 
@@ -41,10 +66,11 @@ export default async (req) => {
   await store.setJSON(BLOB, s);
 
   if (process.env.CODA_API_TOKEN) {
-    const refs = (Array.isArray(s.likes) ? s.likes.length : 0) + (Array.isArray(s.dislikes) ? s.dislikes.length : 0);
+    const refs = Array.isArray(s.board) ? s.board.length : 0;
+    const ready = s.ws && typeof s.ws === "object" ? Object.values(s.ws).filter(x => x && x.ready).length : 0;
     const cells = [
       { column: COL.name, value: WHO }, { column: COL.updated, value: s.serverSavedAt },
-      { column: COL.status, value: s.sentAt ? "Sent" : "In progress" }, { column: COL.videos, value: refs },
+      { column: COL.status, value: (s.wsSentAt ? `Ready sent (${ready})` : ready ? `In progress (${ready} ready)` : "In progress") }, { column: COL.videos, value: refs },
       { column: COL.answers, value: JSON.stringify(s) }
     ];
     try {
