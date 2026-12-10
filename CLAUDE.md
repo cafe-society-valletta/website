@@ -61,6 +61,10 @@ stevan.html       PRIVATE style worksheet "Steve's Moodboard" for the bartender 
                   Autosaves (as he types and when he leaves the page) to netlify/functions/stylebook.mjs → Netlify Blobs store
                   "stylebook" key "specbook" (incl. likes/dislikes/rated suggestion videos; suggestions live encrypted in data.json "suggest", salt fixed in sbbuild/salt.txt so EXPECT stays), and copies the answers as JSON to Coda "Society Nightly Reports" → Bartender Channel Worksheet.
 
+pablo.html        PRIVATE moodboard + Society Collection shop toolkit for Pablo (marketing + online shop; Chef, Dec 2026) — UNLISTED (noindex, not in nav),
+                  served at /pablo. Same look and password gate as stevan.html; content AES-GCM encrypted, key from a password (PBKDF2) that is NOT in
+                  this repo. Built outside the repo (project files pablo_moodboard/: content.html + shell.html, `PABLO_PW=... node build.js`): rebuild
+                  and copy index.html here as pablo.html; don't hand-edit. No server side: picks, tracker and captions save in his browser only.
 assets/css/style.css   Single stylesheet for all 7 pages. Pages 2–6: phone (<700px) = Paper phone
                         artboards; 700–899px = phone column zoomed; ≥900px = Paper "Desktop 1440"
                         artboards (same layout, one centred 720px column). Rule: menu bar, body and
