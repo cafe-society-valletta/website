@@ -59,7 +59,7 @@ stevan.html       PRIVATE style worksheet "Steve's Moodboard" for the bartender 
                   which is NOT in this repo — never commit it. Styled like the site (CS Neutra, About paper, white logo; all inlined). Built outside the repo (sbbuild: society.mjs → template-6-society.html, then build.mjs <pw> template-6-society.html stevan; data.json,
                   copy in the project files); rebuild rather than hand-edit, and update EXPECT in the function after every rebuild (the salt changes).
                   Autosaves (as he types and when he leaves the page) to netlify/functions/stylebook.mjs → Netlify Blobs store
-                  "stylebook" key "specbook", and copies the answers as JSON to Coda "Society Nightly Reports" → Bartender Channel Worksheet.
+                  "stylebook" key "specbook" (incl. likes/dislikes/rated suggestion videos; suggestions live encrypted in data.json "suggest", salt fixed in sbbuild/salt.txt so EXPECT stays), and copies the answers as JSON to Coda "Society Nightly Reports" → Bartender Channel Worksheet.
 
 assets/css/style.css   Single stylesheet for all 7 pages. Pages 2–6: phone (<700px) = Paper phone
                         artboards; 700–899px = phone column zoomed; ≥900px = Paper "Desktop 1440"
