@@ -71,6 +71,12 @@ pablo.html        PRIVATE dashboard for Pablo (Society Collection marketing + on
                   "pablo-f/<id>/<part>", 4 MB parts), copied to Coda Bartender Channel Worksheet (row "Pablo"). PBKDF2 salt fixed
                   (pablo_moodboard/salt.txt) so EXPECT in pablobook.mjs stays; build.js prints EXPECT if the salt or password changes.
                   YOUR STYLE page reads his saves back and sets defaults; it never writes copy for him.
+staffsurvey.html  PRIVATE staff glossary + info pages survey (Chef, 11 Dec 2026) — UNLISTED (noindex, not in nav), served at /staffsurvey.
+                  Password gate like pablo.html (AES-GCM content, PBKDF2 key from a password NOT in this repo). Built outside the repo
+                  (project files staff_survey/: data.py reads the STAFF ROOM repo's 67 glossary drafts + 15 info pages -> data.json;
+                  shell.html; `SURVEY_PW=... node build.js` -> index.html, copy here as staffsurvey.html). Answers stay in the phone's
+                  localStorage until SEND; SEND → netlify/functions/staffsurvey.mjs → Netlify Blobs "staffsurvey" key r/<id> + Coda
+                  "Society Nightly Reports" → Staff Glossary & Info Survey (row per response id, re-send updates it). Salt fixed (salt.txt) so EXPECT stays.
 assets/css/style.css   Single stylesheet for all 7 pages. Pages 2–6: phone (<700px) = Paper phone
                         artboards; 700–899px = phone column zoomed; ≥900px = Paper "Desktop 1440"
                         artboards (same layout, one centred 720px column). Rule: menu bar, body and
