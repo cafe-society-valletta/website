@@ -30,7 +30,7 @@ export default async (req) => {
   if (!b || typeof b !== "object" || !/^[a-z0-9]{8,24}$/.test(b.id || "")) return out(400, { error: "id" });
   const obj = v => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
   const me = obj(b.me), g = obj(b.g), p = obj(b.p), extra = obj(b.extra);
-  const s = { id: b.id, me: { name: str(me.name, 60), role: str(me.role, 30), venue: str(me.venue, 30), anon: !!me.anon }, g, p,
+  const s = { id: b.id, me: { name: str(me.name, 60), role: str(me.role, 30), venue: str(b.venue || me.venue, 30), anon: !!me.anon }, g, p,
     extra: { terms: Array.isArray(extra.terms) ? extra.terms.slice(0, 100) : [], other: str(extra.other, 5000) },
     receivedAt: new Date().toISOString() };
   await getStore({ name: "staffsurvey", consistency: "strong" }).setJSON(`r/${s.id}`, s);
@@ -39,7 +39,7 @@ export default async (req) => {
     const cells = [
       { column: COL.id, value: s.id }, { column: COL.name, value: s.me.anon ? "(no name)" : s.me.name || "(no name)" },
       { column: COL.role, value: s.me.role }, { column: COL.venue, value: s.me.venue }, { column: COL.updated, value: s.receivedAt },
-      { column: COL.g, value: Object.keys(g).length }, { column: COL.p, value: Object.keys(p).length }, { column: COL.terms, value: s.extra.terms.length },
+      { column: COL.g, value: Object.keys(g).length }, { column: COL.p, value: Object.values(p).reduce((n, x) => n + (x && typeof x === "object" ? Object.keys(x).length : 0), 0) }, { column: COL.terms, value: s.extra.terms.length },
       { column: COL.answers, value: JSON.stringify(s) }];
     try {
       const r = await fetch(`https://coda.io/apis/v1/docs/${DOC}/tables/${TABLE}/rows`, {
