@@ -29,7 +29,10 @@ export default async (req) => {
     "line_items[0][price_data][currency]": "eur",
     "line_items[0][price_data][unit_amount]": String(amount),
     "line_items[0][price_data][product_data][name]": "Tip for the Café Society team",
-    "payment_intent_data[description]": "Tip — Café Society Valletta",
+    // STAFF ROOM's shift close counts a Stripe payment as a tip ONLY if it carries TIPJAR (Chef, Dec 2026).
+    // Tips only: no other payment on the site may use this word.
+    "payment_intent_data[description]": "TIPJAR · Café Society tip",
+    "payment_intent_data[metadata][source]": "TIPJAR",
     "metadata[kind]": "tip",
     success_url: base + "/tip?thanks=1",
     cancel_url: base + "/tip"
