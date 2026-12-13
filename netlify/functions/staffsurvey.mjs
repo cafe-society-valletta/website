@@ -63,6 +63,7 @@ export default async (req) => {
 // v3: Coda "Glossary" = glossary changes, "Info points" = position steps + house knowledge changes, "New terms" = places added.
 async function v3(b, me) {
   const obj = v => (v && typeof v === "object" && !Array.isArray(v) ? v : {}), st = obj(b.stats), n = v => (Number.isFinite(v) ? v : 0);
+  if (!str(me.name, 60).trim()) return out(400, { error: "name" });   // name required (Chef, 13 Dec)
   const s = { v: 3, id: b.id, me: { name: str(me.name, 60), role: str(me.role, 30), venue: str(b.venue, 30), anon: !!me.anon },
     xp: n(b.xp), stats: { steps: n(st.steps), gloss: n(st.gloss), info: n(st.info), places: n(st.places) },
     changes: Array.isArray(b.changes) ? b.changes.slice(0, 2000) : [], places: Array.isArray(b.places) ? b.places.slice(0, 300) : [],
