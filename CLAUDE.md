@@ -71,12 +71,15 @@ pablo.html        PRIVATE dashboard for Pablo (Society Collection marketing + on
                   "pablo-f/<id>/<part>", 4 MB parts), copied to Coda Bartender Channel Worksheet (row "Pablo"). PBKDF2 salt fixed
                   (pablo_moodboard/salt.txt) so EXPECT in pablobook.mjs stays; build.js prints EXPECT if the salt or password changes.
                   YOUR STYLE page reads his saves back and sets defaults; it never writes copy for him.
-staffsurvey.html  PRIVATE staff glossary + info pages survey (Chef, 11 Dec 2026) — UNLISTED (noindex, not in nav), served at /staffsurvey.
-                  Password gate like pablo.html (AES-GCM content, PBKDF2 key from a password NOT in this repo). Built outside the repo
-                  (project files staff_survey/: data.py reads the STAFF ROOM repo's 67 glossary drafts + 15 info pages -> data.json;
-                  shell.html; `SURVEY_PW=... node build.js` -> index.html, copy here as staffsurvey.html). ONE scrollable sheet, Café Society only (Chef 11 Dec: no Oyster Grotto
-                  items): every point has tick boxes + free text. Answers stay in the phone's localStorage until SEND; SEND → netlify/functions/staffsurvey.mjs → Netlify Blobs "staffsurvey" key r/<id> + Coda
-                  "Society Nightly Reports" → Staff Glossary & Info Survey (row per response id, re-send updates it). Salt fixed (salt.txt) so EXPECT stays.
+staffsurvey.html  PRIVATE staff worksheet "LET'S GET ALL THE INFO IN EVERYONE'S HEADS WRITTEN DOWN" (Chef, 11 Dec; v3 rebuilt 13 Dec 2026) — UNLISTED (noindex,
+                  not in nav), served at /staffsurvey. Password gate like pablo.html (AES-GCM content, PBKDF2 key from a password NOT in this repo).
+                  v3 source = ONLY the Google Doc "Cafe Society Floor Staff Training & SOPs": 8 positions (PREP … PM BAR 2) with numbered
+                  opening / during-shift / closing steps staff can edit, reorder, move between positions, add, remove; the 13 manual codes
+                  (editable, add); house-knowledge topics (LSC, local legends, drag/burlesque, diva dollars, … + add topic); places per KNOW IT ALL
+                  map category; XP + levels. Built outside the repo (project files staff_survey/v3/: data.py -> data.json, shell.html,
+                  `SURVEY_PW=... node build.js`; copy index.html here as staffsurvey.html). Answers in localStorage "ss3-a" until SEND → netlify/functions/
+                  staffsurvey.mjs (v:3) → Netlify Blobs "staffsurvey" r/<id> + Coda "Society Nightly Reports" → Staff Glossary & Info Survey (row per
+                  response id; Answers JSON has `changes` = every edit in plain words). Salt fixed (salt.txt) so EXPECT stays.
 assets/css/style.css   Single stylesheet for all 7 pages. Pages 2–6: phone (<700px) = Paper phone
                         artboards; 700–899px = phone column zoomed; ≥900px = Paper "Desktop 1440"
                         artboards (same layout, one centred 720px column). Rule: menu bar, body and

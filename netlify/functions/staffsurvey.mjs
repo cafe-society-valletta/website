@@ -2,7 +2,9 @@
    /.netlify/functions/staffsurvey — answers from /staffsurvey, the staff glossary + info pages survey (Chef, 11 Dec 2026).
    Same key pattern as pablobook.mjs: header x-sb-key = key the page derives from the password (never in this repo; only
    its SHA-256 is). The page's PBKDF2 salt is fixed (project files staff_survey/salt.txt), so EXPECT stays across rebuilds.
-   POST { id, me, g, p, extra } → Netlify Blobs store "staffsurvey" key "r/<id>" (sending again replaces it), then copies it
+   v2 (11 Dec): POST { id, me, g, p, extra }. v3 (Chef, 13 Dec): the worksheet rebuilt from the Floor Staff Training & SOPs:
+   POST { v:3, id, me, xp, stats, changes, places, other, sheet } (positions' steps, glossary, house knowledge, places).
+   Either way → Netlify Blobs store "staffsurvey" key "r/<id>" (sending again replaces it), then copies it
    to Coda "Society Nightly Reports" → Staff Glossary & Info Survey (row keyed on Response = id). Coda is best-effort.
    Uses Netlify env CODA_API_TOKEN. There is no GET: answers are read in Coda.
    ========================================================= */
@@ -30,16 +32,33 @@ export default async (req) => {
   if (!b || typeof b !== "object" || !/^[a-z0-9]{8,24}$/.test(b.id || "")) return out(400, { error: "id" });
   const obj = v => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
   const me = obj(b.me), g = obj(b.g), p = obj(b.p), extra = obj(b.extra);
+  if (b.v === 3) return v3(b, me);
   const s = { id: b.id, me: { name: str(me.name, 60), role: str(me.role, 30), venue: str(b.venue || me.venue, 30), anon: !!me.anon }, g, p,
     extra: { terms: Array.isArray(extra.terms) ? extra.terms.slice(0, 100) : [], other: str(extra.other, 5000) },
     receivedAt: new Date().toISOString() };
   await getStore({ name: "staffsurvey", consistency: "strong" }).setJSON(`r/${s.id}`, s);
+  await coda(s, Object.keys(g).length, Object.values(p).reduce((n, x) => n + (x && typeof x === "object" ? Object.keys(x).length : 0), 0), s.extra.terms.length);
+  return out(200, { ok: true, receivedAt: s.receivedAt });
+};
 
+// v3: Coda "Glossary" = glossary changes, "Info points" = position steps + house knowledge changes, "New terms" = places added.
+async function v3(b, me) {
+  const obj = v => (v && typeof v === "object" && !Array.isArray(v) ? v : {}), st = obj(b.stats), n = v => (Number.isFinite(v) ? v : 0);
+  const s = { v: 3, id: b.id, me: { name: str(me.name, 60), role: str(me.role, 30), venue: str(b.venue, 30), anon: !!me.anon },
+    xp: n(b.xp), stats: { steps: n(st.steps), gloss: n(st.gloss), info: n(st.info), places: n(st.places) },
+    changes: Array.isArray(b.changes) ? b.changes.slice(0, 2000) : [], places: Array.isArray(b.places) ? b.places.slice(0, 300) : [],
+    other: str(b.other, 20000), sheet: obj(b.sheet), receivedAt: new Date().toISOString() };
+  await getStore({ name: "staffsurvey", consistency: "strong" }).setJSON(`r/${s.id}`, s);
+  await coda(s, s.stats.gloss, s.stats.steps + s.stats.info, s.stats.places);
+  return out(200, { ok: true, receivedAt: s.receivedAt });
+}
+
+async function coda(s, gN, pN, tN) {
   if (process.env.CODA_API_TOKEN) {
     const cells = [
       { column: COL.id, value: s.id }, { column: COL.name, value: s.me.anon ? "(no name)" : s.me.name || "(no name)" },
       { column: COL.role, value: s.me.role }, { column: COL.venue, value: s.me.venue }, { column: COL.updated, value: s.receivedAt },
-      { column: COL.g, value: Object.keys(g).length }, { column: COL.p, value: Object.values(p).reduce((n, x) => n + (x && typeof x === "object" ? Object.keys(x).length : 0), 0) }, { column: COL.terms, value: s.extra.terms.length },
+      { column: COL.g, value: gN }, { column: COL.p, value: pN }, { column: COL.terms, value: tN },
       { column: COL.answers, value: JSON.stringify(s) }];
     try {
       const r = await fetch(`https://coda.io/apis/v1/docs/${DOC}/tables/${TABLE}/rows`, {
@@ -48,5 +67,4 @@ export default async (req) => {
       if (!r.ok) console.error("coda", r.status, await r.text().catch(() => ""));
     } catch (e) { console.error("coda", e); }
   }
-  return out(200, { ok: true, receivedAt: s.receivedAt });
-};
+}
