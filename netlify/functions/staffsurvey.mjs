@@ -67,7 +67,7 @@ async function v3(b, me) {
   const s = { v: 3, id: b.id, me: { name: str(me.name, 60), role: str(me.role, 30), venue: str(b.venue, 30), anon: !!me.anon },
     xp: n(b.xp), stats: { steps: n(st.steps), gloss: n(st.gloss), info: n(st.info), places: n(st.places) },
     changes: Array.isArray(b.changes) ? b.changes.slice(0, 2000) : [], places: Array.isArray(b.places) ? b.places.slice(0, 300) : [],
-    other: str(b.other, 20000), sheet: obj(b.sheet), receivedAt: new Date().toISOString() };
+    other: str(b.other, 20000), ask: { trainUp: str(obj(b.ask).trainUp, 20000), advice: str(obj(b.ask).advice, 20000) }, sheet: obj(b.sheet), receivedAt: new Date().toISOString() };
   await getStore({ name: "staffsurvey", consistency: "strong" }).setJSON(`r/${s.id}`, s);
   await coda(s, s.stats.gloss, s.stats.steps + s.stats.info, s.stats.places);
   return out(200, { ok: true, receivedAt: s.receivedAt });
