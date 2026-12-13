@@ -24,8 +24,27 @@ const ok = key => {
 const str = (v, n) => (typeof v === "string" ? v : "").slice(0, n);
 
 export default async (req) => {
-  if (req.method !== "POST") return out(405, { error: "method" });
   if (!ok(req.headers.get("x-sb-key"))) return out(401, { error: "auth" });
+  // photos / GIFs / videos staff attach to a step, code or place (v3, Chef 13 Dec): ?f=<file id>&p=<part>, parts of <= 4 MB
+  // (the page splits big videos), stored as "f/<id>/<part>" in the same store. GET returns one part; the page joins them.
+  const u = new URL(req.url), f = u.searchParams.get("f");
+  if (f !== null) {
+    const pt = u.searchParams.get("p") || "0";
+    if (!/^[a-z0-9]{8,24}$/.test(f) || !/^\d{1,2}$/.test(pt)) return out(400, { error: "id" });
+    const store = getStore({ name: "staffsurvey", consistency: "strong" }), key = `f/${f}/${pt}`;
+    if (req.method === "GET") {
+      const r = await store.getWithMetadata(key, { type: "arrayBuffer" });
+      if (!r || !r.data) return out(404, { error: "none" });
+      return new Response(r.data, { status: 200, headers: { "Content-Type": (r.metadata && r.metadata.type) || "application/octet-stream", "Cache-Control": "private, max-age=31536000, immutable" } });
+    }
+    if (req.method !== "POST") return out(405, { error: "method" });
+    const buf = await req.arrayBuffer();
+    if (!buf.byteLength || buf.byteLength > 4.5 * 1024 * 1024) return out(413, { error: "size" });
+    const type = (req.headers.get("content-type") || "").slice(0, 80);
+    await store.set(key, buf, { metadata: { type: /^(image|video)\/[\w.+-]+$/.test(type) ? type : "application/octet-stream" } });
+    return out(200, { ok: true });
+  }
+  if (req.method !== "POST") return out(405, { error: "method" });
   const text = await req.text();
   if (text.length > 400_000) return out(413, { error: "too-big" });
   let b; try { b = JSON.parse(text); } catch { return out(400, { error: "bad-json" }); }
