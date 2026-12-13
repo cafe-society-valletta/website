@@ -76,7 +76,7 @@ staffsurvey.html  PRIVATE staff worksheet "LET'S GET ALL THE INFO IN EVERYONE'S 
                   v3 source = ONLY the Google Doc "Cafe Society Floor Staff Training & SOPs": 8 positions (PREP … PM BAR 2) with numbered
                   opening / during-shift / closing steps staff can edit, reorder, move between positions, add, remove; the 13 manual codes
                   (editable, add); house-knowledge topics (LSC, local legends, drag/burlesque, diva dollars, … + add topic); places per KNOW IT ALL
-                  map category; XP + levels. Built outside the repo (project files staff_survey/v3/: data.py -> data.json, shell.html,
+                  map category (13 Dec: no XP/levels; bar steps filled from the STAFF ROOM checklist + "Best guess" lines). Built outside the repo (project files staff_survey/v3/: data.py -> data.json, shell.html,
                   `SURVEY_PW=... node build.js`; copy index.html here as staffsurvey.html). Answers in localStorage "ss3-a" until SEND → netlify/functions/
                   staffsurvey.mjs (v:3) → Netlify Blobs "staffsurvey" r/<id> + Coda "Society Nightly Reports" → Staff Glossary & Info Survey (row per
                   response id; Answers JSON has `changes` = every edit in plain words). Salt fixed (salt.txt) so EXPECT stays.
