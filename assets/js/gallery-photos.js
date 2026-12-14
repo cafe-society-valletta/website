@@ -21,4 +21,7 @@ window.GALLERY_SETS = {
   "ROLL 04": { dir: "roll-04", count: 24, dl: "" },
   "ROLL 05": { dir: "roll-05", count: 27, dl: "" },
   "ROLL 06": { dir: "roll-06", count: 17, dl: "" },
+  "ROLL 07": { dir: "roll-07", count: 27, dl: "" },
+  "ROLL 08": { dir: "roll-08", count: 21, dl: "" },
+  "ROLL 09": { dir: "roll-09", count: 26, dl: "" },
 };
