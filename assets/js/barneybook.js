@@ -1,7 +1,22 @@
 /* Barney Book — live recipe search (data: assets/js/barneybook-data.js → window.BARNEY).
    List shows names only; a tap expands the recipe (name · yield/glass · ingredients · method),
    with a further "More" for notes and linked prep recipes. Deep link: barneybook.html#<slug>. */
+/* STAFF ROOM is the source (Chef, 15 Dec 2026): the team edits the book in the STAFF ROOM app, and this page reads it from
+   /barneybook.json (proxied in _redirects to STAFF ROOM's read-only barneyBookFeed server function). It waits up to 2.5 s for
+   it; if it can't get it, it uses the last copy it saw on this device, then the file barneybook-data.js (kept as the fallback). */
 (function(){
+  const KEY = "bb-feed", WAIT = 2500;
+  let started = false;
+  const start = (list) => { if(started) return; started = true; if(Array.isArray(list) && list.length) window.BARNEY = list; barneyBook(); };
+  const cached = () => { try { const c = JSON.parse(localStorage.getItem(KEY) || "null"); return c && Array.isArray(c.recipes) ? c.recipes : null; } catch(e){ return null; } };
+  const timer = setTimeout(() => start(cached()), WAIT);
+  fetch("/barneybook.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+    if(d && Array.isArray(d.recipes) && d.recipes.length){ try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), recipes: d.recipes })); } catch(e){} clearTimeout(timer); start(d.recipes); }
+    else { clearTimeout(timer); start(cached()); }
+  }).catch(() => { clearTimeout(timer); start(cached()); });
+})();
+
+function barneyBook(){
   const R = window.BARNEY || [];
   const TYPE = { sig:"Signature", classic:"Classic", prep:"Prep", food:"Food", grotto:"Grotto" };
   const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim();
@@ -368,4 +383,4 @@
   $q.value = "";   // don't keep a query the browser restored on reload
   render(); fromHash();
   window.addEventListener("hashchange", fromHash);
-})();
+}

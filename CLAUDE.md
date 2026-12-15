@@ -34,6 +34,10 @@ meetme.html       Meet Me at Society — UNLISTED (noindex, not in nav), served 
                   The tube plays assets/video/mm-intro[-desk] (once) then mm-idle[-desk] (loop), .mp4 H.264 or .webm VP9, pre-rendered
                   with the glass curve/mask/shading as drop-ins for the screen rectangle.
 
+barneybook.html   Barney Book — the house recipe book (assets/js/barneybook.js). SOURCE OF TRUTH = the STAFF ROOM app (Chef, 15 Dec 2026): the
+                  page fetches /barneybook.json (proxied in _redirects to STAFF ROOM's read-only barneyBookFeed function), waits 2.5 s, then
+                  falls back to the device's last copy, then assets/js/barneybook-data.js. Don't edit recipes in barneybook-data.js any more;
+                  edit them in STAFF ROOM (KNOW-IT-ALL > BARNEY BOOK). Comments + suggested edits: netlify/functions/barneybook.js (Coda).
 csstaffroom/      STAFF ROOM show (Café Society edition) — UNLISTED (noindex, not in nav), served at /csstaffroom. Built elsewhere
                   (cs_best_case/v3 build.py + strip_pub.py) and copied in as one index.html + img/; <base href="/csstaffroom/">
                   added so img/ paths work with or without the trailing slash. Don't hand-edit; rebuild and replace.
