@@ -6,6 +6,11 @@
    calendar only needs to be shared publicly in Google Calendar
    (Settings → Access permissions → "Make available to public" →
    "See all event details"). Zero dependencies — no build step needed.
+
+   STAFF ROOM NIGHTS (Chef, 18 Dec 2026): new nights the events manager marks READY TO SHARE in STAFF ROOM
+   (MUSIC & ACTS) come from STAFF ROOM's read-only feed (STAFFROOM_FEED) and are added to the calendar's
+   events. Only nights entered in STAFF ROOM from 18 Dec 2026 on are in that feed. If the same night (same day,
+   same title) is in both, the STAFF ROOM one shows. If the feed is down, the Google Calendar events still show.
    ========================================================= */
 "use strict";
 
@@ -15,6 +20,8 @@ const TZ = "Europe/Malta";
 // Past events stay on the calendar from the first month the site shows (October 2026) — no lifespan
 // cutoff yet (Chef, 2026-10-01). Upcoming events: the next DAYS_AHEAD days.
 const FIRST_DAY = Date.UTC(2026, 9, 1), DAYS_AHEAD = 150;
+// STAFF ROOM's sandbox for now; at STAFF ROOM's go-live (1 Jan 2027) switch to .../eventsFeed (no "Sandbox").
+const STAFFROOM_FEED = "https://europe-west1-society-staff.cloudfunctions.net/eventsFeedSandbox";
 
 // ---------- iCal parsing ----------
 function unfold(text){ return text.replace(/\r\n/g, "\n").replace(/\n[ \t]/g, ""); }
@@ -171,7 +178,38 @@ function occurrences(ev, from, to){
   return out;
 }
 
+// ---------- STAFF ROOM nights ----------
+const norm = t => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+const https = u => { try { return new URL(u).protocol === "https:" ? u : null; } catch { return null; } };
+function fromStaffRoom(n){
+  const item = { date: n.date, title: n.title, time: n.time || "" };
+  if (n.blurb) item.text = n.blurb;
+  if (https(n.poster)) item.poster = n.poster;
+  const socials = [], links = [];
+  if (https(n.ticketUrl)) links.push({ url: n.ticketUrl, label: "Tickets" });
+  for (const url of n.links || []){
+    if (!https(url)) continue;
+    let u = null; try { u = new URL(url); } catch {}
+    const s = u && !isVideo(u) ? social(url) : null;
+    if (s){ socials.push(s); continue; }
+    links.push(u && isVideo(u) ? { url, label: "Watch" } : { url });
+  }
+  if (socials.length) item.socials = socials;
+  if (links.length){ item.links = links; item.link = links[0].url; if (links[0].label) item.linkLabel = links[0].label; }
+  return item;
+}
+async function staffRoomNights(){
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
+  try {
+    const res = await fetch(STAFFROOM_FEED, { signal: ctl.signal, headers: { "User-Agent": "cafesocietyvalletta.com" } });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data && data.events) ? data.events.filter(n => n && /^\d{4}-\d{2}-\d{2}$/.test(n.date) && n.title).map(fromStaffRoom) : [];
+  } catch { return []; } finally { clearTimeout(t); }
+}
+
 exports.handler = async () => {
+  const fromSR = staffRoomNights();   // starts now, alongside the calendar
   try {
     const res = await fetch(FEED, { headers: { "User-Agent": "cafesocietyvalletta.com" } });
     if (!res.ok) throw new Error(`feed ${res.status}`);
@@ -210,6 +248,11 @@ exports.handler = async () => {
         events.push(item);
       }
     }
+    // STAFF ROOM nights in the same window; a calendar event with the same day + title gives way to it
+    const sr = (await fromSR).filter(n => { const d = Date.parse(n.date + "T12:00:00Z"); return d >= from.getTime() && d <= to.getTime() + 864e5; });
+    const taken = new Set(sr.map(n => n.date + "|" + norm(n.title)));
+    for (let i = events.length - 1; i >= 0; i--) if (taken.has(events[i].date + "|" + norm(events[i].title))) events.splice(i, 1);
+    events.push(...sr);
     events.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 
     return {
@@ -218,6 +261,9 @@ exports.handler = async () => {
       body: JSON.stringify({ updated: now.toISOString(), events })
     };
   } catch (err) {
+    // the calendar is down: still show the STAFF ROOM nights if there are any
+    const sr = await fromSR.catch(() => []);
+    if (sr.length) return { statusCode: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" }, body: JSON.stringify({ updated: new Date().toISOString(), events: sr }) };
     return { statusCode: 502, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ error: String(err.message || err) }) };
   }
 };
