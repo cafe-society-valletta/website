@@ -105,6 +105,10 @@ netlify/functions/events.js  Netlify Function (zero-dependency, no build step): 
                         "More info" (short text on its line, e.g. "Tickets:", becomes the label); YouTube/Vimeo → "Watch",
                         cafesocietyvalletta gallery URL → "Photos"; several links allowed. Feed starts 1 Oct 2026 (FIRST_DAY)
                         and keeps all past events (no lifespan yet); past days show faded, kicker "Past event:".
+                        STAFF ROOM NIGHTS (Chef, 18 Dec 2026): it also reads STAFF ROOM's read-only feed (STAFFROOM_FEED,
+                        sandbox eventsFeedSandbox until STAFF ROOM's go-live, then eventsFeed): new nights the events manager
+                        marks READY TO SHARE in MUSIC & ACTS (only nights entered from 18 Dec 2026 on). Same day + same title in
+                        both = the STAFF ROOM one shows. Feed down = calendar events only.
                         Photo Lab deep link: /photolab#<data-slug> opens that roll (e.g. #qlv-pride).
 assets/js/grain.js     Film-grain layer (8 tiles in assets/img/grain/, 12 fps, mix-blend screen so only dark areas get grain).
                         REMOVED from all pages on Chef's request (Oct 2026); file kept in case it comes back — re-add
