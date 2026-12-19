@@ -271,6 +271,8 @@
     };
     if (ev.poster && ev.posterFit !== "contain"){ img.src = ev.poster; img.alt = `${ev.title} poster`; img.onerror = () => { img.onerror = null; useLogo(); }; }
     else useLogo();
+    // tap the poster = full screen, pinch to zoom (Chef, 19 Dec 2026); the logo stand-ins don't open
+    img.addEventListener("click", e => { if (img.classList.contains("logo")) return; e.stopPropagation(); posterFull(img.src, img.alt); });
     detail.querySelector(".when .date").textContent = `${DAY_NAMES[d.getDay()]} ${d.getDate()} ${MONTH_NAMES[d.getMonth()].slice(0,3)}`;
     const tEl = detail.querySelector(".when .time"); if (ev.time) tEl.textContent = ev.time; else tEl.remove();
     // location (from the calendar event's Location field; defaults to the bar) → opens in Google Maps
@@ -319,15 +321,89 @@
     flight.onfinish = () => { flight = null; clearTimeout(landTimer); landed(); };
     flight.oncancel = () => { flight = null; clearTimeout(landTimer); layout.classList.remove("flying"); };
   }
+  // FULL-SCREEN POSTER (Chef, 19 Dec 2026): tapping the poster in the open event shows it whole on black.
+  // Pinch (or the mouse wheel) zooms up to 5x, drag moves it when zoomed, double-tap / double-click zooms 2.5x and back.
+  // A tap that doesn't move, the plain x or Escape closes it and leaves the event open underneath.
+  let full = null;
+  function posterFull(src, alt){
+    if (full) return;
+    const v = el("div", "ev-full");
+    v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", alt || "Poster");
+    v.innerHTML = `<img alt=""><button class="x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 14 14"><path d="M1 1 L13 13 M13 1 L1 13" fill="none" stroke="#FFFFFF" stroke-width="1.4"/></svg></button>`;
+    const im = v.querySelector("img"); im.src = src; im.alt = alt || "";
+    document.body.appendChild(v); full = v;
+    requestAnimationFrame(() => v.classList.add("on"));
+    let k = 1, x = 0, y = 0;
+    const pts = new Map(); let g = null, moved = false, lastTap = 0;
+    const fit = () => {                       // keep the zoomed poster over the screen (no flying off the edge)
+      if (k <= 1){ k = 1; x = 0; y = 0; }
+      else { const w = im.offsetWidth * k, h = im.offsetHeight * k, mx = Math.max(0, (w - innerWidth) / 2), my = Math.max(0, (h - innerHeight) / 2);
+        x = Math.min(mx, Math.max(-mx, x)); y = Math.min(my, Math.max(-my, y)); }
+    };
+    const draw = () => { im.style.transform = `translate(${x}px, ${y}px) scale(${k})`; v.classList.toggle("zoomed", k > 1); };
+    const zoomTo = (nk, cx, cy) => {          // zoom about a screen point
+      nk = Math.min(5, Math.max(1, nk));
+      const ox = cx - innerWidth / 2, oy = cy - innerHeight / 2;
+      x = ox - (ox - x) * nk / k; y = oy - (oy - y) * nk / k; k = nk; fit(); draw();
+    };
+    const close = () => {
+      if (full !== v) return; full = null;
+      document.removeEventListener("keydown", onKey, true);
+      v.classList.remove("on"); setTimeout(() => v.remove(), 200);
+      if (detail) { const x0 = detail.querySelector(".x"); if (x0) x0.focus({ preventScroll:true }); }
+    };
+    const onKey = e => { if (e.key === "Escape"){ e.stopPropagation(); close(); } };
+    document.addEventListener("keydown", onKey, true);
+    v.querySelector(".x").addEventListener("click", e => { e.stopPropagation(); close(); });
+    v.querySelector(".x").focus({ preventScroll:true });
+    v.addEventListener("pointerdown", e => {
+      if (e.target.closest(".x")) return;
+      pts.set(e.pointerId, { x:e.clientX, y:e.clientY }); v.setPointerCapture(e.pointerId);
+      if (pts.size === 1) moved = false;
+      const p = [...pts.values()];
+      g = p.length > 1 ? { d:Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y), k, cx:(p[0].x + p[1].x) / 2, cy:(p[0].y + p[1].y) / 2, x, y }
+                       : { sx:e.clientX, sy:e.clientY, x, y };
+    });
+    v.addEventListener("pointermove", e => {
+      if (!pts.has(e.pointerId) || !g) return;
+      pts.set(e.pointerId, { x:e.clientX, y:e.clientY });
+      const p = [...pts.values()];
+      if (p.length > 1 && g.d){
+        moved = true;
+        const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y), cx = (p[0].x + p[1].x) / 2, cy = (p[0].y + p[1].y) / 2;
+        k = g.k; x = g.x + (cx - g.cx); y = g.y + (cy - g.cy);
+        zoomTo(g.k * d / g.d, cx, cy);
+      } else if (p.length === 1 && g.sx !== undefined){
+        if (Math.hypot(e.clientX - g.sx, e.clientY - g.sy) > 6) moved = true;
+        if (k > 1){ x = g.x + e.clientX - g.sx; y = g.y + e.clientY - g.sy; fit(); draw(); }
+      }
+    });
+    const up = e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.delete(e.pointerId);
+      if (pts.size === 1){ const [p] = [...pts.values()]; g = { sx:p.x, sy:p.y, x, y }; return; }   // pinch -> one finger: carry on dragging
+      g = null;
+      if (moved || e.type === "pointercancel") return;
+      const now = Date.now();
+      if (now - lastTap < 300){ lastTap = 0; clearTimeout(v._t); zoomTo(k > 1 ? 1 : 2.5, e.clientX, e.clientY); return; }
+      lastTap = now;
+      clearTimeout(v._t); v._t = setTimeout(() => { if (k === 1) close(); }, 300);   // single tap (not zoomed) closes
+    };
+    v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up);
+    v.addEventListener("wheel", e => { e.preventDefault(); zoomTo(k * Math.exp(-e.deltaY * .0025), e.clientX, e.clientY); }, { passive:false });
+    v.addEventListener("click", e => e.stopPropagation());   // never reaches the event's tap-anywhere-closes
+    addEventListener("resize", () => { if (full === v){ fit(); draw(); } });
+  }
+
   // a click/tap anywhere closes the open poster (Chef) — except links (location, artist icons, More info, menu)
   // and other events' thumbnails, which switch to that event instead
   if (detail){
     document.addEventListener("click", e => {
       if (!layout || !layout.classList.contains("open")) return;
-      if (e.target.closest("a, .thumb")) return;
+      if (full || e.target.closest("a, .thumb, .ev-full")) return;
       hideDetail();
     });
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && layout && layout.classList.contains("open")) hideDetail(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !full && layout && layout.classList.contains("open")) hideDetail(); });
     wide.addEventListener("change", () => document.body.classList.toggle("ev-open", !wide.matches && layout.classList.contains("open")));
   }
 

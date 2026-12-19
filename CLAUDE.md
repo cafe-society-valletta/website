@@ -116,6 +116,10 @@ netlify/functions/events.js  Netlify Function (zero-dependency, no build step): 
                         marks READY TO SHARE in MUSIC & ACTS (only nights entered from 18 Dec 2026 on). Same day + same title in
                         both = the STAFF ROOM one shows. Feed down = calendar events only.
                         Photo Lab deep link: /photolab#<data-slug> opens that roll (e.g. #qlv-pride).
+                        FULL-SCREEN POSTER (Chef, 19 Dec 2026): tapping the poster in the open event shows it whole on black
+                        (.ev-full, posterFull in events.js): pinch / wheel zoom to 5x, drag when zoomed, double-tap 2.5x; a tap,
+                        the plain x or Escape closes it and leaves the event open. Logo stand-ins don't open. Tap anywhere else
+                        still closes the event. STAFF ROOM posters are A4 portrait (its crop guide).
 assets/js/grain.js     Film-grain layer (8 tiles in assets/img/grain/, 12 fps, mix-blend screen so only dark areas get grain).
                         REMOVED from all pages on Chef's request (Oct 2026); file kept in case it comes back — re-add
                         <script src="assets/js/grain.js" defer></script> to a page to turn it on.
