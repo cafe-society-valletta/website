@@ -137,11 +137,51 @@ ol.steps{list-style:none;margin:0;padding:0}
 .lb .x{position:fixed;top:12px;right:16px;font-size:28px;color:#fff;background:none;border:0;cursor:pointer}
 .legend{font-size:12px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap;margin:6px 0}
 .legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+/* ---- Part 6: staff cocktail survey ---- */
+.ckb{display:flex;gap:5px;margin:10px 0 4px}
+.ckb i{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.ckb i.on{background:var(--fg)}
+.ckq{position:fixed;inset:0;z-index:15;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.ckq[hidden]{display:none}
+.ckin{max-width:640px;min-height:100%;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.cktop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.cktop .pill{min-height:44px;padding:5px 14px;font-size:14px}
+.ckq h1{margin:4px 0 6px;font-size:34px;overflow-wrap:anywhere}
+.ckq h1:focus{outline:none}
+.ckq .ing{color:#cfcabe;font-size:14px;margin:0 0 12px}
+.ckcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.ckcard label{display:block;font-size:22px;line-height:1.25;font-weight:400;margin:8px 0 4px}
+.ckcard .hint{font-size:14px;color:var(--mute);margin:0}
+.ckcard textarea{min-height:120px;margin-top:14px}
+.ckcard textarea.short{min-height:60px}
+.ckcard label.ckup{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;margin:14px 0 0;border:1px dashed var(--mute);border-radius:12px;font-size:16px;cursor:pointer;position:relative}
+.ckup .plus{font-size:34px;line-height:1;font-weight:250}
+.ckup input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ckup:focus-within{border-color:var(--fg);border-style:solid}
+.ckimg{margin-top:14px;text-align:center}
+.ckimg img{display:block;max-width:100%;max-height:300px;margin:0 auto;border-radius:10px}
+.ckcard .err:empty{display:none}
+.ckact{display:flex;gap:10px}
+.ckact .btn{flex:1;min-height:48px}
+.ckmore{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.ckl{font:inherit;font-size:14px;color:#cfcabe;background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ckl:disabled{opacity:.35;cursor:default}
+.ckstack{display:grid;gap:10px;margin-top:20px}
+.ckstack .btn{min-height:48px}
+.ckrow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;font:inherit;text-align:left;color:var(--fg);background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;cursor:pointer}
+.ckrow span:last-child{font-size:13px;color:var(--mute);white-space:nowrap}
+.ckrow.part span:last-child{color:var(--fg)}
+.ckrow.done span:last-child{color:var(--fg)}
+.ckq button:focus-visible,.ck-sec button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+@media (hover:hover){.ckrow:hover{background:var(--card)}}
+.cktop1{margin:14px 0 24px}
+.cktop1 .btn{width:100%;min-height:48px;margin-top:12px}
+.cslogo{display:block;width:150px;height:auto;margin:8px 0 0}
 </style>
 </head>
 <body>
 <div id="gate">
-  <div class="k">Café Society · staff only</div>
+  <img class="cslogo" src="/assets/img/p-home-logo.png" alt="Café Society Valletta">
   <h1>LET'S GET ALL THE INFO IN EVERYONE'S HEADS WRITTEN DOWN</h1>
   <p class="small">Your name, then the password from Jake.</p>
   <form id="gf"><input id="gname" type="text" autocomplete="name" placeholder="Your name" maxlength="60" style="margin-bottom:10px" required autofocus>
@@ -160,7 +200,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
 const uid = () => "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-let D, KEY, A, ORIG = {}, lastXP = null;
+let UPDATE = null; let D, KEY, A, ORIG = {}, lastXP = null;
 
 async function unlock(pw) {
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.trim()), "PBKDF2", false, ["deriveBits"]);
@@ -194,9 +234,9 @@ function fresh() {
 }
 function load() {
   try { A = JSON.parse(localStorage.getItem("ss3-a") || "null"); } catch { A = null; }
-  if (!A || !A.pos) A = fresh();
-  for (const p of D.pos) for (const [k] of LISTS) for (const s of p[k]) ORIG[s.id] = { t: s.t, src: s.src, pos: p.id, list: k };
-  for (const x of D.info) for (const s of x.pts) ORIG[s.id] = { t: s.t, sec: x.id };
+  if (!A || !A.pos) { A = fresh(); A.base = D.base; } else { A = migrate(A); localStorage.setItem("ss3-a", JSON.stringify(A)); }
+  for (const p of D.pos) for (const [k] of LISTS) for (const s of p[k]) ORIG[s.id] = { t: s.t, src: s.src, upd: s.upd, pos: p.id, list: k };
+  for (const x of D.info) for (const s of x.pts) ORIG[s.id] = { t: s.t, upd: s.upd, sec: x.id };
   for (const g of D.gloss) ORIG[g.id] = { term: g.term, def: g.def };
 }
 const save = () => { A.savedAt = new Date().toISOString(); localStorage.setItem("ss3-a", JSON.stringify(A)); score(); };
@@ -238,10 +278,11 @@ function changes() {
   return { out, steps, gl, info, places: A.places.filter(p => (p.name || "").trim()).length };
 }
 function score() {
-  const c = changes(), n = c.out.length + c.places + [A.other, A.ask && A.ask.up, A.ask && A.ask.advice].filter(x => (x || "").trim()).length;
+  const ckn = A.ck ? ckAnswers(A.ck).reduce((s, x) => s + x.answers.length, 0) : 0;
+  const c = changes(), n = ckn + c.out.length + c.places + [A.other, A.ask && A.ask.up, A.ask && A.ask.advice].filter(x => (x || "").trim()).length;
   $("#xp").textContent = n ? `${n} change${n > 1 ? "s" : ""} so far` : "Nothing changed yet";
   $("#lvl").textContent = A.sentAt ? "Sent · you can send again" : "Saved on this phone";
-  const got = { q1: c.steps > 0, q2: c.gl > 0, q3: c.info > 0, q4: c.places > 0, q5: [A.other, A.ask && A.ask.up, A.ask && A.ask.advice].some(x => (x || "").trim()) };
+  const got = { q1: c.steps > 0, q2: c.gl > 0, q3: c.info > 0, q4: c.places > 0, q6: ckn > 0, q5: [A.other, A.ask && A.ask.up, A.ask && A.ask.advice].some(x => (x || "").trim()) };
   for (const [q, on] of Object.entries(got)) { const a = $(`.nav a[href="#${q}"]`); if (a) a.classList.toggle("got", on); }
   for (const p of D.pos) { const m = $(`#pos-${p.id} .meta`); if (!m) continue; const k = c.out.filter(o => (o.where || "").startsWith(p.name + " ·")).length;
     m.textContent = `${LISTS.reduce((s, [k]) => s + A.pos[p.id][k].filter(s => !s.del).length, 0)} steps` + (k ? ` · ${k} change${k > 1 ? "s" : ""}` : ""); }
@@ -317,7 +358,7 @@ function listHTML(w, emptyMsg) {
     return `<li class="st ${cls}" data-i="${i}"><span class="n">${s.del ? "×" : n}</span>
       <textarea rows="1" ${s.del ? "readonly" : ""} placeholder="Write the step">${esc(s.t)}</textarea>
       <span></span>${mediaHTML(s.media)}<span class="up"></span>
-      <div class="foot"><span class="src">${o && o.src ? (o.src.startsWith("Best guess") ? `<em class="bg">Best guess: check it</em>` : `From: ${esc(o.src)}`) : o ? "" : "Added by you"}</span><span class="tools">${s.del ? `<button class="ib" data-a="undo" title="Put it back">↺</button>` :
+      <div class="foot"><span class="src">${o && o.upd ? `${o.upd === "new" ? "New" : o.upd === "moved" ? "Moved here" : "Updated"} 19 Dec` : o && o.src ? (o.src.startsWith("Best guess") ? `<em class="bg">Best guess: check it</em>` : `From: ${esc(o.src)}`) : o ? "" : "Added by you"}</span><span class="tools">${s.del ? `<button class="ib" data-a="undo" title="Put it back">↺</button>` :
         `<button class="ib" data-a="att" title="Add a photo, GIF or video">📎</button><button class="ib" data-a="up" title="Move up" ${i === 0 ? "disabled" : ""}>↑</button><button class="ib" data-a="down" title="Move down" ${i === items.length - 1 ? "disabled" : ""}>↓</button>${w.kind === "pos" ? `<button class="ib" data-a="mv" title="Move to another position">⇄</button>` : ""}<button class="ib" data-a="del" title="Remove">×</button>`}</span></div></li>`;
   }).join("");
   return `<ol class="steps">${lis || `<li class="empty">${esc(emptyMsg)}</li>`}</ol><button class="add" data-a="add">+ Add a step</button>`;
@@ -350,13 +391,280 @@ function mount(box, w, emptyMsg) {
   box.querySelector('[data-a="add"]').onclick = () => { arr(w).push({ id: uid(), t: "" }); mount(box, w, emptyMsg); const t = box.querySelectorAll(".st textarea"); t[t.length - 1].focus(); };
 }
 
+// ---------- Part 6: STAFF COCKTAIL SURVEY (Chef, 19 Dec 2026) ----------
+// Cocktails = signature + classic lists in the "Cafe Society menu, summer 2026" Google Doc (17 Dec 2026). Questions = Chef's list, [question, hint].
+const CK_NEED = 5;
+const CK_LIST = [
+  ["s", "Basil Fawlty", "Gin, lime, sugar, basil"],
+  ["s", "Cuban Gringo", "Dark rum, lime, ginger, chili, topped with ginger beer"],
+  ["s", "Thyme is of the Essence", "Gin, lemon, fresh thyme, raspberry, topped with ginger beer"],
+  ["s", "Rhymes with Orange", "Cointreau, lemon, ruby port, cinnamon & saffron honey, Angostura bitters"],
+  ["s", "Orson Welles", "Blueberry-infused gin, Cynar, Punt e Mes vermouth, orange bitters"],
+  ["s", "Pea-sco Sour", "Pisco, gin, sugar snap peas, lime, aquafaba"],
+  ["s", "Aztec Julep", "Tequila, homemade tepache, mint, lime, pineapple syrup"],
+  ["s", "I Know the Owner", "Mezcal, Aperol, Cynar, lime"],
+  ["s", "Sesame Street", "Toasted sesame-infused cognac, lemon, Cointreau, bergamot, carob, sesame seeds"],
+  ["s", "Cheers, Maté", "Tequila, passionfruit, fresh orange, maté tea syrup, lime, aquafaba"],
+  ["s", "Gang Bang", "Jalapeño-infused gin, mango, basil, lemon, lavender, Earl Grey tea"],
+  ["s", "Lentini Nº 2", "Olive oil-washed vodka, chamomile-infused grappa, orange-fire bitters, pepperoncino oil"],
+  ["s", "Hive Mind", "Kako gin, Maltese honey liqueur, limoncello, rosemary bitters"],
+  ["s", "Farewell, Peaches!", "Gin, yellow Chartreuse, peach honey, lime, cucumber"],
+  ["s", "Monte de Venus", "Tequila, Branca Menta, Liquore Strega, kiwi, agave, lime"],
+  ["s", "Agua de los Perros", "Mezcal, IPA, grapefruit, hibiscus, lime, agave, tajin & hibiscus salt rim"],
+  ["s", "Skinwalker", "Rosemary & shiitake sherry, kiwi & tarragon sambuca, Suze"],
+  ["s", "Daddy Issues", "Rye whiskey, PX & fino sherries, homemade Tami vermouth, cacao bitters"],
+  ["s", "Guava Girl", "Camembert-washed white rum, guava, Frangelico, whey"],
+  ["s", "Mulled Wine", "Red wine, citrus juice and zest, house blend of herbs and spices, cognac"],
+  ["s", "Hot Toddy", "Scotch whiskey, saffron & cinnamon honey, ginger, lemon"],
+  ["s", "Lyc Me", "White rum, lychee, chili, pear, lime, cinnamon & saffron honey, fire bitters"],
+  ["s", "MargaRETTA", "A classic margarita in a pint glass, Gozo salt rim and a whole bottle of Stretta lager"],
+  ["c", "Espresso Martini", "Vodka, fresh espresso, hazelnut, sugar"],
+  ["c", "Moscow Mule", "Vodka, lime, fresh ginger, topped with ginger beer"],
+  ["c", "Mojito", "White rum, lime, fresh mint, topped with soda and Angostura bitters"],
+  ["c", "Amaretto Sour", "Amaretto, bourbon, lemon, sugar, aquafaba, Angostura bitters"],
+  ["c", "Grotto Martinez", "Gin, homemade Tami vermouth, bajtra, grapefruit bitters"],
+  ["c", "Bloody Mary", "Vodka, house Bloody Mary mix, lemon, tomato, hot sauce on the side"],
+  ["c", "Spicy Margarita", "Tequila, lime, Ancho Reyes, fresh chili, agave, chili salt rim"],
+  ["c", "IPAloma", "Tequila, IPA & grapefruit cordial, lime, topped with soda, Gozo salt rim"],
+  ["c", "Manhattan", "Rye whiskey, rosso vermouth, Grand Marnier, orange bitters, Angostura bitters"],
+  ["c", "Piña Colada", "White rum, coconut cream, pineapple, CocoAmaro, lime, pineapple syrup"],
+].map(([k, n, i]) => ({ id: n.normalize("NFD").replace(/[^a-z0-9]/gi, "").toLowerCase(), k, n, i }));
+const CK_IMG = { meme: 1 };   // questions answered with an image (words optional)
+const CK_Q = {   // keys are what answers are saved under: keep them if the wording changes
+  star: ["What is its star sign and why?"],
+  moment: ["“It tastes like the moment when…”"],
+  lovechild: ["“This cocktail is the love-child of ______ and ______”", "Without using any food or drink items"],
+  dress: ["If it was a person, how would it dress?"],
+  guilty: ["What would be its guilty pleasure?"],
+  meme: ["What meme best represents this cocktail?"],
+  job: ["If it were a person, what would be this cocktail’s profession?"],
+  scene: ["Name a scene from a movie or TV show this cocktail reminds you of"],
+  emoji: ["What three emojis best sum up this cocktail’s vibe/personality?", "Without using any of the food or drink ones"],
+  customer: ["To you, what does this cocktail say about the customer who is ordering it?"],
+  animal: ["What is this cocktail’s spirit animal?"],
+  place: ["What would be the perfect location/occasion to drink this cocktail?"],
+  sound: ["What is this cocktail’s soundtrack?"],
+  better: ["What is this cocktail slightly better than?"],
+  pokemon: ["What Pokémon is this cocktail?"],
+  enemy: ["What is this cocktail’s sworn enemy?"],
+  dating: ["What would be its dating profile bio, and on which dating app?"],
+  vehicle: ["If this cocktail was a vehicle, what would it be and what condition would it be in?"],
+  character: ["Which fictional character, dead or alive, would order this cocktail?"],
+  never: ["“Never order this cocktail if…”"],
+  rename: ["If you had to rename it, what would this cocktail be called?"],
+  warning: ["What warning label or disclaimer should come with this drink?"],
+  memory: ["Do you have any funny or notable memories of this cocktail, the bartender who created it or someone who ordered it?"],
+  fact: ["Any funny or interesting facts you know about the cocktail or where it came from?"],
+  wish: ["What is something about the cocktail or how it’s made that you wish more people knew?"],
+  dislike: ["What is your biggest pet peeve about this cocktail?"],
+  myth: ["What are common misconceptions about the cocktail?"],
+};
+// state: get() returns {cur, ord:[cocktail ids, shuffled once per person], c:{<cocktail id>:{o:[question keys, shuffled once], a:{key:text}, m:{key:uploaded image}, i, seen}}}; save() stores it
+const ckHas = (c, k) => (c.a[k] || "").trim() !== "" || !!(c.m && c.m[k]);
+// upload(file, say) stores an image and resolves to its record; urlOf(record) resolves to something an <img> can show
+function cocktailSurvey({ root, get, save, send, upload, urlOf }) {
+  const QN = Object.keys(CK_Q).length, N = CK_LIST.length;
+  const cnt = id => { const c = get().c[id]; return c ? Object.keys(CK_Q).filter(k => ckHas(c, k)).length : 0; };
+  const done = id => cnt(id) >= CK_NEED;
+  const doneN = () => CK_LIST.filter(x => done(x.id)).length;
+  const box = document.createElement("div");
+  box.className = "ckq"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Staff cocktail survey");
+  document.body.appendChild(box);
+  const q = s => box.querySelector(s);
+  const shuffle = o => { for (let i = o.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+  function order() { // this person's cocktail order; survives a change to the menu list
+    const s = get(), ids = CK_LIST.map(x => x.id), old = (s.ord || []).filter(id => ids.includes(id));
+    if (old.length < N) s.ord = [...old, ...shuffle(ids.filter(id => !old.includes(id)))]; else s.ord = old;
+    return s.ord.map(id => CK_LIST.find(x => x.id === id));
+  }
+  function state(id) {
+    const s = get(); let c = s.c[id];
+    if (!c) {
+      c = s.c[id] = { o: shuffle(Object.keys(CK_Q)), a: {}, i: 0 };
+    }
+    return c;
+  }
+  const pips = n => `<div class="ckb" aria-hidden="true">${Array.from({ length: CK_NEED }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div>`;
+  const status = n => n >= CK_NEED ? `Complete · ${n} answered` : `${n} of ${CK_NEED} answered`;
+  const top = left => `<div class="cktop">${left}<button class="pill" data-x>Save &amp; close</button></div>`;
+  const show = (html, focus) => {
+    box.innerHTML = `<div class="ckin">${html}</div>`; box.scrollTop = 0;
+    q("[data-x]").onclick = close;
+    const l = q("[data-list]"); if (l) l.onclick = list;
+    const t = q(focus || "h1"); if (t) { if (!focus) t.tabIndex = -1; t.focus({ preventScroll: !focus }); }
+  };
+  const ALL = `<button class="pill" data-list>All cocktails</button>`;
+  const cur = () => CK_LIST.find(x => x.id === get().cur) || order()[0];
+  // next unfinished cocktail after this one in their order, wrapping round
+  function nextC(id) { const L = order(), at = L.findIndex(x => x.id === id); for (let k = 1; k < N; k++) { const x = L[(at + k) % N]; if (!done(x.id)) return x; } return null; }
+  function go(id) { // open a cocktail where they left it: on an unanswered question
+    const s = get(); s.cur = id; const c = state(id);
+    if (c.i >= QN || ckHas(c, c.o[c.i])) { const j = c.o.findIndex((k, i) => i >= c.i && !ckHas(c, k)); c.i = j < 0 ? QN : j; }
+    save(); c.i >= QN ? end() : ask();
+  }
+  function skipTo() { const x = nextC(cur().id); x ? go(x.id) : list(); }
+  function ask(typing) {
+    const x = cur(), c = state(x.id), k = c.o[c.i], [text, hint] = CK_Q[k];
+    show(`${top(ALL)}
+      <div class="k">${x.k === "s" ? "Signature" : "Classic"} · cocktail ${order().indexOf(x) + 1} of ${N}</div>
+      <h1>${esc(x.n)}</h1><p class="ing">${esc(x.i)}</p><div data-p></div>
+      <div class="ckcard"><div class="k">Question ${c.i + 1} of ${QN}</div><label for="cka">${esc(text)}</label>${hint ? `<p class="hint">${esc(hint)}</p>` : ""}
+      ${CK_IMG[k] ? `<div data-img></div>` : ""}<textarea id="cka" maxlength="2000" ${CK_IMG[k] ? `class="short" aria-label="Describe the image (optional)" placeholder="Or describe it in words"` : `placeholder="Type your answer"`}>${esc(c.a[k] || "")}</textarea></div>
+      <div class="ckact"><button class="btn ghost" data-skip>Skip</button><button class="btn" data-next>Next</button></div>
+      <div class="ckmore"><button class="ckl" data-back ${c.i ? "" : "disabled"}>Previous question</button><button class="ckl" data-sc>Go to next cocktail</button></div>`, typing ? "#cka" : null);
+    let busy = false;
+    const ta = q("#cka"), draw = () => {
+      const n = cnt(x.id), t = ckHas(c, k);
+      q("[data-p]").innerHTML = pips(n) + `<div class="small">${status(n)}</div>`;
+      q("[data-next]").disabled = busy || !t; q("[data-skip]").disabled = busy || t;
+    };
+    draw();
+    const ib = q("[data-img]");
+    const drawImg = err => {
+      const m = c.m && c.m[k];
+      ib.innerHTML = (m ? `<div class="ckimg"><img alt="Your image"><button class="ckl" data-rm>Remove image</button></div>` : `<label class="ckup"><input type="file" accept="image/*"><span class="plus" aria-hidden="true">+</span><span data-t>Upload an image</span></label>`) + `<p class="small err" role="alert">${esc(err || "")}</p>`;
+      if (m) {
+        urlOf(m).then(u => { const im = ib.querySelector("img"); if (im) im.src = u; }).catch(() => { const im = ib.querySelector("img"); if (im) im.replaceWith("Image saved, but it can't be shown right now."); });
+        ib.querySelector("[data-rm]").onclick = () => { delete c.m[k]; save(); draw(); drawImg(); };
+      } else ib.querySelector("input").onchange = async e => {
+        const file = e.target.files[0]; if (!file) return;
+        if (!/^image\//.test(file.type)) return drawImg("That's not an image. Try a photo, screenshot or GIF.");
+        if (file.type === "image/gif" && file.size > 4 * 1024 * 1024) return drawImg("That GIF is over 4 MB. Try a smaller one or a screenshot of it.");
+        if (file.size > 20 * 1024 * 1024) return drawImg("That image is over 20 MB. Try a smaller one.");
+        busy = true; e.target.disabled = true; draw();
+        const say = s => { const el = ib.querySelector("[data-t]"); if (el) el.textContent = s; }; say("Uploading…");
+        let err; try { const r = await upload(file, say); (c.m = c.m || {})[k] = r; save(); } catch { err = "The upload didn't work. Check your signal and try again."; }
+        busy = false; if (ib.isConnected) { draw(); drawImg(err); }
+      };
+    };
+    if (ib) drawImg();
+    ta.oninput = () => { if (ta.value.trim()) c.a[k] = ta.value; else delete c.a[k]; save(); draw(); };
+    const step = viaNext => {
+      c.i++; 
+      if (viaNext && done(x.id) && !c.seen) { c.seen = true; save(); return complete(); }
+      save(); c.i >= QN ? end() : ask(viaNext);
+    };
+    q("[data-next]").onclick = () => step(true);
+    q("[data-skip]").onclick = () => step(false);
+    q("[data-back]").onclick = () => { c.i--; save(); ask(); };
+    q("[data-sc]").onclick = skipTo;
+  }
+  function wireNext() { const b = q("[data-nc]"); if (b) b.onclick = skipTo; }
+  const nextBtn = (x, cls) => { const y = nextC(x.id); return y ? `<button class="btn ${cls}" data-nc>Next: ${esc(y.n)}</button>` : ""; };
+  function complete() {
+    const x = cur(), c = state(x.id), left = c.o.filter(k => !ckHas(c, k)).length, all = doneN() === N;
+    show(`${top(ALL)}<div class="k">${all ? "That’s every cocktail on the menu" : `${doneN()} of ${N} cocktails complete`}</div><h1>${esc(x.n)}: complete</h1>${pips(CK_NEED)}
+      <p>${all ? "You’ve finished the whole list. Send your answers so we get them." : `Got more to say about this one? There are ${left} questions left.`}</p>
+      <div class="ckstack">${all ? `<button class="btn" data-send>Send my answers</button>` : nextBtn(x, "")}<button class="btn ghost" data-more>Keep answering this one</button></div><p class="small" data-m role="status"></p>`);
+    wireNext(); wireSend();
+    q("[data-more]").onclick = () => go(x.id);
+  }
+  function end() { // every question has been shown once
+    const x = cur(), c = state(x.id), n = cnt(x.id), sk = QN - n, need = CK_NEED - n;
+    show(`${top(ALL)}<div class="k">End of the questions</div><h1>${esc(x.n)}</h1>${pips(n)}<div class="small">${status(n)}</div>
+      <p>${need > 0 ? `${need} more answer${need > 1 ? "s" : ""} to complete this one. Have another look at the ones you skipped, or come back to it later.` : sk ? `You skipped ${sk}. Want another look?` : "You answered every single question."}</p>
+      <div class="ckstack">${sk ? `<button class="btn ${need > 0 ? "" : "ghost"}" data-again>Show me the skipped ones</button>` : ""}${nextBtn(x, need > 0 ? "ghost" : "")}<button class="btn ghost" data-list>All cocktails</button></div>`);
+    box.querySelectorAll("[data-list]").forEach(b => b.onclick = list); wireNext();
+    const ag = q("[data-again]"); if (ag) ag.onclick = () => { c.o = [...c.o.filter(k => ckHas(c, k)), ...c.o.filter(k => !ckHas(c, k))]; c.i = n; save(); ask(); };
+  }
+  function list() {
+    const row = x => { const n = cnt(x.id); return `<button class="ckrow ${n >= CK_NEED ? "done" : n ? "part" : ""}" data-c="${x.id}"><span>${esc(x.n)}</span><span>${n ? status(n) : "Not started"}</span></button>`; };
+    show(`${top(`<span class="small">${doneN()} of ${N} complete</span>`)}<h1>All cocktails</h1><p class="small">Pick any one. ${CK_NEED} answers completes it, and you can always come back and add more.</p>
+      <div class="k" style="margin-top:18px">Signature cocktails</div>${CK_LIST.filter(x => x.k === "s").map(row).join("")}
+      <div class="k" style="margin-top:26px">Classic cocktails</div>${CK_LIST.filter(x => x.k === "c").map(row).join("")}
+      <div class="ckstack"><button class="btn" data-send>Send my answers</button></div><p class="small" data-m role="status"></p>`);
+    box.querySelectorAll("[data-c]").forEach(b => b.onclick = () => go(b.dataset.c)); wireSend();
+  }
+  function wireSend() { const b = q("[data-send]"), m = q("[data-m]"); if (b) b.onclick = async () => { b.disabled = true; m.textContent = "Sending…"; m.textContent = await send(); b.disabled = false; }; }
+  let from = null;
+  function open() { from = document.activeElement; box.hidden = false; document.documentElement.style.overflow = "hidden"; welcome(); }
+  function welcome() { // first screen after the button
+    const any = CK_LIST.some(x => cnt(x.id)), x = cur();
+    show(`<div class="cktop"><span></span><button class="pill" data-x>Close</button></div>
+      <h1>Staff cocktail survey</h1>
+      <p>Every cocktail on our menu has its own personality, which you have come to get to know serving thousands of them these past months or years.</p>
+      <p>Answer a few questions about each cocktail, to help to better flush out the vibe of each cocktail. Skip any question you don’t know the answer for, we are aiming for 5 questions per cocktail, and quickfire style so the first thing that comes to mind. Be creative, and don’t hold back ;)</p>
+      <ul class="howto"><li><b>1</b><span>You get one cocktail at a time, from our signature and classic lists. There are ${N}, and everyone gets them in a different order.</span></li>
+      <li><b>2</b><span>Answer at least ${CK_NEED} questions to complete a cocktail. Skip any you don’t fancy, or keep going if you’re on a roll.</span></li>
+      <li><b>3</b><span>You can jump to another cocktail any time and come back to finish the rest.</span></li>
+      <li><b>4</b><span>Your answers save on this phone as you go. Press Send when you finish or take a break, so we get them. You can always add more and send again.</span></li>
+      <li><b>5</b><span>Send your answers by Sunday night even if you don’t complete it. Some is better than none!</span></li></ul>
+      ${any ? `<div class="small">You've completed ${doneN()} of ${N} cocktails so far.</div>` : ""}
+      <div class="ckstack"><button class="btn" data-start>${any ? `Carry on: ${esc(x.n)}` : "Let’s go"}</button><button class="btn ghost" data-list>${any ? "All cocktails" : "Pick a cocktail"}</button></div>`);
+    q("[data-start]").onclick = () => go(x.id);
+  }
+  function close() { box.hidden = true; document.documentElement.style.overflow = ""; intro(); const b = from && from.isConnected && from !== document.body ? from : root.querySelector("[data-go]"); if (b) b.focus(); }
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) close(); });
+  function intro() {
+    const any = CK_LIST.some(x => cnt(x.id)), d = doneN();
+    root.innerHTML = `<div class="k"><span>Part 6 · ${N} cocktails</span></div><h1>Staff cocktail survey</h1>
+      <p class="small">If our cocktails were people, who would they be? One cocktail at a time, one question at a time. No right answers.</p>
+      <div class="card"><ul class="howto" style="margin:0"><li><b>1</b><span>Answer the question or skip it. Everyone gets the cocktails and questions in a different order.</span></li>
+      <li><b>2</b><span>${CK_NEED} answers completes a cocktail. Answer more if you’re on a roll.</span></li>
+      <li><b>3</b><span>Jump to another cocktail any time and come back later. It all stays saved on this phone until you press Send.</span></li></ul>
+      ${any ? `<div class="prog" style="margin:16px 0 6px"><i style="width:${d / N * 100}%"></i></div><div class="small">${d} of ${N} cocktails complete</div>` : ""}
+      <div class="ckstack"><button class="btn" data-go>${any ? `Carry on: ${esc(cur().n)}` : "Start"}</button><button class="btn ghost" data-pick>${any ? "All cocktails" : "Pick a cocktail"}</button></div></div>`;
+    root.querySelector("[data-go]").onclick = open;
+    root.querySelector("[data-pick]").onclick = () => { from = null; box.hidden = false; document.documentElement.style.overflow = "hidden"; list(); };
+  }
+  intro();
+  return { open };
+}
+// plain version for sending: only cocktails with answers, questions written out in full
+const ckAnswers = s => CK_LIST.map(x => { const c = s.c[x.id], a = c ? Object.keys(CK_Q).filter(k => ckHas(c, k)) : [];
+  return { cocktail: x.n, menu: x.k === "s" ? "Signature" : "Classic", complete: a.length >= CK_NEED, answers: a.map(k => ({ k, q: CK_Q[k][0], a: (c.a[k] || "").trim(), ...(c.m && c.m[k] ? { image: c.m[k] } : {}) })) }; }).filter(x => x.answers.length);
+// ---------- content updates: accepted staff answers are laid over the encrypted sheet (Chef, 19 Dec 2026) ----------
+// This file is public, so STRUCT holds line ids only ("id" = as it was, [id,1] = reworded, [id,2] = new). The wording lives in
+// Coda "Society Nightly Reports" -> Staff Survey Wording and comes from the function, which wants the key made from the password.
+const STRUCT = {"v":"2026-12-19","pos":{"prep":{"open":["prepo1"],"shift":[["preps1",1]],"close":["prepc1",["prepc3",1],"prepc4"]},"ambar":{"open":["ambaro1","prepo2","prepo3","prepo4",["prepo5",1],["prepo6",1],"prepo7","prepo8","prepo9"],"shift":["ambars1","ambars2","ambars3","ambars4","ambars5",["u19a",2],"preps3"],"close":["ambarc2"]},"amfloor":{"open":[["amflooro1",1],"amflooro2",["u19b",2],["amflooro3",1],"amflooro4","amflooro5","amflooro6",["amflooro7",1],"amflooro8",["u19c",2],"amflooro10",["u19d",2],["u19e",2],["u19f",2],["u19g",2],["u19h",2]],"shift":["amfloors1","amfloors2","amfloors3","amfloors4","amfloors5","amfloors6",["amfloors7",1],"amfloors8",["amfloors9",1],"amfloors11",["u19i",2]],"close":["amfloorc1","amfloorc2","amfloorc3","amfloorc4"]},"pmf1":{"open":["pmf1o1","pmf1o2","pmf1o3","pmf1o4","pmf1o5","pmf1o6","pmf1o7"],"shift":["pmf1s1","pmf1s2","pmf1s3","pmf1s4","pmf1s5","pmf1s6","pmf1s7","pmf1s8","pmf1s9","pmf1s10","pmf1s11","pmf1s12",["pmf1s13",1],"pmf1s14","pmf1s15","pmf1s16","pmf1s17",["u19j",2]],"close":["pmf1c1","pmf1c2","pmf1c3"]},"pmf2":{"open":["pmf2o1"],"shift":["pmf2s1","pmf2s2","pmf2s3","pmf2s4","pmf2s5","pmf2s6","pmf2s7","pmf2s8","pmf2s9","pmf2s10","pmf2s11","pmf2s12","pmf2s13",["pmf2s14",1],"pmf2s15","pmf2s16","pmf2s17",["u19k",2]],"close":["pmf2c1","pmf2c2","pmf2c3","pmf2c4","pmf2c5","pmf2c6","pmf2c7","pmf2c8","pmf2c9","pmf2c10"]},"pmbb":{"open":["pmbbo1","pmbbo3"],"shift":["pmbbs1","pmbbs2","pmbbs3","pmbbs4","pmbbs5","pmbbs6","pmbbs7"],"close":["pmbbc1","pmbbc3","pmbbc6"]},"pmb1":{"open":["pmb1o1","pmb1o2","pmb1o3"],"shift":["pmb1s1","pmb1s2","pmb1s3","pmb1s4","pmb1s5","pmb1s6",["pmb1s7",1]],"close":["pmb1c1","pmb1c2","pmb1c3","pmb1c4","pmb1c5","pmb1c6","pmb1c7","pmb1c8"]},"pmb2":{"open":["pmb2o1","pmb2o2"],"shift":["pmb2s1","pmb2s2","pmb2s3"],"close":[["pmb2c1",1],"pmb2c2","pmb2c3","pmb2c4","pmb2c5","pmb2c6"]}},"info":{"music":["music1","music2","music3","music4",["u19m",2]],"diva":[["u19n",2],["u19o",2]],"secret":[["u19p",2]],"neigh":[["neigh1",1],["neigh2",1],"neigh3","neigh4"],"lsc":["lsc1","lsc2",["lsc3",1],"lsc4","lsc5","lsc6","lsc7","lsc8","lsc9","lsc10",["lsc11",1]],"events":[["events1",1],"events2","events3","events4"]},"gloss":["g1"]};
+async function getUpdate() {
+  if (UPDATE) return;
+  const r = await fetch(API + "?u=1", { headers: { "x-sb-key": KEY } }); if (!r.ok) throw new Error(r.status);
+  UPDATE = await r.json(); if (!UPDATE.t || !Object.keys(UPDATE.t).length) throw new Error("empty");
+}
+const snap = D => { const m = {}; for (const p of D.pos) for (const [k] of LISTS) for (const s of p[k]) m[s.id] = { t: s.t, src: s.src, at: p.id + k };
+  for (const x of D.info) for (const s of x.pts) m[s.id] = { t: s.t, src: s.src, at: x.id }; for (const g of D.gloss) m[g.id] = { t: g.def }; return m; };
+function applyUpdate(D, { t: T }) {
+  const old = snap(D), listed = {};
+  for (const [id, v] of Object.entries(T)) if (id.startsWith("places:")) listed[id.slice(7)] = v.split(",").map(s => s.trim()).filter(Boolean);
+  const rows = (l, at) => l.map(x => { const [id, f] = [].concat(x), o = old[id], t = (T[id] || "").trim();
+    if (f === 2) return t ? { id, t, upd: "new" } : null;
+    return f && t ? { id, t, src: "", upd: "changed" } : { id, t: o.t, src: o.src, upd: o.at !== at ? "moved" : "" }; }).filter(Boolean);
+  const N = { ...D, old, listed,
+    pos: D.pos.map(p => ({ ...p, ...Object.fromEntries(LISTS.map(([k]) => [k, (STRUCT.pos[p.id] || {})[k] ? rows(STRUCT.pos[p.id][k], p.id + k) : p[k]])) })),
+    info: D.info.map(x => STRUCT.info[x.id] ? { ...x, pts: rows(STRUCT.info[x.id], x.id) } : x),
+    gloss: D.gloss.map(g => T[g.id] ? { ...g, def: T[g.id], upd: "changed" } : g) };
+  N.base = Object.fromEntries(Object.entries(snap(N)).map(([id, o]) => [id, { t: o.t, at: o.at }]));
+  return N;
+}
+// a sheet started on older wording: untouched lines follow the new wording, the person's own edits and additions stay
+function migrate(A) {
+  if (!D.old || JSON.stringify(A.base) === JSON.stringify(D.base)) return A;
+  const was = A.base || D.old, list = (mine, base, at) => {
+    const want = new Set(base.map(s => s.id)), out = [];
+    for (const s of mine) {
+      const o = was[s.id], touched = !o || (s.t || "").trim() !== (o.t || "").trim() || (s.media || []).length || o.at !== at;
+      if (want.has(s.id)) { const n = base.find(x => x.id === s.id); out.push(touched || s.del ? s : { ...s, t: n.t }); }
+      else if (touched && !s.del) out.push(o ? { ...s, id: s.id + "x" } : s);   // line left this list, but they had rewritten it: keep theirs
+    }
+    base.forEach((n, i) => { if (!out.some(s => s.id === n.id)) { const prev = base.slice(0, i).reverse().find(x => out.some(s => s.id === x.id)); out.splice(prev ? out.findIndex(s => s.id === prev.id) + 1 : 0, 0, { id: n.id, t: n.t }); } });
+    return out;
+  };
+  for (const p of D.pos) for (const [k] of LISTS) A.pos[p.id][k] = list(A.pos[p.id][k], p[k], p.id + k);
+  for (const x of D.info) A.info[x.id] = list(A.info[x.id] || [], x.pts, x.id);
+  for (const g of A.gl) { const o = was[g.id], n = D.gloss.find(x => x.id === g.id); if (o && n && (g.def || "").trim() === o.t.trim()) g.def = n.def; }
+  if (A.sentAt && !A.base) { A.id = fresh().id; delete A.sentAt; }   // answers sent before 19 Dec stay as their own entry
+  A.base = D.base; return A;
+}
+
 // ---------- page ----------
-function start() {
+async function start() {
+  try { await getUpdate(); } catch { $("#gerr").textContent = "Couldn't load the survey. Check your signal and press Open again."; return; }
   $("#gate").classList.add("hidden"); $("#app").classList.remove("hidden");
-  load();
+  D = applyUpdate(D, UPDATE); load();
   const gn = (localStorage.getItem("ss-name") || "").trim(); if (gn && gn !== A.me.name) { A.me.name = gn; save(); }
-  let h = `<div class="k">Café Society · staff only</div><h1>LET'S GET ALL THE INFO IN EVERYONE'S HEADS WRITTEN DOWN</h1>
-  <p>We have a great system in place of the more senior, experienced staff training incoming staff with all the little tips, tricks, and "how we do things".  There's things you know about how to run this place that even Jake doesn't know.  So please take some time, during one of your slow shifts (and without neglecting customers or duties please) and fill out all the things you know about Cafe Society and the way we operate.  Answer one, answer them all, the more the better.  And don't worry about grammar or spelling, it will all get compiled and proofread</p>
+  let h = `<img class="cslogo" src="/assets/img/p-home-logo.png" alt="Café Society Valletta"><h1>LET'S GET ALL THE INFO IN EVERYONE'S HEADS WRITTEN DOWN</h1>
+  <div class="cktop1"><p>Thanks for the input so far, it has been updated below but there are still some gaps so please keep going!</p><p>Also, if everyone can please take 30 mins or so THIS WEEKEND to do the survey linked below 👇</p><button class="btn" id="ckopen">Open the cocktail survey</button></div>
   <div class="card"><div class="k">How it works</div><ul class="howto">
    <li><b>1</b><span>Everything below comes from our Floor Staff Training &amp; SOPs. Tap any line to rewrite it.</span></li>
    <li><b>2</b><span>↑ ↓ to change the order, ⇄ to move a step to another position, × to remove it, + to add what's missing. 📎 adds a photo, GIF or video to any step, code or place: show us how it's done.</span></li>
@@ -364,7 +672,7 @@ function start() {
    <div class="legend"><span><i style="background:#e9d38a"></i>changed</span><span><i style="background:#9fd49a"></i>added</span><span><i style="background:#6f6b63"></i>removed (↺ to undo)</span></div></div>
   <div class="card"><label class="q" style="margin-top:0">Your name</label><input type="text" id="nm" maxlength="60">
 </div>
-  <nav class="nav"><a href="#q1">1 · Positions</a><a href="#q2">2 · Glossary</a><a href="#q3">3 · House knowledge</a><a href="#q4">4 · Local tips</a><a href="#q5">5 · Anything else</a></nav>`;
+  <nav class="nav"><a href="#q1">1 · Positions</a><a href="#q2">2 · Glossary</a><a href="#q3">3 · House knowledge</a><a href="#q4">4 · Local tips</a><a href="#q5">5 · Anything else</a><a href="#q6">6 · Cocktails</a></nav>`;
   h += `<section class="quest" id="q1"><div class="k"><span>Part 1 · ${D.pos.length} positions</span></div><h1>Opening, shift &amp; closing</h1>
    <p class="small">Start with the positions you work most, then any other you've done. Is the order right? Is anything missing, out of date or in the wrong position? You know this better than any manual.</p><div id="positions"></div></section>`;
   h += `<section class="quest" id="q2"><div class="k"><span>Part 2 · ${D.gloss.length} codes</span></div><h1>Code glossary</h1>
@@ -376,10 +684,13 @@ function start() {
    <p class="small">Where do you send guests, or go yourself? Valletta or anywhere in Malta and Gozo. Same categories as the map in KNOW IT ALL.</p><div id="places"></div></section>`;
   h += `<section class="quest" id="q5"><div class="k"><span>Part 5</span></div><h1>Anything else</h1><div class="card"><label class="q">What else do you think it's important for a staff member to know about how we do things as they train their way up to Floor 1 or Bar 1?</label><textarea id="askup" style="min-height:180px"></textarea>
    <label class="q">What's the best piece of advice you got here that has helped you to do your job well?</label><textarea id="askadv" style="min-height:140px"></textarea></div>
-   <div class="card"><label class="q">Anything else you want to add, clarify or give feedback on</label><textarea id="oth" style="min-height:320px"></textarea></div>
-   <p><button class="btn" id="send2">Send my answers</button></p></section>`;
+   <div class="card"><label class="q">Anything else you want to add, clarify or give feedback on</label><textarea id="oth" style="min-height:320px"></textarea></div></section>`;
+  h += `<section class="quest ck-sec" id="q6"></section><p><button class="btn" id="send2">Send my answers</button></p>`;
   $("#main").innerHTML = h;
   renderPositions(); renderGloss(); renderInfo(); renderPlaces();
+  A.ck = A.ck || { c: {} };
+  const CK = cocktailSurvey({ root: $("#q6"), get: () => A.ck, save, upload, urlOf, send: async () => { await send(); return $("#msg").textContent; } });
+  $("#ckopen").onclick = CK.open;
   $("#nm").value = A.me.name || ""; $("#oth").value = A.other || "";
   const me = () => { A.me = { name: $("#nm").value.trim() }; if (A.me.name) localStorage.setItem("ss-name", A.me.name); save(); };
   ["#nm"].forEach(s => $(s).oninput = $(s).onchange = me);
@@ -433,7 +744,7 @@ function renderNewSecs() {
     mount(el.querySelector("[data-n]"), { kind: "new", s: x.id }, "Add the first point."); });
 }
 function renderPlaces() {
-  $("#places").innerHTML = D.cats.map(c => `<details class="pos"><summary><h2>${esc(c.label)}</h2><span class="small" data-pc="${c.id}"></span></summary><div class="posin"><div data-c="${c.id}"></div><button class="add" data-addp="${c.id}">+ Add a place</button></div></details>`).join("");
+  $("#places").innerHTML = D.cats.map(c => `<details class="pos"><summary><h2>${esc(c.label)}</h2><span class="small" data-pc="${c.id}"></span></summary><div class="posin">${((D.listed || {})[c.label] || []).length ? `<p class="who"><b>Already on the list:</b> ${D.listed[c.label].map(esc).join(", ")}. Got something to add about one? Put it in with your tips.</p>` : ""}<div data-c="${c.id}"></div><button class="add" data-addp="${c.id}">+ Add a place</button></div></details>`).join("");
   const draw = cid => {
     const box = $(`[data-c="${cid}"]`), mine = A.places.map((p, i) => [p, i]).filter(([p]) => p.cat === cid);
     $(`[data-pc="${cid}"]`).textContent = mine.length ? `${mine.length} added` : "";
@@ -459,7 +770,7 @@ async function send() {
   const body = { v: 3, id: A.id, venue: "Café Society", me: A.me, 
     stats: { steps: c.steps, gloss: c.gl, info: c.info, places: c.places }, changes: c.out,
     places: A.places.filter(p => (p.name || "").trim()).map(p => ({ ...p, cat: (D.cats.find(x => x.id === p.cat) || {}).label || p.cat })),
-    other: A.other || "", ask: { trainUp: (A.ask && A.ask.up) || "", advice: (A.ask && A.ask.advice) || "" }, sheet: { pos: A.pos, gl: A.gl, info: A.info, infoText: A.infoText, newSec: A.newSec } };
+    other: A.other || "", ask: { trainUp: (A.ask && A.ask.up) || "", advice: (A.ask && A.ask.advice) || "" }, cocktails: ckAnswers(A.ck), sheet: { pos: A.pos, gl: A.gl, info: A.info, infoText: A.infoText, newSec: A.newSec } };
   try {
     const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json", "x-sb-key": KEY }, body: JSON.stringify(body) });
     if (!r.ok) throw new Error(r.status);

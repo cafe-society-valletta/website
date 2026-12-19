@@ -84,6 +84,12 @@ staffsurvey.html  PRIVATE staff worksheet "LET'S GET ALL THE INFO IN EVERYONE'S 
                   `SURVEY_PW=... node build.js`; copy index.html here as staffsurvey.html). Answers in localStorage "ss3-a" until SEND → netlify/functions/
                   staffsurvey.mjs (v:3) → Netlify Blobs "staffsurvey" r/<id> + Coda "Society Nightly Reports" → Staff Glossary & Info Survey (row per
                   response id; Answers JSON has `changes` = every edit in plain words). Salt fixed (salt.txt) so EXPECT stays.
+                  19 Dec 2026 (Chef): accepted staff answers are laid over the encrypted sheet at load. The page holds only line ids
+                  (STRUCT); the wording is PRIVATE, in Coda "Society Nightly Reports" → Staff Survey Wording (edit it there, live within
+                  a minute), served by GET ?u=1 with the password key. Never put that wording in this repo. migrate() keeps what
+                  staff have typed when the wording changes. Part 6 = STAFF COCKTAIL SURVEY (33 cocktails from the menu doc, 27
+                  questions, 5 answers completes one; CK_LIST / CK_Q) → Coda Staff Cocktail Survey, one row per answer. The page was
+                  edited directly (the v3 build does not have these parts: don't rebuild over it). Health: GET ?check=1 (counts only).
 assets/css/style.css   Single stylesheet for all 7 pages. Pages 2–6: phone (<700px) = Paper phone
                         artboards; 700–899px = phone column zoomed; ≥900px = Paper "Desktop 1440"
                         artboards (same layout, one centred 720px column). Rule: menu bar, body and
