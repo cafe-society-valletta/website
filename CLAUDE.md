@@ -120,6 +120,10 @@ netlify/functions/events.js  Netlify Function (zero-dependency, no build step): 
                         (.ev-full, posterFull in events.js): pinch / wheel zoom to 5x, drag when zoomed, double-tap 2.5x; a tap,
                         the plain x or Escape closes it and leaves the event open. Logo stand-ins don't open. Tap anywhere else
                         still closes the event. STAFF ROOM posters are A4 portrait (its crop guide).
+                        TEXT POSTER (Chef, 28 Dec 2026): an event with no artwork (calendar or STAFF ROOM) gets a white-on-black
+                        poster drawn in the browser (textPoster/dress in events.js, 990x1400 JPEG, CS Neutra): title in capitals
+                        + artists ("Name: <link>" names, or the feed's artists[] = the STAFF ROOM act). Replaced by real artwork
+                        as soon as it's uploaded. Lost Souls Club and MasterTape keep their own default posters.
 assets/js/grain.js     Film-grain layer (8 tiles in assets/img/grain/, 12 fps, mix-blend screen so only dark areas get grain).
                         REMOVED from all pages on Chef's request (Oct 2026); file kept in case it comes back — re-add
                         <script src="assets/js/grain.js" defer></script> to a page to turn it on.

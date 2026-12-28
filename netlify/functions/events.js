@@ -184,7 +184,8 @@ const https = u => { try { return new URL(u).protocol === "https:" ? u : null; }
 function fromStaffRoom(n){
   const item = { date: n.date, title: n.title, time: n.time || "" };
   if (n.blurb) item.text = n.blurb;
-  if (https(n.poster)) item.poster = n.poster;
+  if (https(n.poster)) item.poster = n.poster;   // no artwork yet: the page draws a text poster (title + artists)
+  if (Array.isArray(n.artists)) { const a = n.artists.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim().slice(0, 60)).slice(0, 6); if (a.length) item.artists = a; }
   const socials = [], links = [];
   if (https(n.ticketUrl)) links.push({ url: n.ticketUrl, label: "Tickets" });
   for (const url of n.links || []){

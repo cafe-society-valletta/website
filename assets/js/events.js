@@ -14,8 +14,10 @@
   "use strict";
 
   // Synced from the "Events" Google Calendar (…f47a7@group.calendar.google.com) on 2026-10-02.
-  // Events with no poster of their own show the Café Society logo.
-  const LOGO = { poster:"assets/img/p-cs-logo.png", posterFit:"contain" };
+  // Events with no poster of their own get a plain text poster: the title and the artists in white on black
+  // (Chef, 28 Dec 2026: "when an event is published without an artwork just make a basic white writing on black screen
+  // of the title of the event and artists"). Drawn in the browser by textPoster() below; real artwork replaces it.
+  const LOGO = { textPoster:true };
   // Lost Souls Club nights with no poster of their own show the stacked LSC logo instead (Chef)
   const LSC = { poster:"assets/img/p-lsc-stacked.png", posterFit:"contain", posterSize:"auto 80%", logoAlt:"Lost Souls Club" };
   const isLSC = e => /^lost souls club/i.test(e.title || "");
@@ -93,6 +95,65 @@
   function eventsOn(d){
     const list = EVENTS.filter(e => e.date === key(d));
     if (!closedOn(d)) WEEKLY.forEach(w => { if (w.day === d.getDay()) list.push(w); });   // no regular nights when we're closed
+    return list;
+  }
+
+  // TEXT POSTER (Chef, 28 Dec 2026): A-paper portrait like real posters (990 x 1400), black, white CS Neutra.
+  // Title (upper case, light) as big as fits on up to 4 lines, a short rule, then each artist on its own line.
+  // Artists = the names before "Name: <link>" lines in the calendar description, or the act from STAFF ROOM.
+  const artistsOf = e => {
+    const t = (e.title || "").toLowerCase(), seen = new Set(), out = [];
+    [...(e.artists || []), ...(e.socials || []).map(s => s.artist)].forEach(a => {
+      a = String(a || "").trim(); const k = a.toLowerCase();
+      if (!a || seen.has(k) || t.includes(k)) return; seen.add(k); out.push(a);
+    });
+    return out.slice(0, 6);
+  };
+  const posterCache = new Map();
+  let posterFontReady = !document.fonts || document.fonts.check('300 40px "CS Neutra"');
+  function textPoster(e){
+    const artists = artistsOf(e), id = (e.title || "") + "|" + artists.join("|") + "|" + posterFontReady;
+    if (posterCache.has(id)) return posterCache.get(id);
+    const W = 990, H = 1400, PAD = 96, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, W, H); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "alphabetic";
+    const lines = (text, font, size, max) => {          // greedy word wrap at this size; null if a word or the line count doesn't fit
+      x.font = `${font} ${size}px "CS Neutra", "Jost", sans-serif`;
+      const out = []; let cur = "";
+      for (const w of text.split(/\s+/).filter(Boolean)){
+        if (x.measureText(w).width > W - PAD * 2) return null;
+        const t = cur ? cur + " " + w : w;
+        if (x.measureText(t).width <= W - PAD * 2) cur = t; else { out.push(cur); cur = w; }
+      }
+      if (cur) out.push(cur);
+      return out.length <= max ? out : null;
+    };
+    const title = (e.title || "").toUpperCase();
+    let ts = 150, tl; while (ts > 40 && !(tl = lines(title, "300", ts, 4))) ts -= 6;
+    tl = tl || lines(title, "300", ts, 99) || [title];
+    let as = Math.min(64, Math.round(ts * .5)), al = [];
+    artists.forEach(a => { let s0 = as, l; while (s0 > 28 && !(l = lines(a, "400", s0, 2))) s0 -= 4; as = Math.min(as, s0); });
+    artists.forEach(a => al.push(...(lines(a, "400", as, 2) || [a])));
+    const tLead = ts * 1.08, aLead = as * 1.3, gap = artists.length ? ts * .55 + 2 + as * .9 : 0;
+    const total = tl.length * tLead + gap + al.length * aLead;
+    let y = (H - total) / 2 + ts * .82;
+    x.font = `300 ${ts}px "CS Neutra", "Jost", sans-serif`;
+    if ("letterSpacing" in x) x.letterSpacing = Math.round(ts * .04) + "px";
+    tl.forEach(l => { x.fillText(l, W / 2, y); y += tLead; });
+    if (artists.length){
+      y += ts * .55 - tLead + ts * .2;
+      x.fillRect(W / 2 - 40, y - 2, 80, 2);
+      y += as * .9 + aLead * .6;
+      x.font = `400 ${as}px "CS Neutra", "Jost", sans-serif`;
+      if ("letterSpacing" in x) x.letterSpacing = Math.round(as * .06) + "px";
+      al.forEach(l => { x.fillText(l, W / 2, y); y += aLead; });
+    }
+    const url = c.toDataURL("image/jpeg", .9);
+    posterCache.set(id, url);
+    return url;
+  }
+  // every event with no poster of its own (Lost Souls Club and MasterTape keep their own) gets the text poster
+  function dress(list){
+    list.forEach(e => { if (e.textPoster || !e.poster){ e.textPoster = true; e.poster = textPoster(e); e.posterAlt = [e.title, ...artistsOf(e)].join(", "); } });
     return list;
   }
 
@@ -267,9 +328,10 @@
     const img = detail.querySelector(".poster");
     const useLogo = () => {
       const own = ev.posterFit === "contain" && ev.poster;            // a logo of its own (e.g. Lost Souls Club), else the bar's
-      img.src = own ? ev.poster : "assets/img/p-cs-logo.png"; img.alt = own && ev.logoAlt || "Café Society Valletta"; img.classList.add("logo");
+      if (!own){ img.src = textPoster(ev); img.alt = [ev.title, ...artistsOf(ev)].join(", "); return; }   // a picture that won't load: the text poster
+      img.src = ev.poster; img.alt = ev.logoAlt || "Café Society Valletta"; img.classList.add("logo");
     };
-    if (ev.poster && ev.posterFit !== "contain"){ img.src = ev.poster; img.alt = `${ev.title} poster`; img.onerror = () => { img.onerror = null; useLogo(); }; }
+    if (ev.poster && ev.posterFit !== "contain"){ img.src = ev.poster; img.alt = ev.textPoster ? ev.posterAlt : `${ev.title} poster`; img.onerror = () => { img.onerror = null; useLogo(); }; }
     else useLogo();
     // tap the poster = full screen, pinch to zoom (Chef, 19 Dec 2026); the logo stand-ins don't open
     img.addEventListener("click", e => { if (img.classList.contains("logo")) return; e.stopPropagation(); posterFull(img.src, img.alt); });
@@ -553,8 +615,16 @@
     while (fs > 3.5 && !labs.every(fits)){ fs -= .25; labs.forEach(l => l.style.fontSize = fs + "px"); }
   }
 
+  dress(EVENTS);
   render(); toThisMonth(); fitHolidays();
   if (document.fonts) document.fonts.ready.then(fitHolidays);
+  // the text posters were drawn before the site font arrived: draw them again in it (once, before anything is open)
+  if (!posterFontReady && document.fonts) document.fonts.load('300 40px "CS Neutra"').then(() => document.fonts.load('400 40px "CS Neutra"')).then(() => {
+    posterFontReady = true;
+    if (layout && layout.classList.contains("open")) return;
+    EVENTS.forEach(e => { if (e.textPoster) e.poster = textPoster(e); });
+    render(); toThisMonth(); fitHolidays();
+  });
   addEventListener("resize", () => { clearTimeout(fitHolidays.t); fitHolidays.t = setTimeout(fitHolidays, 150); });
   wide.addEventListener && wide.addEventListener("change", () => { closePanel(); hideDetail(true); });
 
@@ -565,7 +635,7 @@
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(data => {
         if (!data || !Array.isArray(data.events)) return;
-        EVENTS = data.events.map(e => e.poster ? e : Object.assign({}, isLSC(e) ? LSC : isMasterTape(e) ? { poster:MASTERTAPE_POSTER } : LOGO, e));
+        EVENTS = dress(data.events.map(e => e.poster ? e : Object.assign({}, isLSC(e) ? LSC : isMasterTape(e) ? { poster:MASTERTAPE_POSTER } : LOGO, e)));
         render(); toThisMonth(); fitHolidays();
       })
       .catch(() => {});
