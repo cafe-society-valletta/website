@@ -344,6 +344,12 @@
     loc.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg><span></span>';
     loc.querySelector("span").textContent = place;
     detail.querySelector("h3").textContent = ev.title;
+    // LINEUP: set times per act from STAFF ROOM, in running order (shown only when there are any)
+    if (Array.isArray(ev.lineup) && ev.lineup.length){
+      const ul = el("ul", "lineup", "");
+      ev.lineup.forEach(a => { const li = ul.appendChild(el("li", "", "")); li.appendChild(el("span", "lt", "")).textContent = a.time; li.appendChild(el("span", "ln", "")).textContent = a.name; });
+      detail.querySelector(".loc").after(ul);
+    }
     const p = detail.querySelector("p"); if (ev.text) p.textContent = ev.text; else p.remove();
     const dBox = detail.querySelector(".details"), dSoc = socialsFor(ev);
     const dForm = moreLinks(ev, true); if (dForm) dBox.appendChild(dForm);

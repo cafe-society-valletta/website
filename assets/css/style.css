@@ -558,6 +558,10 @@ body.ev-dim .ev-head{ filter:brightness(.72) blur(1.5px); }
 .ev-detail .when .time{ font-size:13px; letter-spacing:.1em; line-height:16px; color:rgba(255,255,255,.72); }
 .ev-detail .loc{ display:inline-flex; align-items:center; justify-content:center; gap:5px; font-size:11px; font-weight:500; letter-spacing:.04em; line-height:14px; color:rgba(255,255,255,.75); text-decoration:none; }
 .ev-detail .loc svg{ flex-shrink:0; }
+.ev-detail .lineup{ list-style:none; margin:4px 0 0; padding:0; display:flex; flex-direction:column; align-items:center; gap:4px; text-transform:uppercase; }
+.ev-detail .lineup li{ display:flex; gap:10px; align-items:baseline; font-size:12px; line-height:15px; }
+.ev-detail .lineup .lt{ font-weight:700; letter-spacing:.1em; color:rgba(255,255,255,.72); font-variant-numeric:tabular-nums; }
+.ev-detail .lineup .ln{ font-weight:500; letter-spacing:.06em; color:#fff; }
 .ev-detail .kicker{ align-self:stretch; padding-bottom:8px; margin-bottom:2px; border-bottom:1px solid rgba(255,255,255,.22);
   font-size:12px; font-weight:800; letter-spacing:.2em; line-height:14px; text-transform:uppercase; color:rgba(255,255,255,.9); }
 .ev-detail .loc:hover span{ text-decoration:underline; text-underline-offset:3px; }

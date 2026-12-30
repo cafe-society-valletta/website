@@ -124,6 +124,8 @@ netlify/functions/events.js  Netlify Function (zero-dependency, no build step): 
                         poster drawn in the browser (textPoster/dress in events.js, 990x1400 JPEG, CS Neutra): title in capitals
                         + artists ("Name: <link>" names, or the feed's artists[] = the STAFF ROOM act). Replaced by real artwork
                         as soon as it's uploaded. Lost Souls Club and MasterTape keep their own default posters.
+                        LINEUP (Chef, Dec 2026): STAFF ROOM nights carry lineup [{name, time}] (performance times, running order);
+                        the open event lists them under the location (.lineup). None set = nothing shown.
 assets/js/grain.js     Film-grain layer (8 tiles in assets/img/grain/, 12 fps, mix-blend screen so only dark areas get grain).
                         REMOVED from all pages on Chef's request (Oct 2026); file kept in case it comes back — re-add
                         <script src="assets/js/grain.js" defer></script> to a page to turn it on.
