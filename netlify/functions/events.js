@@ -186,6 +186,12 @@ function fromStaffRoom(n){
   if (n.blurb) item.text = n.blurb;
   if (https(n.poster)) item.poster = n.poster;   // no artwork yet: the page draws a text poster (title + artists)
   if (Array.isArray(n.artists)) { const a = n.artists.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim().slice(0, 60)).slice(0, 6); if (a.length) item.artists = a; }
+  // performance times (STAFF ROOM MUSIC & ACTS, Chef Dec 2026): running order, only acts with a time set
+  if (Array.isArray(n.lineup)) {
+    const l = n.lineup.filter((x) => x && typeof x.name === "string" && x.name.trim() && /^\d{1,2}:\d{2}$/.test(String(x.time || "")))
+      .map((x) => ({ name: x.name.trim().slice(0, 60), time: String(x.time) })).slice(0, 12);
+    if (l.length) item.lineup = l;
+  }
   const socials = [], links = [];
   if (https(n.ticketUrl)) links.push({ url: n.ticketUrl, label: "Tickets" });
   for (const url of n.links || []){
